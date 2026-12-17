@@ -71,7 +71,8 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 重複出現 2 次以上的區塊做成元件，PC、H5 共用同一主元件，不手刻 frame。
 - 主元件統一放 Guidelines page，依類型分 frame（例：「按钮元件」「卡片元件」）。
 - 可互動元件必須有完整狀態：`State=Default／Hover／Pressed／Focus／Disabled`；可切換的元件另加 `Selected=On／Off`（例：頁籤）。
-- 文字內容用 TEXT 屬性（例：`Label`），不靠拆元件改字；可替換區塊用 INSTANCE_SWAP 插槽；巢狀元件（連結、倒數膠囊）設為 exposed instance。
+- 元件屬性名稱一律用英文：狀態用 `State`，文字用 `Label`，其他依用途命名（例：`Selected`、`Size`、`HasMore`、`Content`）；variant 值也用英文（例：`True／False`、`Default／Urgent`）。圖層與文案仍用簡體。
+- 文字內容用 TEXT 屬性 `Label`，不靠拆元件改字；可替換區塊用 INSTANCE_SWAP 插槽；巢狀元件（連結、倒數膠囊）設為 exposed instance。
 - 頁面上的按鈕、連結、頁籤、卡片一律用 instance，不手刻。
 
 ## 8. 彩種卡
