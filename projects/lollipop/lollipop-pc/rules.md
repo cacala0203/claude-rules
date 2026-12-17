@@ -8,8 +8,24 @@
 - Hero 主視覺為疊圖，可不用 auto layout，但要命名標註。
 
 ## 元件
-- 常用彩種、Header 使用元件實例，不手刻。
+- 常用彩種、Header、按鈕、頁籤、連結、彩種卡片使用元件實例，不手刻。
 - 同名並列的「卡片行」×3、「常用彩種」×6 要依內容命名區分。
+
+## 元件清單（Guidelines page）
+| 元件 | Variant | 屬性 | 用在 |
+|---|---|---|---|
+| Button/Primary | State ×5 | Label | Hero「查看走势」 |
+| Button/Secondary | State ×5 | Label | Header「在线客服」 |
+| Button_Menu | Default／Hover／Active／Pressed／Focus／Disabled | Label | Header 導覽 |
+| Tab | Selected=On／Off × State ×5 | Label | 分類頁籤 |
+| Link | Size=Small（12px）／Medium（14px）× State ×5 | Label | 「更多 ›」、「编辑」、卡片功能連結 |
+| 彩种卡片 | 更多=无／有 | 內容（INSTANCE_SWAP） | 開獎卡片 |
+| 倒数胶囊 | 类型=默认／紧急 | 倒数 | 卡片倒數 |
+| 卡片内容/六合彩・赛车・KENO・时时彩 | — | — | 彩种卡片的內容插槽 |
+
+- 彩种卡片：香港六合彩用 `更多=无`（4 個連結），其他彩種用 `更多=有`（3 個連結 + 更多 ›）。
+- 內容插槽依彩種類型替換；號碼球、生肖、統計格文字直接在 instance 上覆寫。
+- 倒數剩餘時間很短時用 `类型=紧急`（紅底）。
 
 ## 文字
 - Hero 48px 標題、32px 倒數數字暫不套 text style（待補 Display 樣式）。
