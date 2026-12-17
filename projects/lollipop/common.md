@@ -67,13 +67,28 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 有排列關係的容器一律用 auto layout；疊圖（Hero 主視覺）可例外，但要命名標註。
 - 圖層禁止預設名稱（Frame／Rectangle／Vector／Ellipse／icon），icon 以「icon/用途」命名。
 
+### Icon
+- 一律使用 Guidelines 的 Icons 系列，不自行手繪或另做 icon 元件（舊 Icon/喇叭、Icon/電視已刪除）。
+- 尺寸只用 12、16、24。
+- 描邊（stroke）一律 1.5 寬。
+- 改尺寸只能直接改寬高，不能用縮放工具（K）或縮放比例，否則描邊會跟著變粗或變細。
+- 描邊若被改過，改回 1.5，或重新放一個 instance。
+- 顏色綁變數，與同一格的文字同色；Disabled 用 `textDisabled`。
+- 文字裡不放符號箭頭或符號（`>`、`<`、`…`、`+`），改用 icon：`chevron-right`、`chevron-left`、`ellipsis`、`plus`。
+
+### 表格
+- 格線每格只畫右線與下線，顏色 `line`、粗細 `Border/1`；列本身不加邊框。
+- 最外框 1px，不佔版面寬度。
+- 每列最後一格設為自動填滿，避免凸出。
+
 ## 7. 元件
 - 重複出現 2 次以上的區塊做成元件，PC、H5 共用同一主元件，不手刻 frame。
 - 主元件統一放 Guidelines page，依類型分 frame（例：「按鈕元件」「卡片元件」）。
 - 可互動元件必須有完整狀態：`State=Default／Hover／Pressed／Focus／Disabled`；可切換的元件另加 `Selected=On／Off`（例：頁籤）。
-- 元件屬性名稱一律用英文：狀態用 `State`，文字用 `Label`，其他依用途命名（例：`Selected`、`Size`、`Type`、`Content`、`Color`、`Number`）；variant 值也用英文（例：`True／False`、`Default／Urgent`）。文案用簡體；圖層與元件名稱用繁體。
+- 元件屬性名稱一律用英文：狀態用 `State`，文字用 `Label`，其他依用途命名（例：`Selected`、`Size`、`Type`、`Content`、`Color`、`Number`、`Unit`、`Sound`、`Layout`）；variant 值也用英文（例：`True／False`、`Default／Urgent`）。文案用簡體；圖層與元件名稱用繁體。
 - 文字內容用 TEXT 屬性 `Label`，不靠拆元件改字；可替換區塊用 INSTANCE_SWAP 插槽；巢狀元件（連結、倒數膠囊）設為 exposed instance。
 - 頁面上的按鈕、連結、頁籤、卡片一律用 instance，不手刻。
+- 元件內的 icon 用 `Show Icon`（開關）＋ `Icon`（INSTANCE_SWAP）控制；只有 icon 的狀態用 `Show Label` 關掉文字。
 
 ## 8. 彩種卡
 - 彩種卡片只有一個版型（`Type=Default`）加 `Content` 插槽，共 4 個連結位，用不到的連結隱藏；不另做「更多」版型（SA 已確認不需要）。
@@ -85,7 +100,9 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 
 ## 待確認
 - Theme 缺 Radius 12、16（目前實際最常用），補上前不得寫死。
-- Theme 缺大型間距（例：PC Header 左右 padding 240 無對應變數）。
+- Theme 缺大型間距（例：PC Header、Footer 左右 padding 240 無對應變數）。
 - Theme 缺 Display 級文字樣式（20px 以上）與 12 以下字級。
 - 「00分10秒」紅底白字倒數對比 3.91:1，未達 4.5:1，需調整配色。
 - 文字樣式目前綁外部 Font 變數，需測試後再換成本檔設定。
+- NEW 標籤需要橘紅語意色（badge）變數，是否新增待決定；目前暫用 `accent`。
+- 按鈕是否新增白底描邊（Outline）樣式，待決定。
