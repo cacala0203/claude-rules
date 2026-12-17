@@ -1,12 +1,12 @@
 # Lollipop（棒棒糖開獎網）全域規則
 
 PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看各端檔案。
-整理自 Figma 檢查報告（2026-12-17，PC page「PC首页」、H5 page「H5首页」及 Guidelines 主元件）。
+整理自 Figma 檢查報告（2026-12-17，PC page「PC首頁」、H5 page「H5首頁」及 Guidelines 主元件）。
 
 ## 1. 基本原則
 - 內容以 PC 為準，H5 向 PC 對齊（彩種、頁籤、連結、頁尾）。
-- 設計稿文案使用簡體中文；溝通、註解用繁體中文。
-- PC 與 H5 分開 page，frame 命名「PC首页」「H5首页」；對應 `lollipop-pc`、`lollipop-h5`。
+- 語言：畫布內設計稿文案用簡體中文；圖層、元件、frame 名稱用繁體中文；元件屬性名與 variant 值用英文；溝通、註解用繁體中文。
+- PC 與 H5 分開 page，frame 命名「PC首頁」「H5首頁」；對應 `lollipop-pc`、`lollipop-h5`。
 - 主元件本身也必須符合本檔所有規則。
 
 ## 2. 變數
@@ -69,20 +69,23 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 
 ## 7. 元件
 - 重複出現 2 次以上的區塊做成元件，PC、H5 共用同一主元件，不手刻 frame。
-- 主元件統一放 Guidelines page，依類型分 frame（例：「按钮元件」「卡片元件」）。
+- 主元件統一放 Guidelines page，依類型分 frame（例：「按鈕元件」「卡片元件」）。
 - 可互動元件必須有完整狀態：`State=Default／Hover／Pressed／Focus／Disabled`；可切換的元件另加 `Selected=On／Off`（例：頁籤）。
-- 元件屬性名稱一律用英文：狀態用 `State`，文字用 `Label`，其他依用途命名（例：`Selected`、`Size`、`HasMore`、`Content`）；variant 值也用英文（例：`True／False`、`Default／Urgent`）。圖層與文案仍用簡體。
+- 元件屬性名稱一律用英文：狀態用 `State`，文字用 `Label`，其他依用途命名（例：`Selected`、`Size`、`Type`、`Content`、`Color`、`Number`）；variant 值也用英文（例：`True／False`、`Default／Urgent`）。文案用簡體；圖層與元件名稱用繁體。
 - 文字內容用 TEXT 屬性 `Label`，不靠拆元件改字；可替換區塊用 INSTANCE_SWAP 插槽；巢狀元件（連結、倒數膠囊）設為 exposed instance。
 - 頁面上的按鈕、連結、頁籤、卡片一律用 instance，不手刻。
 
 ## 8. 彩種卡
-- 香港六合彩卡：4 個連結，無「更多」。
-- 其他彩種卡：3 個連結 + 「更多 ›」。
-- 兩種樣式皆正確，不需統一。
-- 倒數格式：卡片「01天 09时52分40秒」，短期彩種「mm:ss」。
+- 彩種卡片只有一個版型（`Type=Default`）加 `Content` 插槽，共 4 個連結位，用不到的連結隱藏；不另做「更多」版型（SA 已確認不需要）。
+- 香港六合彩卡下方 4 個連結：左右 padding 40、平均分布，為設計師手調結果，維持現狀，不列為待修正。
+- 倒數膠囊格式（數字兩位數、與單位相連不留空格）：
+  - 有天數的長期彩種（香港六合彩）：「x天x时x分x秒」，例：01天09时52分40秒。
+  - 短期彩種：「x分x秒」，例：02分42秒、01分55秒、00分10秒。
+- 倒數膠囊寬度跟著文字（Hug），左右 padding 8 綁 `Space/Small`、上下 padding 4 綁 `Space/4`。
 
 ## 待確認
 - Theme 缺 Radius 12、16（目前實際最常用），補上前不得寫死。
-- Theme 缺大型間距（例：PC 頁尾 240 暫綁 40，語意不對）。
+- Theme 缺大型間距（例：PC Header 左右 padding 240 無對應變數）。
 - Theme 缺 Display 級文字樣式（20px 以上）與 12 以下字級。
-- 「00:10」紅底白字倒數對比 3.91:1，未達 4.5:1，需調整配色。
+- 「00分10秒」紅底白字倒數對比 3.91:1，未達 4.5:1，需調整配色。
+- 文字樣式目前綁外部 Font 變數，需測試後再換成本檔設定。

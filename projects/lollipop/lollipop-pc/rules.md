@@ -19,19 +19,28 @@
 | Button_Menu | Default／Hover／Active／Pressed／Focus／Disabled | Label | Header 導覽 |
 | Tab | Selected=On／Off × State ×5 | Label | 分類頁籤 |
 | Link | Size=Small（12px）／Medium（14px）× State ×5 | Label | 「更多 ›」、「编辑」、卡片功能連結 |
-| 彩种卡片 | HasMore=False／True | Content（INSTANCE_SWAP） | 開獎卡片 |
-| 倒数胶囊 | State=Default／Urgent | Label | 卡片倒數 |
-| 卡片内容/六合彩・赛车・KENO・时时彩 | — | — | 彩种卡片的內容插槽 |
+| 彩種卡片 | Type=Default | Content（INSTANCE_SWAP） | 開獎卡片，4 個連結位 |
+| 倒數膠囊 | State=Default／Urgent | Label | 卡片倒數；長期彩種「x天x时x分x秒」、短期彩種「x分x秒」；寬度跟著文字，padding 左右 8／上下 4 綁 Space 變數 |
+| 卡片內容/六合彩・賽車・KENO・時時彩 | — | — | 彩種卡片的內容插槽 |
+| Input | Size × State（Default／Focus／Disabled／Error…） | Label | 輸入框 |
+| 號碼球_六合 | — | Color、Number | 六合彩號碼球 |
+| 號碼球_賽車 | — | Number | 賽車號碼 |
+| 下一期開獎 | — | — | Hero 下一期開獎區塊 |
+| 彩種Logo | — | Type | 彩種圖示 |
 
-- 彩种卡片：香港六合彩用 `HasMore=False`（4 個連結），其他彩種用 `HasMore=True`（3 個連結 + 更多 ›）。
+- 彩種卡片只有 `Type=Default` 一個版型，4 個連結位，用不到的連結隱藏，不另做「更多」版型。
+- 香港六合彩卡下方 4 個連結左右 padding 40、平均分布，為手調結果，維持現狀。
+- 彩種卡片子圖層命名：「內容」（Content 插槽）、「功能連結」（下方 4 個連結）。
 - `Content` 插槽依彩種類型替換；號碼球、生肖、統計格文字直接在 instance 上覆寫。
 - 倒數剩餘時間很短時用 `State=Urgent`（紅底）。
 
 ## 文字
 - Hero 48px 標題、32px 倒數數字暫不套 text style（待補 Display 樣式）。
 
-## 待修正（2026-12-17 檢查）
-- 非 4 倍數尺寸：主視覺 767×400／945×400、倒數膠囊寬 122、「+」8×38、統計格寬 128.8。
-- 24 個節點座標為小數。
-- `balls`、`row` 間距綁外部 `Space/200`，改綁本檔 Space 變數。
-- 6 個卡片陰影寫死，改用 effect style。
+## 待修正（2026-12-17 更新）
+- 文字樣式綁外部 Font 變數，需測試後再換。
+- 彩種Logo 的 `Type` 屬性值仍是中文，改為英文。
+- 賽車號碼、彩種Logo 填色未綁變數。
+- Header 左右 padding 240 無對應 Space 變數。
+- Hero 48px／32px 暫不套 text style（待補 Display 樣式）。
+- 「00分10秒」紅底白字對比 3.91:1，未達 4.5:1。
