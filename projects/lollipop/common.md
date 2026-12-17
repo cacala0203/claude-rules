@@ -13,6 +13,18 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 只引用本檔（Theme）變數，不引用外部函式庫變數（例：外部 `Space/200`、`Space/100`、外部 Font 變數）。
 - 顏色一律綁 Color／Theme 變數，不寫死色值，不使用舊 paint style（六合彩、賓果、加拿大）。
 
+### 狀態色（Color collection，2026-12-17 新增）
+| 變數 | 值 | 用途 |
+|---|---|---|
+| accentHover | #F2A516 | accent 底按鈕 Hover |
+| accentPressed | #E0960E | accent 底按鈕 Pressed |
+| primaryHover | #6A3592 | primary 底元件 Hover（例：選中頁籤） |
+| focusRing | #2F7BE8 | 所有可互動元件的 Focus 外框（`Border/2`、外側） |
+| textDisabled | #A39BB0 | Disabled 文字 |
+
+- 互動狀態一律用以上變數，不用透明度或寫死色值做 Hover／Pressed。
+- 新增變數一律放本檔 Color／Theme collection，設定 scopes，不引用外部庫。
+
 ## 3. 尺寸、間距、圓角
 - 間距、padding、gap、圓角、元件尺寸使用 4 的倍數；不可用 2、6 等非 4 倍數值。
 - 間距一律綁 `Space/*`，圓角一律綁 `Radius/*`，不寫死數值。
@@ -57,6 +69,11 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 
 ## 7. 元件
 - 重複出現 2 次以上的區塊做成元件，PC、H5 共用同一主元件，不手刻 frame。
+- 主元件統一放 Guidelines page，依類型分 frame（例：「按钮元件」「卡片元件」）。
+- 可互動元件必須有完整狀態：`State=Default／Hover／Pressed／Focus／Disabled`；可切換的元件另加 `Selected=On／Off`（例：頁籤）。
+- 元件屬性名稱一律用英文：狀態用 `State`，文字用 `Label`，其他依用途命名（例：`Selected`、`Size`、`HasMore`、`Content`）；variant 值也用英文（例：`True／False`、`Default／Urgent`）。圖層與文案仍用簡體。
+- 文字內容用 TEXT 屬性 `Label`，不靠拆元件改字；可替換區塊用 INSTANCE_SWAP 插槽；巢狀元件（連結、倒數膠囊）設為 exposed instance。
+- 頁面上的按鈕、連結、頁籤、卡片一律用 instance，不手刻。
 
 ## 8. 彩種卡
 - 香港六合彩卡：4 個連結，無「更多」。
