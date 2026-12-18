@@ -102,7 +102,9 @@
 - 文字樣式：`{weight}/{size名}-{Weight}`，例 `bold/body3-Bold`。字型 Noto Sans SC。
 - 字級／行高：Headline1 20/28、Headline2 18/26、Headline3 16/24、body1 14/22、body2 13/22、body3 12/20、body4 11/16。
 - Icon：kebab-case，例 `chevron-down`。
-- 組件：PascalCase，例 `NavItem`、`TableCell`；號碼球為 `Ball_彩種`。
+- Frame（畫面、區塊、容器）名稱一律用繁體中文，前台 PC、後台 PC、H5 都一樣。例：`個人資訊`、`修改密碼`、`網路測速`。
+- 組件名稱用英文 PascalCase，例 `NavItem`、`TableCell`；號碼球為 `Ball_彩種`。前台 PC、後台 PC、H5 都一樣。
+- 變體屬性名稱與值可用繁體；畫面上的文字內容照設計稿（簡體字樣不改）。
 - 圓角變數：Radius/None 0、Small 2、Base 4、Large 8、Round 20、Circle。圓角一律綁變數，不直接填數字。
 - 圓角套用：
 
@@ -296,3 +298,8 @@
 ### 組件放置（Figma Guidelines）
 - `全域/…`：不含遊戲或頁面內容、各端都能用的基礎組件。`全域/一般組件` 現有：Checkbox、Radio、Input、多行訊息輸入框、Select、SelectOption、SelectMenu、TableCell、TableRow。
 - `前台組件`：含前台版面或遊戲內容（Header、導航、卡片、走勢、下注、前台彈窗等）。
+
+## 7. Git 協作
+- 各人改各自資料夾（例：後台改 `phoenix-backend-pc`，H5 改 `phoenix-frontend-h5`）：直接在 `main` 作業，不用開分支。開始前先 Pull，做完立刻 Commit、Push。
+- 要改 `common.md`（共用規則）：一律另開分支，例如 `common-圓角規則`，只改要改的那一段，開 PR 讓另一人看過再 Merge，Merge 後兩邊 Pull `main`。
+- 改 `common.md` 前先通知團隊。
