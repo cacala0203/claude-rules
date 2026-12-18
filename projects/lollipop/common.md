@@ -10,8 +10,10 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 主元件本身也必須符合本檔所有規則。
 
 ## 工作流程
-- 新畫面只先生成第一個 frame，使用者確認後再補完其餘；使用者明說「直接生成全部」時例外。
-- 一個 frame 對應一張草圖，草圖放在對應 frame 正下方；確認完成的草圖移到「草圖封存」頁。
+- 使用者一張一張貼草圖時，就一張一張出；新畫面先只生成第一個 frame，確認後再補完其餘。使用者說「大批」「全部做完」或「直接生成全部」時，才一次生成整批。
+- 一個 frame 對應一張草圖，草圖放在對應 frame 正下方；頁面變高時把那一排草圖整排往下移，不可與設計稿重疊。
+- 確認完成的草圖移到「草圖封存」頁，名稱和座標不變，不刪除。
+- 草圖截圖被切掉的地方，推測補上後要回報；使用者確認過的推測照做。
 - 草圖資料照放，只推斷草圖沒有的欄位；不影響版型的規則不用再確認。
 - 草圖與現有元件、PC首頁對同一物件畫法不同時，以現有元件為準。
 - 不改使用者手動調過的間距（例：Footer、香港六合彩連結的 padding 40）。
@@ -25,13 +27,18 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 ### 狀態色（Color collection，2026-12-17 新增）
 | 變數 | 值 | 用途 |
 |---|---|---|
-| accentHover | #F2A516 | accent 底按鈕 Hover |
-| accentPressed | #E0960E | accent 底按鈕 Pressed |
+| accent | #EC9D00 | 主要黃色（使用者調整，原色看不清楚） |
+| accentHover | #EEA91F | accent 底按鈕 Hover（accent 混白 12%） |
+| accentPressed | #D48D00 | accent 底按鈕 Pressed（accent 混黑 10%） |
 | primaryHover | #6A3592 | primary 底元件 Hover（例：選中頁籤） |
 | focusRing | #2F7BE8 | 所有可互動元件的 Focus 外框（`Border/2`、外側） |
 | textDisabled | #A39BB0 | Disabled 文字 |
+| overlay | #000000，透明度 40% | 彈窗遮罩專用 |
+| orange | #EA580C | `標籤/NEW` 底色專用（白字對比 3.56） |
+| accentText | #A16207 | 黃色系文字專用（例：冷熱分析「温」）；對比白底 4.92、bg 4.55、tableHeader 4.38 |
 
 - 互動狀態一律用狀態色變數，不用透明度或寫死色值做 Hover／Pressed。
+- accent 系列底色上的文字一律用深色 `text`（#241733），不放白字（對比：accent 7.54、hover 8.3、pressed 6.11）。套用：Button/Primary `Size=Large` 各狀態、PC首頁「查看走势」、走勢格 `Color=Accent`。
 - 不自行新增變數；只有使用者要求時才新增，放本檔 Color／Theme collection、設定 scopes、命名沿用現有風格，不引用外部庫。
 
 ### 表格顏色
@@ -63,9 +70,16 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 | Radius/Round | 20 | 卡片、按鈕 |
 | Radius/Circle | — | 膠囊、圓形 |
 
+### 畫布高度
+- 畫布最小高 919：page frame 設 `minHeight=919`、高度 hug。
+- 主內容設 hug，`minHeight = 919 − Header − Footer − 間距`。
+- 不把主內容設成 FILL（會裁掉內容），也不用 spacer frame（會產生小數高度）。
+- PC首頁維持 1610 高，不受此規則影響。
+
 ## 4. 文字
 - 文字一律套 text style（family、weight、size、line-height 由樣式決定），不另外綁 Font 變數。
 - 最小字級 12px。
+- 卡片主標題用 Headline2（18）；卡片內子標題全站統一 Headline3-Bold（16），例：選號分析、統計結果的標題。
 - 文字與背景對比至少 4.5:1（WCAG AA）；12px 字不使用低對比色。
 - 20px 以上文字樣式暫不套用（Hero 32／48 待補 Display 樣式）。
 
@@ -91,7 +105,7 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 描邊（stroke）一律 1.5 寬。
 - 改尺寸只能直接改寬高，不能用縮放工具（K）或縮放比例，否則描邊會跟著變粗或變細。
 - 描邊若被改過，改回 1.5，或重新放一個 instance。
-- 部分 icon 含填色的 union 圖層，換色時 fill 與 stroke 都要改。
+- lucide icon 帶 BOOLEAN_OPERATION union 時，畫面顯示的是 union 的 fill；換色要改 union 的 fill，不能只改 stroke。
 - 顏色綁變數，與同一格的文字同色；Disabled 用 `textDisabled`。
 - 文字裡不放符號箭頭或符號（`>`、`<`、`…`、`+`），改用 icon：`chevron-right`、`chevron-left`、`ellipsis`、`plus`。
 - 溫馨提示 icon 用 `lightbulb`，顏色 `primary`。
@@ -107,7 +121,8 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 所有表頭、標題列一律用 `tableHeader`。
 
 ## 7. 元件
-- 重複出現 2 次以上的區塊做成元件，PC、H5 共用同一主元件，不手刻 frame。
+- 重複出現 2 次以上的區塊做成元件，PC、H5 共用同一主元件，不手刻 frame；內容卡片外框、表格外框維持 frame。
+- 勾選、單選標記做成固定尺寸的獨立元件，不用 frame 拼。
 - 主元件統一放 Guidelines page，依類型分 frame（例：「按鈕元件」「卡片元件」）。
 - 可互動元件必須有完整狀態：`State=Default／Hover／Pressed／Focus／Disabled`；可切換的元件另加 `Selected=On／Off`（例：頁籤）。
 - 元件屬性名稱一律用英文：狀態用 `State`，文字用 `Label`，其他依用途命名（例：`Selected`、`Size`、`Type`、`Content`、`Color`、`Number`、`Unit`、`Sound`、`Layout`）；variant 值也用英文（例：`True／False`、`Default／Urgent`）。文案用簡體；圖層與元件名稱用繁體。
@@ -129,13 +144,19 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 大小分界：時時彩總和 ≥23 為大；賽車冠亞和 ≥11 為大。
 - 倒數方塊：六合彩顯示「時:分:秒」三格；短期彩種（時時彩、賽車）隱藏「時」，只顯示「分:秒」。
 
+## 頁面整理
+- 「草圖封存」頁：39 張草圖（含本次新增時時彩 7、賽車 7），座標維持原樣。
+- 「分析-暫緩」頁：26 張分析設計稿（六合彩 12、時時彩 7、賽車 7）從 PC 頁移入，座標不變、可見性關閉，先不給開發看。
+  - 還原：打開這些圖層，整批移回 PC 頁。
+  - 限制：同檔案內的頁面無法真正對檢視者隱藏；分析頁用到的元件仍在元件區。
+- PC 頁目前只有 PC首頁與三個彩種的開獎結果系列，共 14 張。
+
 ## 待確認
 - Theme 缺 Radius 12、16（目前實際最常用），補上前不得寫死。
 - Theme 缺大型間距（例：PC Header、Footer 左右 padding 240 無對應變數）。
 - Theme 缺 Display 級文字樣式（20px 以上）與 12 以下字級。
 - 「00分10秒」紅底白字倒數對比 3.91:1，未達 4.5:1，需調整配色。
 - 文字樣式目前綁外部 Font 變數，需測試後再換成本檔設定。
-- NEW 標籤需要橘紅語意色（badge）變數，是否新增待決定；目前暫用 `accent`。
 - 按鈕是否新增白底描邊（Outline）樣式，待決定。
 - 紅、藍、綠文字在白底的對比約 3~4:1，未達 4.5:1；因三色與號碼球共用，暫不調整。
 - 五行、家禽野獸對照表需 SA 提供；表格「特码五行」可能與對照表不一致（例：45），確認前不改。

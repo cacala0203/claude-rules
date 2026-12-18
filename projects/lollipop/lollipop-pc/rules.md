@@ -67,8 +67,8 @@
 - Link 文字不加「>」或「›」，箭頭由元件內建的 chevron-right 顯示。
 - 分頁的上一頁／下一頁箭頭與「…」用 Tab 的 `Show Icon`／`Icon`／`Show Label`，icon 為 chevron-left／chevron-right／ellipsis。
 - 聲音按鈕：`Sound=On` 顯示「关闭声音」＋ volume-2，`Sound=Off` 顯示「开启声音」＋ volume-x；沒有 Label 屬性，文字跟著 Sound 切換。
-- 標籤/NEW：底色 `accent`，文字 body3-Bold，左右 padding 4，圓角 `Radius/Base`（橘紅語意色待確認）。
-- Button/Primary `Size=Large`：accent 黃，PC首頁大按鈕，維持原樣。
+- 標籤/NEW：底色 `orange`，白字 body3-Bold，左右 padding 4，圓角 `Radius/Base`。
+- Button/Primary `Size=Large`：accent 黃底、深色 `text` 文字（見 common.md），PC首頁大按鈕。
 - Button/Primary `Size=Small`：primary 紫，高 40，padding、圓角、字級同 Button/Secondary；Hover 用 `primaryHover`、Pressed 用 `navy`、Focus 加 `focusRing`、Disabled 用 Disable 底色與 `textDisabled` 文字。
 - 分頁：頁碼項目一律 40×40，綁 `Size/Button/Large`；輸入框高 40，綁 `Size/Input/Large`。
 - 年份選擇：標籤「开奖年份」＋ calendar icon 16 ＋值；欄位寬 240，高度綁 `Input/Large`，圓角 `Radius/Base`，邊框 `line`。
@@ -96,6 +96,9 @@
 - 表頭、標題列用 `tableHeader`，斑馬紋用 `bg`，一般格用 `surface`（見 common.md「表格顏色」）。
 - 資料列（六合彩、時時彩、賽車）都有 `Row=Odd／Even` 屬性，依 common.md 斑馬紋規則交替使用。
 - 號碼統計表：單、雙欄位以欄組區分底色，值格用 `surface` 或 `bg`；成對數值多者紅、少者藍、相同綠。
+- 格線元件（例：路珠/大路格、路珠/小路格）最後一欄不畫右線、最後一列不畫下線，外框交給面板。
+- 面板外框一律用 INSIDE 描邊，避免被上層 clipsContent 裁掉。
+- 圖例區上下左右置中。
 - 統計表名次欄組交錯（common.md「表格」）適用：時時彩的總和、第一至第五球；賽車的冠亞和、第一至第五名龍虎、冠軍至第十名等各組。
 
 ### 表格欄寬
@@ -115,9 +118,9 @@
 - 時時彩、賽車的樣式標籤欄寬 96。
 
 ### 冷熱分析
-- 冷熱標籤：只改文字顏色、沒有底色；冷 `ballBlue`、溫 `accent`、熱 `ballRed`；字級 `regular/body1-Regular` 14px，尺寸 hug。
+- 冷熱標籤：只改文字顏色、沒有底色；冷 `ballBlue`、温 `accentText`、熱 `ballRed`；字級 `regular/body1-Regular` 14px，尺寸 hug。
 - 形態標籤：同樣只改文字顏色、沒有底色。
-- 冷熱分析/表頭：首欄 Label 可切換「号码」或「形态」；欄寬依序 320、320、424、fill。
+- 冷熱分析/表頭（原「冷熱分析/表頭_時時彩」改名，時時彩、賽車共用）：首欄 Label 可切換「号码」或「形态」；欄寬依序 320、320、424、fill。
 - 資料列高 44。
 - 頁面：「冷熱分析-雙面」對應雙面波色，7 列；「冷熱分析-號碼」13 列。
 - 結構：標題列（标题、溫馨提示、spacer、更新時間、手动刷新）→ 分類切換 → 位置切換 → 表格。
@@ -134,10 +137,91 @@
 - 半波 24 項；草圖重複的第二個「绿小」已改為「蓝小」（使用者已確認）。
 - 結構：標題列（选号分析、spacer、年份選擇、返回加拿大六合彩、特码分析）→ 選項面板 → 多行輸入框 → 操作列。
 - 操作列：「统计号码」用 Button/Primary `Size=Small`，「清空」用 Button/Secondary。
-- frame 固定 1920×1080，主內容設 fill，讓 Footer 貼在底部。
+- 畫布高度依 common.md「畫布高度」：最小高 919、主內容 hug，不設 FILL。
 
-### 頁面整理
-- 「草圖封存」頁收納 13 個從 PC 頁移過去、名稱以「草圖-」開頭的 frame。
+### 分析頁元件
+**表單標記**
+- 勾選標記：16×16，`Checked=On／Off`；勾 icon 12，union fill 用 `surface`。
+- 勾選框：內含勾選標記，屬性 `Label`、`Checked`。
+- 單選標記：圓 16、中間點 8，`Checked=On／Off`。
+- 單選框：內含單選標記，屬性 `Label`、`Checked`。
+
+**通用區塊**
+- 卡片標題列：`Type=開獎記錄／開獎記錄-多頁籤／冷熱分析／特碼分析／選號分析／位置走勢／路珠分析`，屬性 `Title`、`Show Checkbox`。
+- 溫馨提示（`Label`、`Content`）、更新時間（`Label`、`Time`）。
+- 冷熱分析/分類切換、冷熱分析/位置切換、選號分析/操作列。
+
+**彈窗**
+- 彈窗：屬性 `Title`、`Content`（INSTANCE_SWAP）。
+- 彈窗內容/統計結果、彈窗遮罩（用 `overlay`）。
+- 統計結果/標題列、統計結果/分組摘要。
+
+**冷熱分析**
+- 冷熱分析/資料列_時時彩：`Row=Odd／Even`。
+- 冷熱分析/資料列_賽車：`Row=Odd／Even` × `Count=On／Off`；`Count=On` 時熱欄的球換成號碼球_賽車/次數。
+- 熱號角標：16 圓形，底色 `ballRed`，白色 12px 粗體字，描邊 `surface`，屬性 `Count`；維持 16（使用者已確認）。
+- 號碼球_賽車/次數：28 號碼球，右上角放熱號角標（x18、y−6），屬性 `Ball`（INSTANCE_SWAP）。
+
+**位置走勢**
+- 走勢格：`Color=Default／Blue／Red／Green／Primary／Accent`，52×32。
+- 走勢設定列：查询范围、显示设置、形状、颜色。
+- 位置走勢/表頭、位置走勢/資料列（`Row=Odd／Even`）：時時彩、賽車共用；賽車號碼欄標籤改為 1–10。
+- 位置切換_時時彩：第一球到第五球。
+- 位置切換_賽車：`Type=位置走勢`（冠军～第十名）、`路珠`（冠军～第十名＋冠亚和）、`龍虎`（冠军～第五名）。
+- 號碼方塊_走勢：方形命中，圓角 `Radius/Base`。
+- 數據統計/表頭、數據統計/資料列（`Row=Odd／Even`）：首欄寬 248（＝期数＋开奖号码兩欄）。
+- 指標解釋：底色 `tableHeader`、描邊 `line`、圓角 `Radius/Large`、padding 12／16。
+
+**路珠**
+- 路珠：28 圓，`Color=Red／Blue／Green`，屬性 `Label`。
+- 路珠標記：16，`Style=Ring／Dot／Slash` × `Color=Red／Blue`。
+- 路珠/大路格：35 欄 × 6 列，每格 36；路珠/小路格：14 欄 × 6 列，每格 24。
+- 路珠/圖例項：`Size=Large／Small`，屬性 `Count`；巢狀 instance 不能 resize，大小用 variant 切換。
+- 路珠/玩法切換（時時彩）、路珠/玩法切換_賽車（大小、单双、龙虎）。
+- 路珠/問路：`Color=Red／Blue`，屬性 `Label`；描邊 2px 用 `ballRed`／`ballBlue`，內放 Ring、Dot、Slash 三個標記，顏色與外框相反。
+- 路珠/查看更多：Button/Secondary「查看更多（当天）」＋ muted 說明文字。
+
+### 走勢與路珠規則
+| 欄位 | 走勢格顏色 |
+|---|---|
+| 大、0路 | Blue |
+| 小、双、1路、降 | Red |
+| 单、2路 | Green |
+| 质、升 | Primary |
+| 合、平 | Accent（深色字） |
+
+**位置走勢**
+- 012路每列只亮一格；例外：賽車遺漏分層草圖 3519552、3519551 兩期有兩格同時亮，照草圖放。
+- 命中球照欄位號碼放，草圖寫錯以欄位為準（使用者已確認）。
+- 折線：`ballBlue`、2px、round cap；每段兩端各縮 14px 避開球；放表格最上層、absolute 定位。
+- 遺漏分層：從最新一期往下到該號碼上次命中為止的格子，底色用 `Disable`。
+- 「方形」用號碼方塊_走勢，「圆型」用號碼球；顏色預設「彩色」。
+- 賽車開獎號碼欄第一個號碼（目前位置號碼）用 `ballRed`；時時彩草圖沒有，不統一。
+
+**路珠**
+- 下三路（大眼仔、小路、曱甴路）細格資料為示意，實際資料由開發抓。
+- 選球那一排照草圖放。
+- 路珠頁下方固定放「查看更多」；大小、單雙頁再加問路框（大问路／小问路、单问路／双问路），龍虎頁沒有問路。
+
+### 分析頁結構（目前放在「分析-暫緩」頁）
+**六合彩**
+- 號碼分析（特碼分析）、選號分析 7 頁、統計號碼、統計號碼-彈窗。
+- 統計號碼依現行版面重排；彈窗白底，遮罩用 `overlay`。
+
+**時時彩**
+- 冷熱分析：第一球到第五球 5 列，用號碼球_時時彩。
+- 位置走勢：12 期，有折線。
+- 路珠分析 5 頁：龍虎和、總和大小、總和單雙、球大小、球單雙。
+
+**賽車**
+- 冷熱分析：冠军到第十名 10 列，用號碼球_賽車；亚军的「温」格照草圖留空。
+- 冷熱分析-顯示熱號次數：勾選框打勾，熱欄顯示次數角標。
+- 位置走勢：12 期，冠军位，有折線。
+- 位置走勢-遺漏分層：10 期，勾選遗漏分层、形状選方形；下方有數據統計表（6 列）與指標解釋。
+- 路珠分析 3 頁：大小、單雙、龍虎；位置和玩法分兩排切換。
+
+**共通**
+- 子導覽不加「玩法规则」。
 
 ### Footer
 - 細節以使用者在 Figma 調整後的版本為準。
