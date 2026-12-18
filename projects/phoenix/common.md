@@ -268,17 +268,27 @@
 - 分頁、空狀態、側邊選單樣式尚未定義。
 - Input 錯誤提示文字尚未做成變體（佔位字已有 Placeholder 狀態）。
 - GameNav 有 宾果赛车(前1)、(后1)，清單沒有。
+- 宾果六合彩、英國天天彩的下注表結構尚未確認，TableRow 是否需要「球＋文字＋輸入框」變體待定。
 - 「选择显示游戏」彈窗只有 13 個彩種，缺 宾果赛车(后)、宾果时时彩(一)～(四)。
 - 英国飞艇、快三的球組件未定。
 
 ### 彈窗（PC）
-共通：背景遮罩黑 40%；彈窗 Fill/Blank（底層樣式沿用組件）、圓角 2。
+共通：背景遮罩用變數 `Overlay/Mask`（黑 40%，來源 Color/Light/Overlay/Mask）；彈窗底色綁 `Bg/Overlay`；圓角 `Radius/Small`（2）。
 
 | 彈窗 | 組件 | 尺寸 | 結構 |
 |---|---|---|---|
 | 客服 | `客服諮詢視窗` | 415×314，左上角 | 品牌標頭（Primary/color-dark-2＋`Logo_KOVA`，高 76）→ 歡迎標題 → `多行訊息輸入框`（383×86）→ `Button` 主要「发送」（H5 尺寸，高 36） |
 | 設置（選擇顯示遊戲） | `Popup/选择显示游戏` | 寬 280，置中 | TitleBar（Fill/Light，高 44，標題＋X）→ `彩種排序列表`（高 37，含上下箭頭）→ 底部（Error/color-8、提示 Text/Red、`Button` PC：确认主要、取消／重置次要） |
 | 网络测速 | `Popup/测速` | 寬 400，置中 | TitleBar（同設置彈窗）→ 兩張 `TableCell` 格線表（欄寬 220／86／52） |
+
+### 間距
+- 內距、間距一律綁 `Space/…` 變數，取 4 的倍數；遇到 6、7、13 這類值，取最接近的變數（QuickInput 內距 6／8、Popup/选择显示游戏 間距 12）。
+
+### TableRow（下注表的列）
+- 屬性：欄數（1／2／3）、類型（表頭／資料）、球（否／是，僅 2 欄）、封盤（否／是，僅資料列）、底線（有／無）。
+- 結構：橫向 auto layout，裡面是 `TableCell` 實例（置中對齊、寬度 FILL）。表頭高 24、資料列高 28。
+- 下注表、名次表、冠亚和表的列一律用 `TableRow` 實例，不手建 row frame；改文字／球號／輸入框時改實例內的 TableCell。
+- `DragonRankContent`（長龍排行）也用 `TableRow`（欄數=2）；期數文字用 Text/Red（實例內覆寫顏色，不另做變體）。
 
 ### 組件放置（Figma Guidelines）
 - `全域/…`：不含遊戲或頁面內容、各端都能用的基礎組件。`全域/一般組件` 現有：Checkbox、Radio、Input、多行訊息輸入框、Select、SelectOption、SelectMenu、TableCell、TableRow。
