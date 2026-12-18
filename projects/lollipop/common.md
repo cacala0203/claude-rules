@@ -1,13 +1,22 @@
 # Lollipop（棒棒糖開獎網）全域規則
 
 PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看各端檔案。
-整理自 Figma 檢查報告（2026-12-17，PC page「PC首頁」、H5 page「H5首頁」及 Guidelines 主元件）。
+整理自 Figma 檢查報告（2026-12-17，PC page「PC首頁」、H5 page「H5首頁」及 Guidelines 主元件），2026-12-18 更新。Figma 檔案：ThDq8fsE4NpVWHviD7Qxt6。
 
 ## 1. 基本原則
 - 內容以 PC 為準，H5 向 PC 對齊（彩種、頁籤、連結、頁尾）。
 - 語言：畫布內設計稿文案用簡體中文；圖層、元件、frame 名稱用繁體中文；元件屬性名與 variant 值用英文；溝通、註解用繁體中文。
 - PC 與 H5 分開 page，frame 命名「PC首頁」「H5首頁」；對應 `lollipop-pc`、`lollipop-h5`。
 - 主元件本身也必須符合本檔所有規則。
+
+## 工作流程
+- 新畫面只先生成第一個 frame，使用者確認後再補完其餘；使用者明說「直接生成全部」時例外。
+- 一個 frame 對應一張草圖，草圖放在對應 frame 正下方；確認完成的草圖移到「草圖封存」頁。
+- 草圖資料照放，只推斷草圖沒有的欄位；不影響版型的規則不用再確認。
+- 草圖與現有元件、PC首頁對同一物件畫法不同時，以現有元件為準。
+- 不改使用者手動調過的間距（例：Footer、香港六合彩連結的 padding 40）。
+- 「版本二」「版本四-Bryan」「版本三-必贏版」三頁不動。
+- 每次修改前後各存一次 Figma 版本。
 
 ## 2. 變數
 - 只引用本檔（Theme）變數，不引用外部函式庫變數（例：外部 `Space/200`、`Space/100`、外部 Font 變數）。
@@ -23,7 +32,7 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 | textDisabled | #A39BB0 | Disabled 文字 |
 
 - 互動狀態一律用狀態色變數，不用透明度或寫死色值做 Hover／Pressed。
-- 新增變數一律放本檔 Color／Theme collection，設定 scopes，不引用外部庫。
+- 不自行新增變數；只有使用者要求時才新增，放本檔 Color／Theme collection、設定 scopes、命名沿用現有風格，不引用外部庫。
 
 ### 表格顏色
 | 變數 | 值 | 用途 |
@@ -32,7 +41,7 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 | bg | #F7F5FA | 斑馬紋：資料列 `Row=Even`、統計表偶數組數值格 |
 | surface | #FFFFFF | 一般格：資料列 `Row=Odd`、統計表奇數組數值格 |
 
-- `tableHeader` 由原 `zebraGroup` 改名；`zebra` 變數已刪除，不再使用。
+- `tableHeader` 由原 `zebraGroup` 改名；`zebra` 變數已刪除，不再使用；`tint` 不再用在表頭。
 
 ## 3. 尺寸、間距、圓角
 - 間距、padding、gap、圓角、元件尺寸使用 4 的倍數；不可用 2、6 等非 4 倍數值。
@@ -77,13 +86,16 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 圖層禁止預設名稱（Frame／Rectangle／Vector／Ellipse／icon），icon 以「icon/用途」命名。
 
 ### Icon
-- 一律使用 Guidelines 的 Icons 系列，不自行手繪或另做 icon 元件（舊 Icon/喇叭、Icon/電視已刪除）。
-- 尺寸只用 12、16、24。
+- 一律使用 Guidelines 的 Icons 系列（lucide），不自行手繪或另做 icon 元件（舊 Icon/喇叭、Icon/電視已刪除）。
+- 尺寸只用 12、16、24，常用 12、16。
 - 描邊（stroke）一律 1.5 寬。
 - 改尺寸只能直接改寬高，不能用縮放工具（K）或縮放比例，否則描邊會跟著變粗或變細。
 - 描邊若被改過，改回 1.5，或重新放一個 instance。
+- 部分 icon 含填色的 union 圖層，換色時 fill 與 stroke 都要改。
 - 顏色綁變數，與同一格的文字同色；Disabled 用 `textDisabled`。
 - 文字裡不放符號箭頭或符號（`>`、`<`、`…`、`+`），改用 icon：`chevron-right`、`chevron-left`、`ellipsis`、`plus`。
+- 溫馨提示 icon 用 `lightbulb`，顏色 `primary`。
+- 表頭排序 icon 用 `chevrons-up-down`，尺寸 12。
 
 ### 表格
 - 格線每格只畫右線與下線，顏色 `line`、粗細 `Border/1`；列本身不加邊框。
@@ -101,6 +113,7 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 元件屬性名稱一律用英文：狀態用 `State`，文字用 `Label`，其他依用途命名（例：`Selected`、`Size`、`Type`、`Content`、`Color`、`Number`、`Unit`、`Sound`、`Layout`）；variant 值也用英文（例：`True／False`、`Default／Urgent`）。文案用簡體；圖層與元件名稱用繁體。
 - 文字內容用 TEXT 屬性 `Label`，不靠拆元件改字；可替換區塊用 INSTANCE_SWAP 插槽；巢狀元件（連結、倒數膠囊）設為 exposed instance。
 - 頁面上的按鈕、連結、頁籤、卡片一律用 instance，不手刻。
+- 顏色固定的標籤一律做成 variant，不用 override 直接換色。
 - 元件內的 icon 用 `Show Icon`（開關）＋ `Icon`（INSTANCE_SWAP）控制；只有 icon 的狀態用 `Show Label` 關掉文字。
 
 ## 8. 彩種卡
