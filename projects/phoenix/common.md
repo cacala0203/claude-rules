@@ -2,6 +2,7 @@
 
 三端都要遵守。各端另有自己的 `rules.md`，先看本檔，再看各端檔案。
 整理自方舟改版規則文件（2026-12-11～12-16）。
+規則有改動時，直接更新本資料夾的 md 檔。
 
 ## 1. 基本原則
 - 紅黃（紅金）配色。
@@ -59,6 +60,7 @@
 |---|---|
 | Table/Header | #D6B98E |
 | Table/Label | #EADBC4 |
+| Table/Selected | #EAEAFF |
 | Disabled/Bg | #F8F1E4 |
 | Disabled/Border | #DFCDB2 |
 | Disabled/Text | #BCAB9B |
@@ -70,6 +72,20 @@
 | Lottery/Red | #9B2438 |
 | Lottery/Blue | #245B8A |
 | Lottery/Green | #286A47 |
+
+### 有色文字（舊版有顏色＝有意義）
+舊版只要字有顏色，新版就換成相近色系的既有變數，不可改回黑字。
+| 舊版顏色 | 新版變數 | 用在 |
+|---|---|---|
+| 藍 | Text/Blue | 玩法名稱（特码、两面盘、整合）、快選連結、投注選項 |
+| 紅 | Text/Red | 賠率、今日輸贏、開獎倒數、長龍期數、分頁數字、前三中三后三 Active |
+| 綠 | Success/color | 期號、注单號、下注金额提示 |
+| 棕／金 | Warning/color | 生肖 |
+| 波色紅／藍／綠 | Lottery/Red／Blue／Green | 紅波、藍波、綠波的字 |
+
+**文字連結**（官方網站網址、英国福彩网、「详情」）用 `Text/Link`（紅 #8B1F1B），舊版是藍色也改紅。站內的快選、日期等藍字維持 Text/Blue。
+
+- 例外：快捷／一般切換（見 4.1）、分頁「首页／上一页／下一页／尾页」（用 Button「文字」類型預設色）不套藍字。
 
 ### Icon 色
 | 變數 | 色碼 | 用途 |
@@ -94,17 +110,23 @@
 ### 4.1 Button
 | 類型 | 預設 | 按下 | Active | 用途 |
 |---|---|---|---|---|
-| 主要 | Primary/color 底、白字 | color-dark-2 底 | color-dark-1 底＋Border/Base 框 | 確定、查詢、新增、修改 |
-| 次要 | Fill/Blank 底、Border/Base 框 | Fill/Light 底 | Primary/color-9 底、Primary 框與字 | 重置、返回、日期快選 |
+| 主要 | Primary/color 底、白字 | color-dark-2 底 | color-dark-1 底＋Border/Base 框 | 訂單、確定、確認、查詢、新增、GO、修改、快速關盤 |
+| 次要 | Fill/Blank 底、Border/Base 框 | Fill/Light 底 | Primary/color-9 底、Primary 框與字 | 重置、返回、日期快選、提醒、控盤切換 |
 | 文字 | 無底、Primary 字 | color-9 底 | color-8 底、color-dark-2 字 | 取消、編輯 |
-| 狀態-成功 | Success 框與字 | Success/color-9 底 | Success 實心、白字 | 啟用、成功、特碼 |
+| 狀態-成功 | Success 框與字 | Success/color-9 底 | Success 實心、白字 | 啟用、成功、特碼、非特碼 |
 | 狀態-危險 | Error 框與字 | Error/color-9 底 | Error 實心、白字 | 失敗、刪除 |
 | 狀態-處理中 | Info 框與字 | Info/color-9 底 | Info 實心、白字 | 處理中 |
-| 客服 | Header/Accent 底、耳機圖示 | Fill/Darkest 底 | Header/Accent 底＋Border/Base 框 | 在線客服 |
-| 強調 | Primary 底、Border/Dark 框、chevron-down | color-dark-2 底 | color-dark-1 底＋Border/Base 框 | 查看近期開獎 |
+| 客服 | Header/Accent 底、Text/Primary 字、耳機圖示 | Fill/Darkest 底 | Header/Accent 底＋Border/Base 框 | 在線客服 |
+| 強調 | Primary 底、Border/Dark 框、Header/Accent 字、chevron-down | color-dark-2 底 | color-dark-1 底＋Border/Base 框 | 查看近期開獎 |
 
 - 停用：Disabled/Bg、Border、Text（文字按鈕只改字色）。
 - PC 尺寸：高 24、Radius/Small、12px。
+- 寬度一律整數且為 4 的倍數（依內容寬往上取），不可有小數點；改按鈕文字後要重新取寬。
+- PC 按鈕最小寬度 56（主組件 Min width）；「文字」類型不設。
+- 最小寬度：PC 52、H5 64（文字按鈕不設），已設在 `Button` 組件的 min width。
+- 客服、強調按鈕固定帶圖示（PC 16、H5 20，與文字間距 4），寬度依內容。
+
+- 快捷／一般切換：Button 次要；選中＝狀態 Active，未選中＝狀態 預設（文字 Text/Primary）。各彩種一致。
 
 ### 4.2 Input／下拉／textarea
 | 狀態 | 底色 | 框線 1px |
@@ -115,31 +137,66 @@
 | 停用 | Disabled/Bg | Disabled/Border |
 | 錯誤 | Fill/Blank | Error/color |
 
-- PC 尺寸：高 20、Radius/Small、左右內距 4、body3。
+- PC 尺寸（`尺寸＝PC`，預設）：高 24；小尺寸（`尺寸＝sm`）：高 20。兩者皆 Radius/Small、左右內距 4、body3。
+- 與按鈕或「预设」勾選框放在同一列的 Input／下拉一律用 `尺寸＝PC`（24px）；表格格內等其他地方可用 `sm`。
+- 下拉選單用 `Select` 組件（不用 Input 代替）：`尺寸＝PC`（24，預設）／`sm`（20）；狀態 預設、Hover、展開、停用、錯誤。
+- 選項清單用 `SelectMenu`＋`SelectOption`：預設 Fill/Blank、Hover Fill/Light、選中 Primary/color-9 底＋Primary 字、停用 Disabled/Text。
 - 下拉圖示：收合 chevron-down、展開 chevron-up，不用文字符號。
+- 文字 Text/Primary，停用 Disabled/Text；預設寬 160，可拉寬。
 
 ### 4.3 Checkbox／Radio
 - 16×16，與文字間距 4，文字 body3。多選用 Checkbox，單選用 Radio。
 - 選中：Checkbox 為 Primary 底白勾；Radio 為 Primary 框＋8×8 圓點。
 - 未選：Fill/Blank 底、Border/Darker 框。停用：Disabled 色。
-- 群組：上方放 GroupTitle，選項間距 8。
+- 文字 Text/Primary；Checkbox 勾為 check 圖示 12。
+- 群組：上方放 GroupTitle，選項間距 8，需要換行用 Wrap。
+- GroupTitle：`bold/body3-Bold` 標題＋1px Border/Light 延伸線，間距 8。
 
 ### 4.4 Icon
 - 線條式、描邊 1.5；尺寸 12／16／20／24。
+- 只用 Guidelines 頁的 Icon 組件實例，不貼向量、不攤平。
+- 顏色綁本機 Theme 的 `Icon/*` 變數，不綁遠端函式庫變數。
 - 顏色在主組件綁定，實例不覆寫；單一圖示只用一個顏色。
 
 ### 4.5 表格
 | 部位 | 底色 | 文字 |
 |---|---|---|
-| 表頭 | Table/Header（不用漸層） | 粗體 Text/Primary（強調欄 Text/Red） |
+| 表頭 | Table/Header（不用漸層；下注區表格例外，見下） | 粗體 Text/Primary（強調欄 Text/Red） |
 | 資料格 | Fill/Blank | Text/Primary |
-| 首欄分類 | Fill/Dark | 依各頁 |
+| 首欄分類／標籤格 | Fill/Base | 依各頁 |
 | 小計／總計 | Fill/Base | 粗體 |
 
+> 同一張表同時有首欄分類與小計／總計列時（兩者同為 Fill/Base），總計列上方加一條較深的 1px 線區隔，底色不改。
+
+- 下注區表格表頭用 Color Style `淺咖漸層`（各彩種一致）；統計、長龍、走勢維持原底色；下注區頁籤見下。
 - 框線 Border/Light 1px。沒有小計需求就不加。
-- TableCell：表頭高 24、資料列高 28、左右內距 8。Hover 為 Fill/Extra Light（暫定），選中為 Primary/color-7。
+- 格預設只有底線（停押格例外，四邊 Disabled/Border）。需要舊版格線樣式時，`TableCell` 設 `右線＝有`；最右一欄維持 `無`（由外框呈現）。开奖结果表用格線。
+- 組件集內每個變體寬高用 FIXED、不用 FILL，且都要有 Content 外層。
+- TableCell：預設寬 100、資料列高 28、左右內距 8。Hover 為 Fill/Extra Light（暫定），選中為 Table/Selected。
 - 外圍一圈框線；最後一列移除底線（TableRow 設「末列＝是」）。
+- 重疊的框線只保留 1px：表格最下面一列不畫底線、最右邊一欄不畫右線（交給外框或卡片框）；停押格也一樣，相鄰邊只畫一邊。
 - 並排表格列數要相同，不足補空值列。
+
+#### 下注區頁籤（SubTabs：前三／中三／后三）
+| 狀態 | 底色 | 文字 |
+|---|---|---|
+| 預設 | 淺咖漸層（Color Style） | 粗體 Text/Primary |
+| Hover | Fill/Base | 粗體 Text/Primary |
+| Active | 深咖漸層（Color Style） | 粗體 Text/Red |
+
+- 組件：`SubTabs`（屬性「選中」＝前三／中三／后三），內含 `TabItem`（屬性「文字」「狀態」）。
+- 同一時間只有一個 Active；點擊切換、滑過顯示 Hover。
+
+- RD 沒有 Figma 付費席位，看不到 Dev Mode Annotation。互動狀態（如列 Hover）一律在畫面旁放畫布「RD說明」框：觸發方式、色票名稱＋色碼、預設與該狀態對照。
+
+#### 網速時間狀態
+| 狀態 | 例 | 文字顏色 |
+|---|---|---|
+| 快速 | 26毫秒 | Success/color |
+| 一般 | 127毫秒、测速中... | Text/Primary |
+| 超时 | 超时 | Error/color |
+
+目前使用中的線路名稱用 Success/color。快速／一般的毫秒分界：待確認。
 
 ### 4.6 開獎號碼球
 | 組件 | 彩種 | 外形 | 球號 |
@@ -147,9 +204,14 @@
 | Ball_Car | 賽車 | 方形 26×26、圓角 6 | 1–10（10 色） |
 | Ball_SSC | 時時彩 | 圓 24 | 0–9（藍） |
 | Ball_Happy | 快樂彩 | 圓 24 | 01–20（19、20 紅） |
-| Ball_Six | 六合彩 | 圓 24 | 01–49（紅／藍／綠波） |
+| Ball_Six | 六合彩系列（賓果、加拿大、香港六合彩、天天彩） | 圓 24 | 01–49（紅／藍／綠波） |
 
 - 用實例切換球號，不手改顏色或文字。
+- 球號 `bold/body1-Bold` 置中；球體帶內緣亮邊、外陰影，數字帶輕陰影。
+- Ball_Car 字色：1、7 號黑字，其餘白字。
+- 紅波：01 02 07 08 12 13 18 19 23 24 29 30 34 35 40 45 46
+- 藍波：03 04 09 10 14 15 20 25 26 31 36 37 41 42 47 48
+- 綠波：05 06 11 16 17 21 22 27 28 32 33 38 39 43 44 49
 - 漸層使用 Figma Color Styles（`彩球/…`），改色改 Style，不改組件。色標不需要綁變數。
 
 | Style | 漸層 |
@@ -160,17 +222,56 @@
 | 彩球/Six-Green | #34D399→#059669→#047857 |
 | 彩球/Six-Blue | #38BDF8→#0284C7→#0369A1 |
 
+### 4.7 六合彩系列
+- 賓果六合彩、加拿大六合彩、香港六合彩、天天彩：玩法規則與號碼球都一樣（球用 Ball_Six）。
+- 畫面與組件共用，各彩種只換名稱、期數與開獎資料。
+
+### 4.8 彩種清單（簡體，畫面文字照此寫法）
+| 系列 | 彩種 | 球組件 |
+|---|---|---|
+| 賽車 | 英国赛车、英国极速赛车、宾果赛车(前)、宾果赛车(后) | Ball_Car |
+| 飛艇 | 英国飞艇 | 待確認 |
+| 時時彩 | 英国时时彩、英国极速时时彩、宾果时时彩(一)～(四) | Ball_SSC |
+| 快樂彩 | 英国快乐彩、英国极速快乐彩 | Ball_Happy |
+| 快三 | 英国快三、英国极速快三 | 待確認 |
+| 六合彩 | 香港六合彩、宾果六合彩、英国天天彩 | Ball_Six |
+
+- 共 18 個；下注状况的彩種按鈕依清單順序：英国赛车、英国极速赛车、英国飞艇、英国时时彩、英国极速时时彩、英国快乐彩、英国极速快乐彩、英国天天彩、英国快三、英国极速快三、香港六合彩、宾果六合彩、宾果赛车(前)、宾果赛车(后)、宾果时时彩(一)、(二)、(三)、(四)。
+
 ## 5. 前台導航（Header）
 寬 1920 的前台版型。
 
 - `Header`：高 52；Logo、開獎資訊、導航、帳號、右側尾段（484）。
 - `NavItem`（48×20）：預設白字、Hover 加底線、按下 Primary/color-7、Active Header/Accent。
 - 導航兩列，每列 4 項，項目與分隔線間距 8。
-- `GameNav`：高 32。`GameNavTab` 預設透明白字、Hover Primary/color-dark-1、Active Fill/Base＋Text/Primary。
-- `SubNav`：高 20、底色 Header/Start。`SubNavItem` Active 為 Header/Accent 粗體。
+- `NavItem` 可開左／右圖示（16，與文字間距 4），圖示與文字同色。
+- `GameNav`：高 32。`GameNavTab` 預設透明白字、Hover Primary/color-dark-1、Active Fill/Base＋Text/Primary。左右內距 16、上下 6。
+- GameNav 彩種連結分隔線 1×16（Primary/color）。右側「在线客服」用客服按鈕。
+- `SubNav`：高 20、底色 Header/Start。`SubNavItem` 預設白字、Hover 加底線、Active 為 Header/Accent 粗體。
+- SubNav 左右內距 12、項目間距 8；分隔用 `NavDivider`（1×12、Primary/color-5），不用「|」文字。
 - 同一時間只有一個 Active（GameNav 的頁籤與連結各一個）。
 
 ## 6. 待確認
 - 號碼球屬性名稱不一致，建議統一為「球號」。
 - Checkbox／Radio 的 Hover、聚焦、錯誤狀態。
 - 分頁、空狀態、側邊選單樣式尚未定義。
+- Input 錯誤提示文字、佔位字尚未做成變體。
+- GameNav 有 宾果赛车(前1)、(后1)，清單沒有。
+- 「选择显示游戏」彈窗只有 13 個彩種，缺 宾果赛车(后)、宾果时时彩(一)～(四)。
+- 英国飞艇、快三的球組件未定。
+
+### 彈窗（PC）
+共通：背景遮罩黑 40%；彈窗 Fill/Blank（底層樣式沿用組件）、圓角 2。
+
+| 彈窗 | 組件 | 尺寸 | 結構 |
+|---|---|---|---|
+| 客服 | `客服諮詢視窗` | 415×314，左上角 | 品牌標頭（Primary/color-dark-2＋`Logo_KOVA`，高 76）→ 歡迎標題 → `多行訊息輸入框`（383×86）→ `Button` 主要「发送」（H5 尺寸，高 36） |
+| 設置（選擇顯示遊戲） | `Popup/选择显示游戏` | 寬 280，置中 | TitleBar（Fill/Light，高 44，標題＋X）→ `彩種排序列表`（高 37，含上下箭頭）→ 底部（Error/color-8、提示 Text/Red、`Button` PC：确认主要、取消／重置次要） |
+| 网络测速 | `Popup/测速` | 寬 400，置中 | TitleBar（同設置彈窗）→ 兩張 `TableCell` 格線表（欄寬 220／86／52） |
+
+### 組件放置（Figma Guidelines）
+- `全域/…`：不含遊戲或頁面內容、各端都能用的基礎組件。`全域/一般組件` 現有：Checkbox、Radio、Input、多行訊息輸入框、Select、SelectOption、SelectMenu、TableCell、TableRow。
+- `前台組件`：含前台版面或遊戲內容（Header、導航、卡片、走勢、下注、前台彈窗等）。
+
+## 7. 工時紀錄
+- 每出一頁，在 `工時紀錄.md` 加一列：開始、交付時間、製作分鐘數、檢查修改分鐘數。
