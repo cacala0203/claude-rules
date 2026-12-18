@@ -181,11 +181,24 @@
 
 > 同一張表同時有首欄分類與小計／總計列時（兩者同為 Fill/Base），總計列上方加一條較深的 1px 線區隔，底色不改。
 
-- 下注區表格表頭用 Color Style `淺咖漸層`（各彩種一致）；統計、長龍、走勢維持原底色；下注區頁籤見下。
+- 下注區表格表頭（`TableRow` 類型＝表頭）高 28，用 `TabItem` 組件（Color Style `淺咖漸層`，各彩種一致）；統計、長龍、走勢維持原底色；下注區頁籤見下。
 - 框線 Border/Light 1px。沒有小計需求就不加。
 - 格預設只有底線（停押格例外，四邊 Disabled/Border）。需要舊版格線樣式時，`TableCell` 設 `右線＝有`；最右一欄維持 `無`（由外框呈現）。开奖结果表用格線。
 - 組件集內每個變體寬高用 FIXED、不用 FILL，且都要有 Content 外層。
-- TableCell：預設寬 100、資料列高 28、左右內距 8。Hover 為 Fill/Extra Light（暫定），選中為 Table/Selected。
+- TableCell：預設寬 100、左右內距 8。Hover 為 Fill/Extra Light（暫定），選中為 Table/Selected。
+- TableCell 高度用屬性「尺寸」，高度綁變數 `Size/Table/…`：
+
+| 尺寸 | 變數 | 高度 | 內容限制 |
+|---|---|---|---|
+| XS | Size/Table/XS | 20 | 只能放純文字 |
+| Small | Size/Table/Small | 24 | 只能放純文字 |
+| Default | Size/Table/Default | 28 | 表頭、資料列預設值，可放球、輸入框 |
+| Medium | Size/Table/Medium | 36 | 無限制 |
+| Large | Size/Table/Large | 40 | 無限制 |
+
+- 表頭（類型＝表頭）預設就是 Default 28；XS、Small 不放球、輸入框、圖示。資料列目前只有 Default。
+- 一般資訊類表格（下注狀況、帳戶歷史、開獎結果、個人資訊、網路測速等）的表頭一律用 `TableCell`（類型＝表頭、尺寸＝Default），不手建表頭格。下注區 `TableRow` 的表頭用 `TabItem`（見 TableRow）。
+- 卡片標題（CardHeader、Header）不是表格表頭，不用 TableCell。
 - 外圍一圈框線；最後一列移除底線（TableRow 設「末列＝是」）。
 - 重疊的框線只保留 1px：表格最下面一列不畫底線、最右邊一欄不畫右線（交給外框或卡片框）；停押格也一樣，相鄰邊只畫一邊。
 - 並排表格列數要相同，不足補空值列。
@@ -289,7 +302,7 @@
 
 ### TableRow（下注表的列）
 - 屬性：欄數（1／2／3）、類型（表頭／資料）、球（否／是，僅 2 欄）、封盤（否／是，僅資料列）、底線（有／無）。
-- 結構：橫向 auto layout，裡面是 `TableCell` 實例（置中對齊、寬度 FILL）。表頭高 24、資料列高 28。
+- 結構：橫向 auto layout。資料列裡面是 `TableCell` 實例（置中對齊、寬度 FILL）；表頭列裡面是 `TabItem` 實例（狀態＝預設、寬度 FILL），樣式與下注區頁籤相同（淺咖漸層、粗體 Text/Primary）。表頭、資料列高都是 28（同 TableCell 尺寸 Default）。
 - 下注表、名次表、冠亚和表的列一律用 `TableRow` 實例，不手建 row frame；改文字／球號／輸入框時改實例內的 TableCell。
 - `TableRow` 只用於下注類表格（下注表、名次表、冠亚和表、長龍排行）。下注状况、账户历史、开奖结果、个人资讯、修改密码等資訊類表格欄寬不一、有合併格，直接用 `TableCell` 排列，不套 TableRow。
 - 多組並排（冠亚和表，4 組）：前 3 組的 TableRow 右側加 1px `Border/Light` 分隔線，最後一組不加；分隔線設在 TableRow 實例上（只開右線，`strokesIncludedInLayout` 開啟），不用空白間距。
