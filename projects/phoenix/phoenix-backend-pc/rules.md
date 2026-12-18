@@ -30,3 +30,9 @@
 ## 待確認
 - 「賠錢列整列上色」是依現有畫面判讀。
 - 即时注单的賠率、注額、盈虧彩色數字是否列為例外。
+
+## SideMenu（後台側選單，在 Figma「後台」區）
+- `SideMenu/Header`：寬 130、高 24，Table/Header 底、Text/Primary 粗體 11px，左內距 9、右內距 11。
+- `SideMenu/Item`：寬 130、高 24，同上內距、粗體 11px。
+  - 預設（State=Default）：漸層底、Text/Regular。
+  - 選中（State=Active）：Primary/color 底、Text/white。

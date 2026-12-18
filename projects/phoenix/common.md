@@ -103,7 +103,16 @@
 - 字級／行高：Headline1 20/28、Headline2 18/26、Headline3 16/24、body1 14/22、body2 13/22、body3 12/20、body4 11/16。
 - Icon：kebab-case，例 `chevron-down`。
 - 組件：PascalCase，例 `NavItem`、`TableCell`；號碼球為 `Ball_彩種`。
-- 圓角：Radius/Small 2、Base 4、Large 8、Round 20、Circle。
+- 圓角變數：Radius/None 0、Small 2、Base 4、Large 8、Round 20、Circle。圓角一律綁變數，不直接填數字。
+- 圓角套用：
+
+| 對象 | 圓角 |
+|---|---|
+| 卡片、表格、TableCell、頁籤 | Radius/None（0） |
+| Button、Input、多行訊息輸入框、Select、SelectMenu（PC） | Radius/Small（2） |
+| 彈窗（客服、設置、测速） | Radius/Small（2） |
+| 賽車號碼球 Ball_Car | Radius/Base（4） |
+| H5 Button、Input | Radius/Circle |
 
 ## 4. 共用組件
 
@@ -122,8 +131,8 @@
 - 停用：Disabled/Bg、Border、Text（文字按鈕只改字色）。
 - PC 尺寸：高 24、Radius/Small、12px。
 - 寬度一律整數且為 4 的倍數（依內容寬往上取），不可有小數點；改按鈕文字後要重新取寬。
-- PC 按鈕最小寬度 56（主組件 Min width）；「文字」類型不設。
-- 最小寬度：PC 52、H5 64（文字按鈕不設），已設在 `Button` 組件的 min width。
+- 最小寬度：PC 56、H5 64（文字按鈕不設），設在 `Button` 組件的 Min width。
+- 尺寸變數 `Size/Button/…`：Small 20、Default 24、Medium 32、Large 40。PC 高 24＝Default、H5 高 40＝Large（Small、Medium 暫未使用）。
 - 客服、強調按鈕固定帶圖示（PC 16、H5 20，與文字間距 4），寬度依內容。
 
 - 快捷／一般切換：Button 次要；選中＝狀態 Active，未選中＝狀態 預設（文字 Text/Primary）。各彩種一致。
@@ -136,8 +145,10 @@
 | 聚焦／下拉展開 | Fill/Blank | Primary/color |
 | 停用 | Disabled/Bg | Disabled/Border |
 | 錯誤 | Fill/Blank | Error/color |
+| Placeholder | Fill/Blank | Border/Base，字 Text/Placeholder |
 
-- PC 尺寸（`尺寸＝PC`，預設）：高 24；小尺寸（`尺寸＝sm`）：高 20。兩者皆 Radius/Small、左右內距 4、body3。
+- 尺寸變數 `Size/Input/…`：Small 20、Default 24、Medium 32、Large 40。`尺寸＝PC`（預設）高 24＝Default；`尺寸＝sm` 高 20＝Small；`尺寸＝H5` 高 40＝Large。
+- PC／sm：Radius/Small、左右內距 4、body3；H5：Radius/Circle、左右內距 12、body1。
 - 與按鈕或「预设」勾選框放在同一列的 Input／下拉一律用 `尺寸＝PC`（24px）；表格格內等其他地方可用 `sm`。
 - 下拉選單用 `Select` 組件（不用 Input 代替）：`尺寸＝PC`（24，預設）／`sm`（20）；狀態 預設、Hover、展開、停用、錯誤。
 - 選項清單用 `SelectMenu`＋`SelectOption`：預設 Fill/Blank、Hover Fill/Light、選中 Primary/color-9 底＋Primary 字、停用 Disabled/Text。
@@ -201,7 +212,7 @@
 ### 4.6 開獎號碼球
 | 組件 | 彩種 | 外形 | 球號 |
 |---|---|---|---|
-| Ball_Car | 賽車 | 方形 26×26、圓角 6 | 1–10（10 色） |
+| Ball_Car | 賽車 | 方形 26×26、Radius/Base（4） | 1–10（10 色） |
 | Ball_SSC | 時時彩 | 圓 24 | 0–9（藍） |
 | Ball_Happy | 快樂彩 | 圓 24 | 01–20（19、20 紅） |
 | Ball_Six | 六合彩系列（賓果、加拿大、香港六合彩、天天彩） | 圓 24 | 01–49（紅／藍／綠波） |
@@ -255,7 +266,7 @@
 - 號碼球屬性名稱不一致，建議統一為「球號」。
 - Checkbox／Radio 的 Hover、聚焦、錯誤狀態。
 - 分頁、空狀態、側邊選單樣式尚未定義。
-- Input 錯誤提示文字、佔位字尚未做成變體。
+- Input 錯誤提示文字尚未做成變體（佔位字已有 Placeholder 狀態）。
 - GameNav 有 宾果赛车(前1)、(后1)，清單沒有。
 - 「选择显示游戏」彈窗只有 13 個彩種，缺 宾果赛车(后)、宾果时时彩(一)～(四)。
 - 英国飞艇、快三的球組件未定。
@@ -272,6 +283,3 @@
 ### 組件放置（Figma Guidelines）
 - `全域/…`：不含遊戲或頁面內容、各端都能用的基礎組件。`全域/一般組件` 現有：Checkbox、Radio、Input、多行訊息輸入框、Select、SelectOption、SelectMenu、TableCell、TableRow。
 - `前台組件`：含前台版面或遊戲內容（Header、導航、卡片、走勢、下注、前台彈窗等）。
-
-## 7. 工時紀錄
-- 每出一頁，在 `工時紀錄.md` 加一列：開始、交付時間、製作分鐘數、檢查修改分鐘數。
