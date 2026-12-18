@@ -1,17 +1,38 @@
 # Lollipop（棒棒糖開獎網）全域規則
 
 PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看各端檔案。
-整理自 Figma 檢查報告（2026-12-17，PC page「PC首页」、H5 page「H5首页」及 Guidelines 主元件）。
+整理自 Figma 檢查報告（2026-12-17，PC page「PC首頁」、H5 page「H5首頁」及 Guidelines 主元件）。
 
 ## 1. 基本原則
 - 內容以 PC 為準，H5 向 PC 對齊（彩種、頁籤、連結、頁尾）。
-- 設計稿文案使用簡體中文；溝通、註解用繁體中文。
-- PC 與 H5 分開 page，frame 命名「PC首页」「H5首页」；對應 `lollipop-pc`、`lollipop-h5`。
+- 語言：畫布內設計稿文案用簡體中文；圖層、元件、frame 名稱用繁體中文；元件屬性名與 variant 值用英文；溝通、註解用繁體中文。
+- PC 與 H5 分開 page，frame 命名「PC首頁」「H5首頁」；對應 `lollipop-pc`、`lollipop-h5`。
 - 主元件本身也必須符合本檔所有規則。
 
 ## 2. 變數
 - 只引用本檔（Theme）變數，不引用外部函式庫變數（例：外部 `Space/200`、`Space/100`、外部 Font 變數）。
 - 顏色一律綁 Color／Theme 變數，不寫死色值，不使用舊 paint style（六合彩、賓果、加拿大）。
+
+### 狀態色（Color collection，2026-12-17 新增）
+| 變數 | 值 | 用途 |
+|---|---|---|
+| accentHover | #F2A516 | accent 底按鈕 Hover |
+| accentPressed | #E0960E | accent 底按鈕 Pressed |
+| primaryHover | #6A3592 | primary 底元件 Hover（例：選中頁籤） |
+| focusRing | #2F7BE8 | 所有可互動元件的 Focus 外框（`Border/2`、外側） |
+| textDisabled | #A39BB0 | Disabled 文字 |
+
+- 互動狀態一律用狀態色變數，不用透明度或寫死色值做 Hover／Pressed。
+- 新增變數一律放本檔 Color／Theme collection，設定 scopes，不引用外部庫。
+
+### 表格顏色
+| 變數 | 值 | 用途 |
+|---|---|---|
+| tableHeader | #F4F0F9 | 表頭與標題列：開獎記錄三種表頭、統計表與長龍提醒的標題列、統計表的表頭格 |
+| bg | #F7F5FA | 斑馬紋：資料列 `Row=Even`、統計表偶數組數值格 |
+| surface | #FFFFFF | 一般格：資料列 `Row=Odd`、統計表奇數組數值格 |
+
+- `tableHeader` 由原 `zebraGroup` 改名；`zebra` 變數已刪除，不再使用。
 
 ## 3. 尺寸、間距、圓角
 - 間距、padding、gap、圓角、元件尺寸使用 4 的倍數；不可用 2、6 等非 4 倍數值。
@@ -55,17 +76,53 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 有排列關係的容器一律用 auto layout；疊圖（Hero 主視覺）可例外，但要命名標註。
 - 圖層禁止預設名稱（Frame／Rectangle／Vector／Ellipse／icon），icon 以「icon/用途」命名。
 
+### Icon
+- 一律使用 Guidelines 的 Icons 系列，不自行手繪或另做 icon 元件（舊 Icon/喇叭、Icon/電視已刪除）。
+- 尺寸只用 12、16、24。
+- 描邊（stroke）一律 1.5 寬。
+- 改尺寸只能直接改寬高，不能用縮放工具（K）或縮放比例，否則描邊會跟著變粗或變細。
+- 描邊若被改過，改回 1.5，或重新放一個 instance。
+- 顏色綁變數，與同一格的文字同色；Disabled 用 `textDisabled`。
+- 文字裡不放符號箭頭或符號（`>`、`<`、`…`、`+`），改用 icon：`chevron-right`、`chevron-left`、`ellipsis`、`plus`。
+
+### 表格
+- 格線每格只畫右線與下線，顏色 `line`、粗細 `Border/1`；列本身不加邊框。
+- 最外框 1px，不佔版面寬度。
+- 每列最後一格設為自動填滿，避免凸出。
+- 最後一列不畫下線。
+- 斑馬紋：資料列用 `Row` 屬性，第 1、3、5…列用 `Row=Odd`（`surface`），第 2、4、6…列用 `Row=Even`（`bg`）。
+- 統計表的名次欄組要交錯：奇數組數值格用 `surface`，偶數組數值格用 `bg`。
+- 所有表頭、標題列一律用 `tableHeader`。
+
 ## 7. 元件
 - 重複出現 2 次以上的區塊做成元件，PC、H5 共用同一主元件，不手刻 frame。
+- 主元件統一放 Guidelines page，依類型分 frame（例：「按鈕元件」「卡片元件」）。
+- 可互動元件必須有完整狀態：`State=Default／Hover／Pressed／Focus／Disabled`；可切換的元件另加 `Selected=On／Off`（例：頁籤）。
+- 元件屬性名稱一律用英文：狀態用 `State`，文字用 `Label`，其他依用途命名（例：`Selected`、`Size`、`Type`、`Content`、`Color`、`Number`、`Unit`、`Sound`、`Layout`）；variant 值也用英文（例：`True／False`、`Default／Urgent`）。文案用簡體；圖層與元件名稱用繁體。
+- 文字內容用 TEXT 屬性 `Label`，不靠拆元件改字；可替換區塊用 INSTANCE_SWAP 插槽；巢狀元件（連結、倒數膠囊）設為 exposed instance。
+- 頁面上的按鈕、連結、頁籤、卡片一律用 instance，不手刻。
+- 元件內的 icon 用 `Show Icon`（開關）＋ `Icon`（INSTANCE_SWAP）控制；只有 icon 的狀態用 `Show Label` 關掉文字。
 
 ## 8. 彩種卡
-- 香港六合彩卡：4 個連結，無「更多」。
-- 其他彩種卡：3 個連結 + 「更多 ›」。
-- 兩種樣式皆正確，不需統一。
-- 倒數格式：卡片「01天 09时52分40秒」，短期彩種「mm:ss」。
+- 彩種卡片只有一個版型（`Type=Default`）加 `Content` 插槽，共 4 個連結位，用不到的連結隱藏；不另做「更多」版型（SA 已確認不需要）。
+- 香港六合彩卡下方 4 個連結：左右 padding 40、平均分布，為設計師手調結果，維持現狀，不列為待修正。
+- 倒數膠囊格式（數字兩位數、與單位相連不留空格）：
+  - 有天數的長期彩種（香港六合彩）：「x天x时x分x秒」，例：01天09时52分40秒。
+  - 短期彩種：「x分x秒」，例：02分42秒、01分55秒、00分10秒。
+- 倒數膠囊寬度跟著文字（Hug），左右 padding 8 綁 `Space/Small`、上下 padding 4 綁 `Space/4`。
+
+## 9. 開獎資料呈現
+- 文字顏色：大／單用紅、小／雙用藍；龍紅、虎藍、和綠；豹子與順子紅、對子綠；統計表每組兩個次數，多者紅（`ballRed`）、少者藍（`ballBlue`），相同則兩個都綠（`ballGreen`）（皆綁顏色變數）。
+- 大小分界：時時彩總和 ≥23 為大；賽車冠亞和 ≥11 為大。
+- 倒數方塊：六合彩顯示「時:分:秒」三格；短期彩種（時時彩、賽車）隱藏「時」，只顯示「分:秒」。
 
 ## 待確認
 - Theme 缺 Radius 12、16（目前實際最常用），補上前不得寫死。
-- Theme 缺大型間距（例：PC 頁尾 240 暫綁 40，語意不對）。
+- Theme 缺大型間距（例：PC Header、Footer 左右 padding 240 無對應變數）。
 - Theme 缺 Display 級文字樣式（20px 以上）與 12 以下字級。
-- 「00:10」紅底白字倒數對比 3.91:1，未達 4.5:1，需調整配色。
+- 「00分10秒」紅底白字倒數對比 3.91:1，未達 4.5:1，需調整配色。
+- 文字樣式目前綁外部 Font 變數，需測試後再換成本檔設定。
+- NEW 標籤需要橘紅語意色（badge）變數，是否新增待決定；目前暫用 `accent`。
+- 按鈕是否新增白底描邊（Outline）樣式，待決定。
+- 紅、藍、綠文字在白底的對比約 3~4:1，未達 4.5:1；因三色與號碼球共用，暫不調整。
+- 五行、家禽野獸對照表需 SA 提供；表格「特码五行」可能與對照表不一致（例：45），確認前不改。
