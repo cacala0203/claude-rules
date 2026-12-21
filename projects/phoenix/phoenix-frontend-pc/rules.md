@@ -42,7 +42,7 @@
 - 「一般」模式：只有 Hover，**不可有選取樣式**（直接輸入金額）。
 - 「快捷」模式、沒有切換的六合彩類首頁：可有 Hover 與選中。
 - Hover、選中都套在同一注項的整列（名稱＋賠率，有金額格時一起套）。
-- Hover 用 `Table/Hover`（#F5F5FD）、選中用 `Table/Selected`（Figma 目前值 #D6D6F7，是否定為正式色待確認）；本區以此為準。
+- Hover 用 `Table/Hover`（#F5F5FD）、選中用 `Table/Selected`（#D6D6F7）；本區以此為準。
 - 首頁下注區賠率文字一律 `Text/Red`。
 
 ## 账户历史：列狀態與盈亏顏色（2026-12-21）
