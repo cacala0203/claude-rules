@@ -61,7 +61,7 @@
 |---|---|
 | Table/Header | #D6B98E |
 | Table/Label | #EADBC4 |
-| Table/Selected | #EAEAFF |
+| Table/Selected | #D6D6F7 |
 | Table/Hover | #F5F5FD |
 | Header/Text-Hover、Header/Button-Hover | #FFECC1 |
 | Header/Text-Selected、Header/Button-Selected | #F5DCA2 |
