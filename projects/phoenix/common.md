@@ -62,6 +62,9 @@
 | Table/Header | #D6B98E |
 | Table/Label | #EADBC4 |
 | Table/Selected | #EAEAFF |
+| Table/Hover | #F5F5FD |
+| Header/Text-Hover、Header/Button-Hover | #FFECC1 |
+| Header/Text-Selected、Header/Button-Selected | #F5DCA2 |
 | Disabled/Bg | #F8F1E4 |
 | Disabled/Border | #DFCDB2 |
 | Disabled/Text | #BCAB9B |
@@ -128,10 +131,11 @@
 | 狀態-成功 | Success 框與字 | Success/color-9 底 | Success 實心、白字 | 啟用、成功、特碼、非特碼 |
 | 狀態-危險 | Error 框與字 | Error/color-9 底 | Error 實心、白字 | 失敗、刪除 |
 | 狀態-處理中 | Info 框與字 | Info/color-9 底 | Info 實心、白字 | 處理中 |
-| 客服 | Header/Accent 底、Text/Primary 字、耳機圖示 | Fill/Darkest 底 | Header/Accent 底＋Border/Base 框 | 在線客服 |
+| 客服 | Header/Accent 底、Text/Primary 字、耳機圖示 | Fill/Darkest 底 | Header/Button-Selected 底＋Border/Base 框 | 在線客服 |
 | 強調 | Primary 底、Border/Dark 框、Header/Accent 字、chevron-down | color-dark-2 底 | color-dark-1 底＋Border/Base 框 | 查看近期開獎 |
 
 - 停用：Disabled/Bg、Border、Text（文字按鈕只改字色）。
+- 客服 Hover：Header/Button-Hover 底（PC、H5）。
 - PC 尺寸：高 24、Radius/Small、12px。
 - 寬度一律整數且為 4 的倍數（依內容寬往上取），不可有小數點；改按鈕文字後要重新取寬。
 - 最小寬度：PC 56、H5 64（文字按鈕不設），設在 `Button` 組件的 Min width。
@@ -187,7 +191,7 @@
 - 框線 Border/Light 1px。沒有小計需求就不加。
 - 格預設只有底線（停押格例外，四邊 Disabled/Border）。需要舊版格線樣式時，`TableCell` 設 `右線＝有`；最右一欄維持 `無`（由外框呈現）。开奖结果表用格線。
 - 組件集內每個變體寬高用 FIXED、不用 FILL，且都要有 Content 外層。
-- TableCell：預設寬 100、左右內距 8。Hover 為 Fill/Extra Light（暫定），選中為 Table/Selected。
+- TableCell：預設寬 100、左右內距 8。Hover 為 Table/Hover，選中為 Table/Selected。
 - TableCell 高度用屬性「尺寸」，高度綁變數 `Size/Table/…`：
 
 | 尺寸 | 變數 | 高度 | 內容限制 |
@@ -275,12 +279,12 @@
 寬 1920 的前台版型。
 
 - `Header`：高 52；Logo、開獎資訊、導航、帳號、右側尾段（484）。
-- `NavItem`（48×20）：預設白字、Hover 加底線、按下 Primary/color-7、Active Header/Accent。
+- `NavItem`（48×20）：預設白字、Hover Header/Text-Hover 字加底線、按下 Primary/color-7、Active Header/Text-Selected。
 - 導航兩列，每列 4 項，項目與分隔線間距 8。
 - `NavItem` 可開左／右圖示（16，與文字間距 4），圖示與文字同色。
-- `GameNav`：高 32。`GameNavTab` 預設透明白字、Hover Primary/color-dark-1、Active Fill/Base＋Text/Primary。左右內距 16、上下 6。
+- `GameNav`：高 32。`GameNavTab` 預設透明白字、Hover Primary/color-dark-1 底＋Header/Text-Hover 字、Active Fill/Base＋Text/Primary。左右內距 16、上下 6。
 - GameNav 彩種連結分隔線 1×16（Primary/color）。右側「在线客服」用客服按鈕。
-- `SubNav`：高 20、底色 Header/Start。`SubNavItem` 預設白字、Hover 加底線、Active 為 Header/Accent 粗體。
+- `SubNav`：高 20、底色 Header/Start。`SubNavItem` 預設白字、Hover 加底線、Active 為 Header/Text-Selected 粗體。
 - SubNav 左右內距 12、項目間距 8；分隔用 `NavDivider`（1×12、Primary/color-5），不用「|」文字。
 - 同一時間只有一個 Active（GameNav 的頁籤與連結各一個）。
 
