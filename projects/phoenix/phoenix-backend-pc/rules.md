@@ -13,9 +13,16 @@
 | 負數 | Error/color |
 | 賠錢列整列 | Primary/color-8 |
 | 公司总盈亏、公司盈亏上缴兩欄 | Primary/color-9（不被整列色覆蓋） |
-| 選取列 | Primary/color-7 |
+| 選取列 | Table/Selected（TableCell 狀態＝選中） |
 | 一般列 | Fill/Blank |
 | 小計／總計 | Fill/Base |
+
+### 列底色（變數模式）
+- 列底色用變數集合「列底色」切換，不為 `TableCell` 加變體。模式：一般（Fill/Blank）、賠錢（Primary/color-8）、強調（Primary/color-9）、合計（Fill/Base）。
+- 整列選模式；「公司总盈亏」「公司盈亏上缴」的格子單獨選「強調」，不被整列覆蓋。
+- 模式只換底色；負數文字另外改 Error/color。
+- 選取列、停押、Hover 用 `TableCell` 的狀態，不用變數模式。
+- 目前只在 Figma Guidelines 頁「列底色範例」手動綁定，`TableCell` 主組件尚未綁。
 
 ### 例外
 - 玩法明細彈窗：「輸」列不變底色，只有文字用 Error/color。
