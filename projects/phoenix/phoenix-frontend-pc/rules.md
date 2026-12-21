@@ -49,6 +49,11 @@
 - 資料列滑過用 `Table/Hover`，點選用 `Table/Selected`；表頭與上周／本周總計列不套用。
 - 盈亏欄：正數 `Success/color`、負數 `Error/color`、0 維持 `Text/Primary`；總計列同樣套用。
 
+## 次表頭（2026-12-21）
+- 左側項目標籤用 `TableCell` 類型＝次表頭：`Fill/Base` 底、`Text/Primary` 字。
+- 已套用：個人资讯（六合彩、高頻彩）、修改密码。限額表的項目名稱維持 Regular，其餘用組件預設粗體。
+- 账户历史的上周／本周、下注状况的总计屬總計列，不套次表頭。
+
 ## 待確認
 - NumberCell 的 Hover。
 - 「更多」改為文字按鈕。
