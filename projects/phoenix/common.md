@@ -64,6 +64,7 @@
 | Table/Label | #EADBC4 |
 | Table/Selected | #D6D6F7 |
 | Table/Hover | #F5F5FD |
+| Table/Banker | #5558C8 |
 | Header/Text-Hover、Header/Button-Hover | #FFECC1 |
 | Header/Text-Selected、Header/Button-Selected | #F5DCA2 |
 | Disabled/Bg | #F8F1E4 |
@@ -194,6 +195,18 @@
 - 組件集內每個變體寬高用 FIXED、不用 FILL，且都要有 Content 外層。
 - `TableCell` 類型：表頭、資料、次表頭。次表頭用於項目標籤，Fill/Base 底、Text/Primary 字，只有預設狀態。
 - TableCell：預設寬 100、左右內距 8。Hover 為 Table/Hover，選中為 Table/Selected。
+- 表格列狀態（`TableCell`、`TableRow` 屬性「狀態」）：
+
+| 狀態 | 底色 | 用途 |
+|---|---|---|
+| 預設 | Fill/Blank | 一般 |
+| Hover | Table/Hover | 滑鼠移上去 |
+| 選中 | Table/Selected | 已選注項；連碼的「拖」 |
+| 拖胆 | Table/Banker | 連碼拖胆的「胆」 |
+| 停押 | Disabled 色 | 不可下注 |
+
+  - 狀態套整列（球號、賠率、勾選框或金額格一起換）。
+  - 拖胆列的文字、icon 預設白色（文字 Text/white、icon Icon/white），賠率也用白色，不套 Text/Red。號碼球、輸入框、勾選框維持組件原樣。
 - TableCell 高度用屬性「尺寸」，高度綁變數 `Size/Table/…`：
 
 | 尺寸 | 變數 | 高度 | 內容限制 |
@@ -214,6 +227,7 @@
 - 卡片標題（CardHeader、Header）不是表格表頭，不用 TableCell。
 - 外圍一圈框線；最後一列移除底線（TableRow 設「末列＝是」）。
 - 重疊的框線只保留 1px：表格最下面一列不畫底線、最右邊一欄不畫右線（交給外框或卡片框）；停押格也一樣，相鄰邊只畫一邊。
+- `TableCell`「停押」預設四邊有框：並排時只留右線和下線，最右一欄不畫右線。
 - 並排表格列數要相同，不足補空值列。
 
 #### 下注區頁籤（SubTabs：前三／中三／后三）
