@@ -1,12 +1,12 @@
 # Lollipop（棒棒糖開獎網）全域規則
 
 PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看各端檔案。
-整理自 Figma 檢查報告（2026-12-17，PC page「PC首頁」、H5 page「H5首頁」及 Guidelines 主元件），2026-12-18 更新。Figma 檔案：ThDq8fsE4NpVWHviD7Qxt6。
+整理自 Figma 檢查報告（2026-12-17，PC、H5 兩頁及 Guidelines 主元件），2026-12-22 更新。Figma 檔案：ThDq8fsE4NpVWHviD7Qxt6。
 
 ## 1. 基本原則
 - 內容以 PC 為準，H5 向 PC 對齊（彩種、頁籤、連結、頁尾）。
 - 語言：畫布內設計稿文案用簡體中文；圖層、元件、frame 名稱用繁體中文；元件屬性名與 variant 值用英文；溝通、註解用繁體中文。
-- PC 與 H5 分開 page，frame 命名「PC首頁」「H5首頁」；對應 `lollipop-pc`、`lollipop-h5`。
+- PC 與 H5 分開 page，frame 名稱不加 PC／H5 前綴，兩邊首頁都叫「首頁」；對應 `lollipop-pc`、`lollipop-h5`。
 - 主元件本身也必須符合本檔所有規則。
 
 ## 工作流程
@@ -15,7 +15,7 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 確認完成的草圖移到「草圖封存」頁，名稱和座標不變，不刪除。
 - 草圖截圖被切掉的地方，推測補上後要回報；使用者確認過的推測照做。
 - 草圖資料照放，只推斷草圖沒有的欄位；不影響版型的規則不用再確認。
-- 草圖與現有元件、PC首頁對同一物件畫法不同時，以現有元件為準。
+- 草圖與現有元件、PC 首頁對同一物件畫法不同時，以現有元件和規則為準，不用再問。
 - 不改使用者手動調過的間距（例：Footer、香港六合彩連結的 padding 40）。
 - 「版本二」「版本四-Bryan」「版本三-必贏版」三頁不動。
 - 每次修改前後各存一次 Figma 版本。
@@ -38,7 +38,7 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 | accentText | #A16207 | 黃色系文字專用（例：冷熱分析「温」）；對比白底 4.92、bg 4.55、tableHeader 4.38 |
 
 - 互動狀態一律用狀態色變數，不用透明度或寫死色值做 Hover／Pressed。
-- accent 系列底色上的文字一律用深色 `text`（#241733），不放白字（對比：accent 7.54、hover 8.3、pressed 6.11）。套用：Button/Primary `Size=Large` 各狀態、PC首頁「查看走势」、走勢格 `Color=Accent`。
+- accent 系列底色上的文字一律用深色 `text`（#241733），不放白字（對比：accent 7.54、hover 8.3、pressed 6.11）。套用：Button/Primary `Size=Large` 各狀態、首頁「查看走势」、走勢格 `Color=Accent`。
 - 不自行新增變數；只有使用者要求時才新增，放本檔 Color／Theme collection、設定 scopes、命名沿用現有風格，不引用外部庫。
 
 ### 表格顏色
@@ -74,11 +74,13 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 畫布最小高 919：page frame 設 `minHeight=919`、高度 hug。
 - 主內容設 hug，`minHeight = 919 − Header − Footer − 間距`。
 - 不把主內容設成 FILL（會裁掉內容），也不用 spacer frame（會產生小數高度）。
-- PC首頁維持 1610 高，不受此規則影響。
+- PC 首頁維持 1610 高，不受此規則影響。
+- H5 最小高 844，見 `lollipop-h5/rules.md`。
 
 ## 4. 文字
 - 文字一律套 text style（family、weight、size、line-height 由樣式決定），不另外綁 Font 變數。
-- 最小字級 12px。
+- 最小字級 12px；KENO 號碼也用 12px（body3-Medium）。
+- 例外：`標籤/NEW` 的 `Size=Small` 用 10px，只限 PC 下拉選單（見第 7 節）。
 - 卡片主標題用 Headline2（18）；卡片內子標題全站統一 Headline3-Bold（16），例：選號分析、統計結果的標題。
 - 文字與背景對比至少 4.5:1（WCAG AA）；12px 字不使用低對比色。
 - 20px 以上文字樣式暫不套用（Hero 32／48 待補 Display 樣式）。
@@ -93,10 +95,12 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 | Headline1 | 20 | Regular／Medium／Bold |
 
 ## 5. 陰影
-- 陰影使用 effect style，不寫死。
+- 陰影一律套 effect style `Shadow/Card`，不寫死；卡片、下拉、彈窗共用同一個。
+- 項目的 Hover／Pressed 用底色和邊框表現，不另加陰影。
 
 ## 6. 版面與圖層
 - 有排列關係的容器一律用 auto layout；疊圖（Hero 主視覺）可例外，但要命名標註。
+- 改號碼球等 instance 的大小直接改寬高，不用縮放工具，否則字級會變成小數。
 - 圖層禁止預設名稱（Frame／Rectangle／Vector／Ellipse／icon），icon 以「icon/用途」命名。
 
 ### Icon
@@ -113,7 +117,7 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 
 ### 表格
 - 格線每格只畫右線與下線，顏色 `line`、粗細 `Border/1`；列本身不加邊框。
-- 最外框 1px，不佔版面寬度。
+- 最外框 1px，不佔版面寬度（`strokesIncludedInLayout=false`）；路珠面板、數據統計同樣處理。
 - 每列最後一格設為自動填滿，避免凸出。
 - 最後一列不畫下線。
 - 斑馬紋：資料列用 `Row` 屬性，第 1、3、5…列用 `Row=Odd`（`surface`），第 2、4、6…列用 `Row=Even`（`bg`）。
@@ -121,19 +125,42 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 所有表頭、標題列一律用 `tableHeader`。
 
 ## 7. 元件
-- 重複出現 2 次以上的區塊做成元件，PC、H5 共用同一主元件，不手刻 frame；內容卡片外框、表格外框維持 frame。
+- 重複出現 2 次以上的區塊做成元件，不手刻 frame；PC、H5 能共用就共用同一主元件，版面差太多才另做 `H5/…` 元件；內容卡片外框、表格外框維持 frame。
 - 勾選、單選標記做成固定尺寸的獨立元件，不用 frame 拼。
-- 主元件統一放 Guidelines page，依類型分 frame（例：「按鈕元件」「卡片元件」）。
+- 主元件統一放 Guidelines page，分「全域元件」「PC 元件」「H5 元件」三區，區內依類型分 frame（例：「按鈕元件」「卡片元件」）；兩邊共用的放全域，只有一邊用的放那一區。
+- variant 組外層要能完整包住所有 variant，不可裁到內容；有 auto layout 的組兩軸都設 hug。
 - 可互動元件必須有完整狀態：`State=Default／Hover／Pressed／Focus／Disabled`；可切換的元件另加 `Selected=On／Off`（例：頁籤）。
-- 元件屬性名稱一律用英文：狀態用 `State`，文字用 `Label`，其他依用途命名（例：`Selected`、`Size`、`Type`、`Content`、`Color`、`Number`、`Unit`、`Sound`、`Layout`）；variant 值也用英文（例：`True／False`、`Default／Urgent`）。文案用簡體；圖層與元件名稱用繁體。
+- 元件屬性名稱一律用英文：狀態用 `State`，文字用 `Label`，其他依用途命名（例：`Selected`、`Size`、`Type`、`Content`、`Color`、`Number`、`Unit`、`Sound`、`Layout`）；variant 值也用英文（例：`True／False`、`Default／Urgent`），不留 `Property 1` 或中文值。文案用簡體；圖層與元件名稱用繁體。
 - 文字內容用 TEXT 屬性 `Label`，不靠拆元件改字；可替換區塊用 INSTANCE_SWAP 插槽；巢狀元件（連結、倒數膠囊）設為 exposed instance。
 - 頁面上的按鈕、連結、頁籤、卡片一律用 instance，不手刻。
 - 顏色固定的標籤一律做成 variant，不用 override 直接換色。
+- `標籤/NEW` 放在按鈕上時固定在右上角，往右凸 4、往上凸 8，PC、H5 共用。
 - 元件內的 icon 用 `Show Icon`（開關）＋ `Icon`（INSTANCE_SWAP）控制；只有 icon 的狀態用 `Show Label` 關掉文字。
 
+### variant 英文值對照
+| 中文 | 英文值 |
+|---|---|
+| 六合彩／時時彩／賽車 | MarkSix／SSC／Racing |
+| 生肖／號碼／五行／家禽野獸 | Zodiac／Number／Element／Animal |
+| 尾數／半波／波色／兩面 | Tail／HalfWave／Color／BothSides |
+| 冷／溫／熱 | Cold／Warm／Hot |
+| 開獎記錄／開獎記錄-多頁籤 | Records／RecordsTabs |
+| 冷熱分析／特碼分析／選號分析 | HotCold／SpecialNumber／NumberPicker |
+| 位置走勢／路珠／龍虎 | PositionTrend／RoadBead／DragonTiger |
+| 彩票大廳／開獎視頻（下拉彩種） | Lobby／Video |
+
+- 彩種Logo 的 `Type`：MarkSix、Bingo、BingoMarkSix、BingoRacing、CanadaKeno、CanadaMarkSix、Official、SSC1、SSC2、Racing1、Racing2、TRX。
+
+### 標籤/NEW
+| Size | 尺寸 | 字級 | 用在 |
+|---|---|---|---|
+| Default | 36×20 | 12 | 開獎資訊卡「开奖直播」按鈕，不可改小 |
+| Small | 27×16 | 10 | 只用在 PC 彩票大廳、開獎視頻下拉 |
+
 ## 8. 彩種卡
+- PC 用「彩種卡片」、H5 用「H5/彩種卡片」，內容和連結要一致。
 - 彩種卡片只有一個版型（`Type=Default`）加 `Content` 插槽，共 4 個連結位，用不到的連結隱藏；不另做「更多」版型（SA 已確認不需要）。
-- 香港六合彩卡下方 4 個連結：左右 padding 40、平均分布，為設計師手調結果，維持現狀，不列為待修正。
+- PC 香港六合彩卡下方 4 個連結：左右 padding 40、平均分布，為設計師手調結果，維持現狀，不列為待修正。
 - 倒數膠囊格式（數字兩位數、與單位相連不留空格）：
   - 有天數的長期彩種（香港六合彩）：「x天x时x分x秒」，例：01天09时52分40秒。
   - 短期彩種：「x分x秒」，例：02分42秒、01分55秒、00分10秒。
@@ -143,13 +170,16 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 文字顏色：大／單用紅、小／雙用藍；龍紅、虎藍、和綠；豹子與順子紅、對子綠；統計表每組兩個次數，多者紅（`ballRed`）、少者藍（`ballBlue`），相同則兩個都綠（`ballGreen`）（皆綁顏色變數）。
 - 大小分界：時時彩總和 ≥23 為大；賽車冠亞和 ≥11 為大。
 - 倒數方塊：六合彩顯示「時:分:秒」三格；短期彩種（時時彩、賽車）隱藏「時」，只顯示「分:秒」。
+- 倒數方塊：PC 用 `Size=Large`（每格 48×56），H5 用 `Size=Small`（每格 40×44，格與「:」間距 8）。
+- 設計稿裡的五行、家禽野獸等對照為示意資料，實際由開發帶入。
 
 ## 頁面整理
 - 「草圖封存」頁：39 張草圖（含本次新增時時彩 7、賽車 7），座標維持原樣。
 - 「分析-暫緩」頁：26 張分析設計稿（六合彩 12、時時彩 7、賽車 7）從 PC 頁移入，座標不變、可見性關閉，先不給開發看。
   - 還原：打開這些圖層，整批移回 PC 頁。
   - 限制：同檔案內的頁面無法真正對檢視者隱藏；分析頁用到的元件仍在元件區。
-- PC 頁目前只有 PC首頁與三個彩種的開獎結果系列，共 14 張。
+- PC 頁共 19 張：首頁、彩票大廳、開獎視頻、常用彩種-編輯、搜索彩種、客服視窗，以及三個彩種的開獎結果系列 13 張。
+- H5 頁共 18 張：首頁、常用彩種-編輯、搜索彩種、客服視窗，以及三個彩種的開獎結果系列 14 張（六合彩多一張「展開」）。
 
 ## 待確認
 - Theme 缺 Radius 12、16（目前實際最常用），補上前不得寫死。
@@ -159,4 +189,3 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 文字樣式目前綁外部 Font 變數，需測試後再換成本檔設定。
 - 按鈕是否新增白底描邊（Outline）樣式，待決定。
 - 紅、藍、綠文字在白底的對比約 3~4:1，未達 4.5:1；因三色與號碼球共用，暫不調整。
-- 五行、家禽野獸對照表需 SA 提供；表格「特码五行」可能與對照表不一致（例：45），確認前不改。

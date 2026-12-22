@@ -9,6 +9,7 @@
 
 ## 元件
 - 常用彩種、Header、Footer、按鈕、頁籤、連結、彩種卡片使用元件實例，不手刻。
+- 彈窗、下拉、搜索結果等新畫面沿用現有按鈕、頁籤、輸入框樣式，不照草圖另做。
 - 同名並列的「卡片行」×3、「常用彩種」×6 要依內容命名區分。
 
 ## 元件清單（Guidelines page）
@@ -17,43 +18,49 @@
 | Button/Primary | Size=Large／Small × State ×5 | Label | Large：Hero「查看走势」；Small：選號分析「统计号码」 |
 | Button/Secondary | State ×5 | Label、Show Icon、Icon（預設 volume-2） | Header「在线客服」、選號分析「清空」 |
 | Button_Menu | Default／Hover／Active／Pressed／Focus／Disabled | Label | Header 導覽 |
-| 選單_按鈕_開獎視頻 | — | — | Header 開獎視頻，前方用 play icon（12） |
+| Header | State=Default／Search | — | 頁首；Search 為搜索彩種時輸入框拉長的狀態 |
+| 下拉彩種 | Type=Lobby／Video | — | Header「彩票大厅」「开奖视频」下拉 |
+| 選單_官網 | State ×5 | Label | 下拉的官方網站列 |
+| 選單_彩種 | State ×5 × Layout=Plain／Video | Title、Video card title、Show New | 下拉的彩種項目；Video 右側帶開獎視頻按鈕 |
+| 選單_按鈕_開獎視頻 | State ×5 | Label | 下拉彩種項目右側，前方用 play icon（12） |
+| 編輯彩種/已選項 | State ×5 | — | 常用彩種-編輯彈窗 |
+| 編輯彩種/可選項 | Checked=On／Off × State ×5 | — | 常用彩種-編輯彈窗 |
+| 搜索彩種/結果項 | State ×5 | Label、Period、Time | 搜索彩種彈窗 |
 | 聲音按鈕 | Sound=On／Off × State（Default／Hover／Pressed／Focus／Disabled） | 無 Label | 開獎資訊卡 |
 | Tab | Selected=On／Off × State ×5 | Label、Show Icon、Icon（預設 chevron-left）、Show Label | 分類頁籤；分頁箭頭與「…」；選號分析分類切換與選項 |
-| Link | Size=Small／Medium × State ×5 | Label | 「更多」、「编辑」、卡片功能連結；內建 chevron-right（Small 12、Medium 16） |
+| Link | Size=Small／Medium × State ×5 | Label | 「编辑」、卡片功能連結；內建 chevron-right（Small 12、Medium 16） |
 | 彩種卡片 | Type=Default | Content（INSTANCE_SWAP） | 開獎卡片，4 個連結位 |
 | 倒數膠囊 | State=Default／Urgent | Label | 卡片倒數；長期彩種「x天x时x分x秒」、短期彩種「x分x秒」；寬度跟著文字，padding 左右 8／上下 4 綁 Space 變數 |
-| 倒數方塊 | — | 三格可個別修改 | 開獎資訊卡倒數；六合彩「時:分:秒」，短期彩種隱藏「時」 |
-| 倒數方塊/單格 | — | Label（數字）、Unit（單位） | 倒數方塊的單格 |
-| 標籤/NEW | — | Label | 開獎直播按鈕右上角 |
+| 倒數方塊 | Size=Large／Small（PC 用 Large） | 三格可個別修改 | 開獎資訊卡倒數；六合彩「時:分:秒」，短期彩種隱藏「時」 |
+| 倒數方塊/單格 | Size=Large／Small | Label（數字）、Unit（單位） | 倒數方塊的單格 |
+| 標籤/NEW | Size=Default／Small | Label | Default：開獎直播按鈕右上角；Small：下拉彩種名稱右側 |
 | 卡片內容/六合彩・賽車・KENO・時時彩 | — | — | 彩種卡片的內容插槽 |
-| Input | Size × State（Default／Focus／Disabled／Error…） | Label | 輸入框 |
+| Input | Size × State（Default／Focus／Disabled／Error…） | Label、Show Icon、Show Clear（兩者預設關） | 輸入框 |
 | 年份選擇 | — | Label、Value | 選號分析標題列 |
 | 多行輸入框 | — | Placeholder | 選號分析 |
 | 號碼球_六合 | — | Color、Number | 六合彩號碼球 |
 | 號碼球_賽車 | — | Number | 賽車號碼 |
 | 號碼球_時時彩 | — | Number | 時時彩號碼（藍底） |
-| 下一期開獎 | — | — | Hero 下一期開獎區塊 |
-| 彩種Logo | — | Type（含 時時彩-1／-2、賽車-1／-2、TRX） | 彩種圖示；每個 variant 固定 184×184 |
-| 開獎結果/開獎資訊卡 | Type=六合彩／時時彩／賽車 | — | 開獎結果頁上方 |
+| 彩種Logo | — | Type（英文值見 common.md） | 彩種圖示；每個 variant 固定 184×184 |
+| 開獎結果/開獎資訊卡 | Type=MarkSix／SSC／Racing | — | 開獎結果頁上方 |
 | 開獎結果/子導覽 | — | — | 開獎結果相關頁，6 個 Tab |
 | 開獎結果/分頁 | — | — | 表格下方；頁碼 40×40、輸入框高 40 |
 | 開獎結果/號碼生肖 | Layout=Vertical／Horizontal | — | 號碼與生肖組合 |
 | 開獎記錄/表頭、開獎記錄/資料列 | 資料列：Row=Odd／Even | — | 六合彩表格 |
 | 開獎記錄/表頭_時時彩、開獎記錄/資料列_時時彩 | 資料列：Row=Odd／Even | — | 時時彩表格 |
 | 開獎記錄/表頭_賽車、開獎記錄/資料列_賽車 | 資料列：Row=Odd／Even | — | 賽車表格 |
-| 開獎記錄/篩選面板 | Type=生肖／號碼／五行／家禽野獸／時時彩／賽車 | — | 號碼分布頁 |
+| 開獎記錄/篩選面板 | Type=Zodiac／Number／Element／Animal／SSC／Racing | — | 號碼分布頁 |
 | 開獎記錄/號碼統計_時時彩、開獎記錄/號碼統計_賽車 | — | — | 今日雙面／號碼統計頁 |
 | 長龍標籤 | — | Label、Count | 長龍提醒；固定 184×36 |
 | 開獎記錄/長龍提醒、長龍提醒_賽車 | — | — | 今日長龍提醒頁 |
-| 冷熱標籤 | Type=冷／溫／熱 | — | 冷熱分析 |
+| 冷熱標籤 | Type=Cold／Warm／Hot | — | 冷熱分析 |
 | 形態標籤 | Color=Default／Red／Blue／Green | Label | 冷熱分析 |
-| 冷熱分析/表頭 | — | Label（首欄：号码／形态） | 冷熱分析 |
+| 冷熱分析/表頭 | — | Label（首欄：号码／形态／球次／名次） | 冷熱分析 |
 | 冷熱分析/資料列_號碼、冷熱分析/資料列_雙面 | Row=Odd／Even | — | 冷熱分析 |
 | 特碼分析/表頭 | — | — | 特碼分析 |
 | 特碼分析/資料列 | Row=Odd／Even | — | 特碼分析 |
-| 選號分析/選項面板 | Type=号码／尾数／生肖／五行／半波／波色／两面 | — | 選號分析 |
-| Footer | — | — | PC首頁、開獎結果相關頁（以使用者調整版為準，不可覆蓋） |
+| 選號分析/選項面板 | Type=Number／Tail／Zodiac／Element／HalfWave／Color／BothSides | — | 選號分析 |
+| Footer | — | — | 首頁、開獎結果相關頁（以使用者調整版為準，不可覆蓋） |
 
 ### 彩種卡片
 - 彩種卡片只有 `Type=Default` 一個版型，4 個連結位，用不到的連結隱藏，不另做「更多」版型。
@@ -67,19 +74,59 @@
 - Link 文字不加「>」或「›」，箭頭由元件內建的 chevron-right 顯示。
 - 分頁的上一頁／下一頁箭頭與「…」用 Tab 的 `Show Icon`／`Icon`／`Show Label`，icon 為 chevron-left／chevron-right／ellipsis。
 - 聲音按鈕：`Sound=On` 顯示「关闭声音」＋ volume-2，`Sound=Off` 顯示「开启声音」＋ volume-x；沒有 Label 屬性，文字跟著 Sound 切換。
-- 標籤/NEW：底色 `orange`，白字 body3-Bold，左右 padding 4，圓角 `Radius/Base`。
-- Button/Primary `Size=Large`：accent 黃底、深色 `text` 文字（見 common.md），PC首頁大按鈕。
+- 標籤/NEW：底色 `orange`，白字，圓角 `Radius/Base`；兩種尺寸見 common.md。
+- Button/Primary `Size=Large`：accent 黃底、深色 `text` 文字（見 common.md），首頁大按鈕。
 - Button/Primary `Size=Small`：primary 紫，高 40，padding、圓角、字級同 Button/Secondary；Hover 用 `primaryHover`、Pressed 用 `navy`、Focus 加 `focusRing`、Disabled 用 Disable 底色與 `textDisabled` 文字。
 - 分頁：頁碼項目一律 40×40，綁 `Size/Button/Large`；輸入框高 40，綁 `Size/Input/Large`。
 - 年份選擇：標籤「开奖年份」＋ calendar icon 16 ＋值；欄位寬 240，高度綁 `Input/Large`，圓角 `Radius/Base`，邊框 `line`。
 - 多行輸入框：1392×88，padding 12，圓角 `Radius/Base`，邊框 `line`，提示文字 muted 14px。
 
+### 下拉彩種（彩票大廳、開獎視頻）
+- 下拉寬 1200，底色 `surface`，圓角 `Radius/Round`，陰影 `Shadow/Card`，padding 上下 8／左右 32。
+- 分四列：官方网站、六合彩、宾果彩、加拿大彩；列之間 1px `line` 分隔線，最後一列不畫。
+- 分類標題 Headline3-Bold（16），logo 28，間距 8。
+- 彩種項目一排 4 個，每個 240×36，間距 8，圓角 `Radius/Large`，文字 body2-Medium（13）。
+- 項目狀態（選單_彩種）：
+  - Default：底 `bg`、框 `line`。
+  - Hover：底 `tint`、框 `primaryHover`、字 `primary`。
+  - Pressed：底 `tint`、框 `navy`、字 `navy`。
+  - Focus：框 `focusRing` 2px。
+  - Disabled：底 `Disable`、字 `textDisabled`。
+- 開獎視頻按鈕：80×28，圓角 `Radius/Base`，底 `tint`、字和 icon 用 `primary`；Hover 改 `primary` 底白字，Pressed 改 `navy` 底白字。
+- NEW 用 `Show New` 開啟，放在名稱右側、間距 4，用 `Size=Small`；只挑幾個彩種放，不要太多。目前是 宾果六合彩、宾果赛车(前)、加拿大KENO、加拿大时时彩(一)（示意）。
+- 最長名稱「加拿大时时彩(一)」加 NEW 後，離開獎視頻按鈕約 12，不可再縮。
+
+### 彈窗
+- 彈窗屬性：`Title`、`Content`（INSTANCE_SWAP）、`Show Header`（預設開）、`Show Footer`（預設開）、`Show Secondary`（預設關，開啟後多一顆「取消」）。
+- 標題列下方有 1px `line` 分隔線；底部按鈕上方不畫線。
+- 底部按鈕置中，每顆 160×40，間距 12，底部留白 24。
+- 關閉 X 用 24px。
+- 彈窗內距 24，遮罩用 `overlay`，陰影 `Shadow/Card`。
+- 內容做成「彈窗內容/…」元件：統計結果、編輯常用彩種、搜索彩種。
+
+### 常用彩種-編輯
+- 首頁「编辑」開啟，用彈窗，底部「取消」「保存」。
+- 已選最多 6 個，一排 3 個：拖曳 icon、logo、名稱、移除 X，可拖曳排序。
+- 可選 21 個，與下拉選單的彩種一致，一排 4 個，左側勾選標記，上方有分類頁籤。
+
+### 搜索彩種
+- 直接在 Header 的輸入框輸入，點擊後輸入框拉長（Header `State=Search`，輸入框寬 300，使用者手調，不可改）。
+- 輸入框左側有搜尋 icon，右側有清除 icon。
+- 結果放在下方彈窗：寬 640，與輸入框右側對齊，y=88；不顯示標題和底部按鈕。
+- 關閉 X 放在「搜索结果（N）」同一行最右側。
+- 選單列保持亮起，遮罩從選單列下方（y=72）開始。
+- 結果列：logo、名稱（關鍵字用 `primary`）、期數，右側倒數時間與「距下期开奖」。
+
+### 客服視窗
+- 尺寸 360×640，品牌用新 Logo 元件，名稱用「聚利」。
+
 ### 開獎結果頁
 - 開獎資訊卡：「距 X 期开奖仅有」的期數 body1-Bold、顏色 `primary`；倒數用倒數方塊；右側有分隔線、聲音按鈕、開獎直播按鈕（icon `tv-minimal-play`，右上角放標籤/NEW）。
 - 倒數方塊：每格 48×56，底色 `primary`，圓角 `Radius/Large`；數字 Headline1-Bold，單位 body3-Regular，單位文案「时／分／秒」。
 - 開獎記錄表格依 common.md「表格」規則畫格線，文字顏色與大小分界依 common.md「開獎資料呈現」。
-- 彩種Logo 每個 variant 固定 184×184，不用填滿；時時彩頁、賽車頁目前用 -1。
+- 彩種Logo 每個 variant 固定 184×184，不用填滿；時時彩頁用 SSC1、賽車頁用 Racing1。
 - 開獎結果/子導覽 6 個 Tab 依序：回到首页、开奖结果、路珠分析、冷热分析、选号分析、特码分析；每頁把對應 Tab 設 `Selected=On`。
+- 時時彩、賽車的子導覽是 5 個 Tab：回到首页、开奖结果、位置走势、冷热分析、路珠分析。
 - 已完成 13 頁：
   - 六合彩 5 頁：開獎結果，以及號碼分布的生肖、號碼、五行、家禽野獸。
   - 時時彩 4 頁：開獎記錄、今日雙面／號碼統計、今日長龍提醒、號碼分布。
@@ -120,7 +167,7 @@
 ### 冷熱分析
 - 冷熱標籤：只改文字顏色、沒有底色；冷 `ballBlue`、温 `accentText`、熱 `ballRed`；字級 `regular/body1-Regular` 14px，尺寸 hug。
 - 形態標籤：同樣只改文字顏色、沒有底色。
-- 冷熱分析/表頭（原「冷熱分析/表頭_時時彩」改名，時時彩、賽車共用）：首欄 Label 可切換「号码」或「形态」；欄寬依序 320、320、424、fill。
+- 冷熱分析/表頭（原「冷熱分析/表頭_時時彩」改名，時時彩、賽車共用）：首欄 Label 依內容切換：六合彩用「号码」或「形态」，時時彩用「球次」，賽車用「名次」；六合彩欄寬依序 320、320、424、fill。
 - 資料列高 44。
 - 頁面：「冷熱分析-雙面」對應雙面波色，7 列；「冷熱分析-號碼」13 列。
 - 結構：標題列（标题、溫馨提示、spacer、更新時間、手动刷新）→ 分類切換 → 位置切換 → 表格。
@@ -147,12 +194,12 @@
 - 單選框：內含單選標記，屬性 `Label`、`Checked`。
 
 **通用區塊**
-- 卡片標題列：`Type=開獎記錄／開獎記錄-多頁籤／冷熱分析／特碼分析／選號分析／位置走勢／路珠分析`，屬性 `Title`、`Show Checkbox`。
+- 卡片標題列：`Type=Records／RecordsTabs／HotCold／SpecialNumber／NumberPicker／PositionTrend／RoadBead`，屬性 `Title`、`Show Checkbox`。
 - 溫馨提示（`Label`、`Content`）、更新時間（`Label`、`Time`）。
 - 冷熱分析/分類切換、冷熱分析/位置切換、選號分析/操作列。
 
 **彈窗**
-- 彈窗：屬性 `Title`、`Content`（INSTANCE_SWAP）。
+- 規則見上方「彈窗」。
 - 彈窗內容/統計結果、彈窗遮罩（用 `overlay`）。
 - 統計結果/標題列、統計結果/分組摘要。
 
@@ -166,8 +213,9 @@
 - 走勢格：`Color=Default／Blue／Red／Green／Primary／Accent`，52×32。
 - 走勢設定列：查询范围、显示设置、形状、颜色。
 - 位置走勢/表頭、位置走勢/資料列（`Row=Odd／Even`）：時時彩、賽車共用；賽車號碼欄標籤改為 1–10。
+- 位置走勢欄寬：期数 104、开奖号码 144，其餘每格 52。
 - 位置切換_時時彩：第一球到第五球。
-- 位置切換_賽車：`Type=位置走勢`（冠军～第十名）、`路珠`（冠军～第十名＋冠亚和）、`龍虎`（冠军～第五名）。
+- 位置切換_賽車：`Type=PositionTrend`（冠军～第十名）、`RoadBead`（冠军～第十名＋冠亚和）、`DragonTiger`（冠军～第五名）。
 - 號碼方塊_走勢：方形命中，圓角 `Radius/Base`。
 - 數據統計/表頭、數據統計/資料列（`Row=Odd／Even`）：首欄寬 248（＝期数＋开奖号码兩欄）。
 - 指標解釋：底色 `tableHeader`、描邊 `line`、圓角 `Radius/Large`、padding 12／16。
@@ -231,11 +279,9 @@
 ## 文字
 - Hero 48px 標題、32px 倒數數字暫不套 text style（待補 Display 樣式）。
 
-## 待修正（2026-12-18 更新）
+## 待修正（2026-12-22 更新）
 - 文字樣式綁外部 Font 變數，需測試後再換。
-- 彩種Logo 的 `Type` 屬性值仍是中文，改為英文。
 - 賽車號碼、彩種Logo 填色未綁變數。
 - Header、Footer 左右 padding 240 無對應 Space 變數。
 - Hero 48px／32px 暫不套 text style（待補 Display 樣式）。
 - 「00分10秒」紅底白字對比 3.91:1，未達 4.5:1。
-- 時時彩、賽車頁的 frame 名稱仍沿用六合彩，需改名。
