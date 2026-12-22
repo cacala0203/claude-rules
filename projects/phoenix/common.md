@@ -64,7 +64,7 @@
 | Table/Label | #EADBC4 |
 | Table/Selected | #D6D6F7 |
 | Table/Hover | #F5F5FD |
-| Table/Banker | #FFB384 |
+| Table/Banker | #5558C8 |
 | Header/Text-Hover、Header/Button-Hover | #FFECC1 |
 | Header/Text-Selected、Header/Button-Selected | #F5DCA2 |
 | Disabled/Bg | #F8F1E4 |
@@ -206,6 +206,7 @@
 | 停押 | Disabled 色 | 不可下注 |
 
   - 狀態套整列（球號、賠率、勾選框或金額格一起換）。
+  - 拖胆列的文字、icon 預設白色（文字 Text/white、icon Icon/white），賠率也用白色，不套 Text/Red。號碼球、輸入框、勾選框維持組件原樣。
 - TableCell 高度用屬性「尺寸」，高度綁變數 `Size/Table/…`：
 
 | 尺寸 | 變數 | 高度 | 內容限制 |
