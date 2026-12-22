@@ -13,21 +13,22 @@
 - 背景遮罩（彈窗、下拉、側選單）PC 與 H5 一律綁 `Overlay/Mask`。
 
 ## 2. 色彩
-色碼取自 Figma 本機 `Theme` 變數（Light 模式，2026-12-17 讀取）。設計與程式一律用變數名稱。
+色碼取自 Figma 本機 `Theme` 變數（Light 模式，2026-12-17 讀取；Warning 於 2026-12-22 改為橘色）。設計與程式一律用變數名稱。
 
 ### 主色與狀態色
 | 色階 | Primary | Success | Warning | Error | Info |
 |---|---|---|---|---|---|
-| color-dark-2 | #6F1916 | #205539 | #6B3F17 | #851E1C | #56483E |
-| color | #8B1F1B | #286A47 | #864F1D | #A62623 | #6B5A4E |
-| color-3 | #AE625D | #69967C | #AA835F | #C16763 | #978B81 |
-| color-5 | #C58E8A | #93B4A0 | #C3A68B | #D3928E | #B5ACA3 |
-| color-7 | #DCBAB6 | #BFD1C3 | #DBC9B6 | #E4BCB8 | #D3CCC5 |
-| color-8 | #E8D1CC | #D4E0D5 | #E7DACC | #EDD2CD | #E1DCD6 |
-| color-9 | #F3E7E2 | #EAEEE6 | #F3ECE2 | #F6E8E3 | #F0EDE7 |
+| color-dark-2 | #6F1916 | #205539 | #904207 | #851E1C | #56483E |
+| color | #8B1F1B | #286A47 | #B45309 | #A62623 | #6B5A4E |
+| color-3 | #AE625D | #69967C | #CB8651 | #C16763 | #978B81 |
+| color-5 | #C58E8A | #93B4A0 | #DAA881 | #D3928E | #B5ACA3 |
+| color-7 | #DCBAB6 | #BFD1C3 | #E9CAB0 | #E4BCB8 | #D3CCC5 |
+| color-8 | #E8D1CC | #D4E0D5 | #F0DBC8 | #EDD2CD | #E1DCD6 |
+| color-9 | #F3E7E2 | #EAEEE6 | #F8ECE0 | #F6E8E3 | #F0EDE7 |
 
 - Primary 另有 color-dark-1 #7D1C18、dark-3 #611613、dark-4 #531310、dark-5 #46100E。
 - Info 另有 color-6 #C4BCB4。
+- 色階算法（Warning）：color-3／5／7／8／9 ＝主色混入 30／50／70／80／90% 的 #FFFDF8；color-dark-2 ＝主色混入 20% 黑。
 
 ### 文字
 | 變數 | 色碼 |
@@ -84,7 +85,7 @@
 | 藍 | Text/Blue | 玩法名稱（特码、两面盘、整合）、快選連結、投注選項 |
 | 紅 | Text/Red | 賠率、今日輸贏、開獎倒數、長龍期數、分頁數字、前三中三后三 Active |
 | 綠 | Success/color | 期號、注单號、下注金额提示 |
-| 棕／金 | Warning/color | 生肖 |
+| 棕／金 | Warning/color（橘） | 生肖 |
 | 波色紅／藍／綠 | Lottery/Red／Blue／Green | 紅波、藍波、綠波的字 |
 
 **文字連結**（官方網站網址、英国福彩网、「详情」）用 `Text/Link`（紅 #8B1F1B），舊版是藍色也改紅。站內的快選、日期等藍字維持 Text/Blue。
@@ -276,6 +277,13 @@
 
 - 共 18 個；下注状况的彩種按鈕依清單順序：英国赛车、英国极速赛车、英国飞艇、英国时时彩、英国极速时时彩、英国快乐彩、英国极速快乐彩、英国天天彩、英国快三、英国极速快三、香港六合彩、宾果六合彩、宾果赛车(前)、宾果赛车(后)、宾果时时彩(一)、(二)、(三)、(四)。
 
+### 4.9 分頁與頁尾
+- `Pagination`（前台 PC、後台 PC 共用）：每頁筆數 `Select`＋頁數文字＋首页／上一页／下一页／尾页（Button「文字」）＋頁碼 `Input`＋GO（Button 主要）。
+- 高 24；Select 與按鈕寬 56、Input 寬 40、間距 Space/Small-8。
+- 頁數文字用屬性「頁數文字」修改；數字用 Text/Red，改字後要確認顏色。
+- H5 用 `H5Pagination`，版型不同。
+- `Footer`：寬 1920、高 24，前後台共用。
+
 ## 5. 前台導航（Header）
 寬 1920 的前台版型。
 
@@ -292,7 +300,7 @@
 ## 6. 待確認
 - 號碼球屬性名稱不一致，建議統一為「球號」。
 - Checkbox／Radio 的 Hover、聚焦、錯誤狀態。
-- 分頁、空狀態、側邊選單樣式尚未定義。
+- 空狀態、側邊選單樣式尚未定義。
 - Input 錯誤提示文字尚未做成變體（佔位字已有 Placeholder 狀態）。
 - GameNav 有 宾果赛车(前1)、(后1)，清單沒有。
 - 宾果六合彩、英國天天彩的下注表結構尚未確認，TableRow 是否需要「球＋文字＋輸入框」變體待定。
@@ -324,7 +332,7 @@
 - `DragonRankContent`（長龍排行）也用 `TableRow`（欄數=2）；期數文字用 Text/Red（實例內覆寫顏色，不另做變體）。
 
 ### 組件放置（Figma Guidelines）
-- `全域/…`：不含遊戲或頁面內容、各端都能用的基礎組件。`全域/一般組件` 現有：Checkbox、Radio、Input、多行訊息輸入框、Select、SelectOption、SelectMenu、TableCell、TableRow。
+- `全域/…`：不含遊戲或頁面內容、各端都能用的基礎組件。`全域/一般組件` 現有：Checkbox、Radio、Input、多行訊息輸入框、Select、SelectOption、SelectMenu、TableCell、TableRow、Pagination、Footer。
 - `前台組件`：含前台版面或遊戲內容（Header、導航、卡片、走勢、下注、前台彈窗等）。
 
 ## 7. Git 協作
