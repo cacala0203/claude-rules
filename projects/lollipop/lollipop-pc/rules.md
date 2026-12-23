@@ -15,7 +15,7 @@
 ## 元件清單（Guidelines page）
 | 元件 | Variant | 屬性 | 用在 |
 |---|---|---|---|
-| Button/Primary | Size=Large／Small × State ×5 | Label | Large：Hero「查看走势」；Small：選號分析「统计号码」 |
+| Button/Primary | Size=Large／Small × State ×5 | Label | Large：Hero「查看走势」；Small：選號分析「统计号码」、開獎調用「复制调用代码」 |
 | Button/Secondary | State ×5 | Label、Show Icon、Icon（預設 volume-2） | Header「在线客服」、選號分析「清空」 |
 | Button_Menu | Default／Hover／Active／Pressed／Focus／Disabled | Label | Header 導覽 |
 | Header | State=Default／Search | — | 頁首；Search 為搜索彩種時輸入框拉長的狀態 |
@@ -36,6 +36,7 @@
 | 倒數方塊/單格 | Size=Large／Small | Label（數字）、Unit（單位） | 倒數方塊的單格 |
 | 標籤/NEW | Size=Default／Small | Label | Default：開獎直播按鈕右上角；Small：下拉彩種名稱右側 |
 | 卡片內容/六合彩・賽車・KENO・時時彩 | — | — | 彩種卡片的內容插槽 |
+| 麵包屑 | — | Label（目前頁面） | 開獎調用、免責聲明；「首页」用 Link `Size=Medium` 帶箭頭，後接目前頁面文字 |
 | Input | Size × State（Default／Focus／Disabled／Error…） | Label、Show Icon、Show Clear（兩者預設關） | 輸入框 |
 | 年份選擇 | — | Label、Value | 選號分析標題列 |
 | 多行輸入框 | — | Placeholder | 選號分析 |
@@ -124,6 +125,8 @@
 - 尺寸 360×640，品牌用新 Logo 元件，名稱用「聚利」。
 
 ### 開獎結果頁
+- 開獎資訊卡排版，所有彩種相同，由左到右：彩種Logo、名稱與期數說明（六合彩下方多一組排序切換）、分隔線、「第 X 期 开奖号码」與號碼、倒數、分隔線、按鈕。期數說明格式見 common.md「開獎資料呈現」。
+- 開獎資訊卡高度跟著內容：時時彩、賽車 140，賓果彩 142，六合彩 146。
 - 開獎資訊卡：「距 X 期开奖仅有」的期數 body1-Bold、顏色 `primary`；倒數用倒數方塊；右側有分隔線、聲音按鈕、開獎直播按鈕（icon `tv-minimal-play`，右上角放標籤/NEW）。
 - 倒數方塊：每格 48×56，底色 `primary`，圓角 `Radius/Large`；數字 Headline1-Bold，單位 body3-Regular，單位文案「时／分／秒」。
 - 開獎記錄表格依 common.md「表格」規則畫格線，文字顏色與大小分界依 common.md「開獎資料呈現」。
@@ -145,7 +148,7 @@
 - 单双、前后看 20 顆號碼哪邊多：前是 1–40、后是 41–80，各 10 顆為和。
 - 顏色與大小分界見 common.md「開獎資料呈現」。
 - 「賓果彩_開獎結果-開獎中」：倒數方塊與第一列資料列用 `State=Drawing`，規則見 common.md「開獎中」。
-- 分頁與其他彩種相同；期數、已開／還有期數為示意資料。
+- 分頁與其他彩種相同；期數為示意資料。
 
 ### 長龍提醒
 - 適用六合彩、時時彩、賽車的長龍頁。
@@ -287,9 +290,23 @@
 **共通**
 - 子導覽不加「玩法规则」，所有彩種都一樣。
 
+### 開獎調用
+- 從 Footer「开奖调用」進入；Header 不加「开奖调用」選單，這頁的 Header 選單都不亮。
+- 結構：Header → 麵包屑 → 卡片（標題與分隔線、彩種選項、調用預覽、調用代碼）→ Footer。
+- 彩種選項用「單選框」，分兩排：彩种类型、选择彩种。选择彩种的項目與彩票大廳下拉一致，宾果彩共 10 項。
+- 調用預覽沿用開獎資訊卡，隱藏聲音與開獎直播按鈕；加 1px `line` 外框、圓角 `Radius/Large`、不加陰影。
+- 調用代碼置中：網址用 Input（寬 520），右側「复制调用代码」用 Button/Primary `Size=Small`。
+
+### 免責聲明
+- 從 Footer「免责声明」進入。結構：Header → 麵包屑 → 內文卡片 → Footer。
+- 標題 Headline2-Bold 置中，下方 40×4 的 `primary` 底線。
+- 內文 Headline3-Regular（16），小標題 Headline3-Bold；段落間距 16，條款間距 8。
+- 聲明文字照草圖放，不改寫，站名用「聚利资讯网」。
+
 ### Footer
 - 細節以使用者在 Figma 調整後的版本為準。
-- 三段：左側連結（帮助中心、开奖调用、在线客服、官网链接）、中間版權、右側連結（关于我们、免责声明）。
+- 三段：左側連結（开奖调用、在线客服）、中間版權、右側連結（关于我们、免责声明）。
+- 目前所在頁的連結用 `primary`（例：開獎調用、免責聲明）。
 - 左右 padding 240、上下 padding 32、間距 `Space/20`；240 目前無對應變數，為例外（見待修正）。
 
 ## 文字
