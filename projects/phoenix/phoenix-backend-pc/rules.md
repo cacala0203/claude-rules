@@ -99,8 +99,20 @@
 
 - 右線 Border/Light，左右內距 8。
 
+### AdminStepButton（16×16，賠率加減按鈕）
+| 狀態 | 底色 | 框線 1px | 圖示 |
+|---|---|---|---|
+| Default | Fill/Blank | 主色 | 主色 |
+| Hover | 主色-9 | 主色 | 主色 |
+| Active（按下） | 主色 | 主色 | Icon/white |
+| Disabled | Disabled/Bg | Disabled/Border | Disabled/Text |
+
+- 主色：加＝Primary/color，減＝Warning/color。
+- 圖示 `plus`、`minus` 尺寸 12，圓角 Radius/Small。
+- 停押時不切 Disabled，仍可調整賠率。
+
 ### AdminOddsAdjust（224×52，賠率占成格）
-- 由上到下為賠率、占成、注額，左右為 ＋／−；放在 `TableCell` 插槽，格高 56。
+- 由上到下為賠率、占成、注額，左右為 `AdminStepButton`（加／減）；放在 `TableCell` 插槽，格高 56。
 - 「賠率狀態」：預設／已調整；「注額狀態」：預設／負值。顏色見「即时注单數據顏色」。
 
 ### AdminSidebar（寬 124）
