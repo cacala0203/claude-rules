@@ -19,10 +19,10 @@
 | Button/Secondary | State ×5 | Label、Show Icon、Icon（預設 volume-2） | Header「在线客服」、選號分析「清空」 |
 | Button_Menu | Default／Hover／Active／Pressed／Focus／Disabled | Label | Header 導覽 |
 | Header | State=Default／Search | — | 頁首；Search 為搜索彩種時輸入框拉長的狀態 |
-| 下拉彩種 | Type=Lobby／Video | — | Header「彩票大厅」「开奖视频」下拉 |
-| 選單_官網 | State ×5 | Label | 下拉的官方網站列 |
-| 選單_彩種 | State ×5 × Layout=Plain／Video | Title、Video card title、Show New | 下拉的彩種項目；Video 右側帶開獎視頻按鈕 |
-| 選單_按鈕_開獎視頻 | State ×5 | Label | 下拉彩種項目右側，前方用 play icon（12） |
+| 下拉彩種 | Type=Lobby／Video | — | Header「彩票大厅」「开奖直播」下拉 |
+| 選單_官網 | State ×5 | Label | 彩票大廳下拉的官方網站列 |
+| 選單_彩種 | State ×5 × Layout=Plain／Video | Title、Video card title、Show New | 下拉的彩種項目；彩票大廳用 Plain，開獎視頻用 Video（右側帶按鈕） |
+| 選單_按鈕_開獎視頻 | State ×5 | Label | 開獎視頻下拉的彩種項目右側，前方用 play icon（12）；文字依彩種為「开奖直播」或「开奖视频」 |
 | 編輯彩種/已選項 | State ×5 | — | 常用彩種-編輯彈窗 |
 | 編輯彩種/可選項 | Checked=On／Off × State ×5 | — | 常用彩種-編輯彈窗 |
 | 搜索彩種/結果項 | State ×5 | Label、Period、Time | 搜索彩種彈窗 |
@@ -30,11 +30,13 @@
 | Tab | Selected=On／Off × State ×5 | Label、Show Icon、Icon（預設 chevron-left）、Show Label | 分類頁籤；分頁箭頭與「…」；選號分析分類切換與選項 |
 | Link | Size=Small／Medium × State ×5 | Label | 「编辑」、卡片功能連結；內建 chevron-right（Small 12、Medium 16） |
 | 彩種卡片 | Type=Default | Content（INSTANCE_SWAP） | 開獎卡片，固定 4 個連結 |
-| 倒數膠囊 | State=Default／Urgent／Drawing | Label（Drawing 固定「开奖中」） | 卡片倒數；長期彩種「x天x时x分x秒」、短期彩種「x分x秒」；寬度跟著文字，padding 左右 8／上下 4 綁 Space 變數 |
-| Hero 倒數 | Size=Large／Small × State=Countdown／Drawing | — | 首頁 Hero；PC 用 Large（388×92）、H5 用 Small（172×44） |
-| 倒數方塊 | Size=Large／Small（PC 用 Large）× State=Countdown／Drawing | 三格可個別修改 | 開獎資訊卡倒數；六合彩「時:分:秒」，短期彩種隱藏「時」；Drawing 顯示灰色「开奖中」 |
+| 倒數膠囊 | State=Default／Urgent／Drawing | Label（Drawing 固定「开奖中」） | 卡片倒數；香港六合彩「x时x分x秒」、短期彩種「x分x秒」；寬度跟著文字，padding 左右 8／上下 4 綁 Space 變數 |
+| Hero 下一期開獎 | Slide=1／2／3 | — | 首頁 Hero 輪播，1440×400；規則見 common.md「Hero 輪播」 |
+| 輪播指示 | Active=1／2／3 | — | Hero 底部圓點，PC、H5 共用，56×8 |
+| Hero 倒數 | Size=Large／Small × State=Countdown／Drawing | Show Hour（預設開）、Show Day（預設關） | 首頁 Hero；PC 用 Large（三格共 288×92）、H5 用 Small（三格共 128×44） |
+| 倒數方塊 | Size=Large／Small（PC 用 Large）× State=Countdown／Drawing | Show Day（預設關），各格可個別修改 | 開獎資訊卡倒數；香港六合彩「時:分:秒」，短期彩種隱藏「時」；Drawing 顯示灰色「开奖中」 |
 | 倒數方塊/單格 | Size=Large／Small | Label（數字）、Unit（單位） | 倒數方塊的單格 |
-| 標籤/NEW | Size=Default／Small | Label | Default：開獎直播按鈕右上角；Small：下拉彩種名稱右側 |
+| 標籤/NEW | Size=Default／Small | Label | Default：開獎直播／開獎視頻按鈕右上角；Small：下拉彩種名稱右側 |
 | 卡片內容/六合彩・賽車・KENO・時時彩 | — | — | 彩種卡片的內容插槽 |
 | 麵包屑 | — | Label（目前頁面） | 開獎調用、免責聲明；「首页」用 Link `Size=Medium` 帶箭頭，後接目前頁面文字 |
 | Input | Size × State（Default／Focus／Disabled／Error…） | Label、Show Icon、Show Clear（兩者預設關） | 輸入框 |
@@ -70,7 +72,7 @@
 
 ### 彩種卡片
 - 彩種卡片只有 `Type=Default` 一個版型，不另做「更多」版型。
-- 所有彩種卡下方都固定 4 個連結：开奖视频、长龙提醒、走势图表、路珠分析；左右 padding 40、平均分布，與手調的香港六合彩卡相同。
+- 所有彩種卡下方都固定 4 個連結：开奖视频（香港六合彩為「开奖直播」）、长龙提醒、走势图表、路珠分析；左右 padding 40、平均分布，與手調的香港六合彩卡相同。
 - 彩種卡片子圖層命名：「內容」（Content 插槽）、「功能連結」（下方 4 個連結）。
 - `Content` 插槽依彩種類型替換；號碼球、生肖、統計格文字直接在 instance 上覆寫。
 - 號碼球之間的「+」用 `plus` icon，不用文字。
@@ -90,7 +92,10 @@
 
 ### 下拉彩種（彩票大廳、開獎視頻）
 - 下拉寬 1200，底色 `surface`，圓角 `Radius/Round`，陰影 `Shadow/Card`，padding 上下 8／左右 32。
-- 分四列：官方网站、六合彩、宾果彩、加拿大彩；列之間 1px `line` 分隔線，最後一列不畫。
+- 下拉在 Header 下方 8（y=80）；打開時 Header 亮的項目見 common.md「開獎資料呈現」。
+- 彩票大廳分四列：官方网站、六合彩、宾果彩、加拿大彩，彩種全部列出，不帶按鈕。
+- 開獎視頻分三列：六合彩、宾果彩、加拿大彩，各只放一個有直播或視頻的彩種：香港六合彩、宾果彩、加拿大KENO；不放官方网站，也不放沒有按鈕的彩種。
+- 列之間 1px `line` 分隔線，最後一列不畫。
 - 分類標題 Headline3-Bold（16），logo 28，間距 8。
 - 彩種項目一排 4 個，每個 240×36，間距 8，圓角 `Radius/Large`，文字 body2-Medium（13）。
 - 項目狀態（選單_彩種）：
@@ -99,9 +104,8 @@
   - Pressed：底 `tint`、框 `navy`、字 `navy`。
   - Focus：`focusRing` 2px 內框。
   - Disabled：底 `Disable`、字 `textDisabled`。
-- 開獎視頻按鈕：80×28，圓角 `Radius/Base`，底 `tint`、字和 icon 用 `primary`；Hover 改 `primary` 底白字，Pressed 改 `navy` 底白字。
-- NEW 用 `Show New` 開啟，放在名稱右側、間距 4，用 `Size=Small`；只挑幾個彩種放，不要太多。目前是 宾果六合彩、宾果赛车(前)、加拿大KENO、加拿大时时彩(一)（示意）。
-- 最長名稱「加拿大时时彩(一)」加 NEW 後，離開獎視頻按鈕約 12，不可再縮。
+- 開獎視頻按鈕：放在項目最右側；香港六合彩寫「开奖直播」，宾果彩、加拿大KENO 寫「开奖视频」；80×28，圓角 `Radius/Base`，底 `tint`、字和 icon 用 `primary`；Hover 改 `primary` 底白字，Pressed 改 `navy` 底白字。
+- NEW 用 `Show New` 開啟，放在名稱右側、間距 4，用 `Size=Small`；只挑幾個彩種放，不要太多。彩票大廳目前是 宾果六合彩、宾果赛车(前)、加拿大KENO、加拿大时时彩(一)，開獎視頻只有 加拿大KENO（示意）。
 
 ### 彈窗
 - 彈窗屬性：`Title`、`Content`（INSTANCE_SWAP）、`Show Header`（預設開）、`Show Footer`（預設開）、`Show Secondary`（預設關，開啟後多一顆「取消」）。
@@ -130,17 +134,17 @@
 ### 開獎結果頁
 - 開獎資訊卡排版，所有彩種相同，由左到右：彩種Logo、名稱與期數說明（六合彩下方多一組排序切換）、分隔線、「第 X 期 开奖号码」與號碼、倒數、分隔線、按鈕。期數說明格式見 common.md「開獎資料呈現」。
 - 開獎資訊卡高度跟著內容：時時彩、賽車 140，賓果彩 142（文字撐開），六合彩 144。
-- 開獎資訊卡：期號樣式見 common.md「開獎資料呈現」；倒數用倒數方塊；右側有分隔線、聲音按鈕、開獎直播按鈕（icon `tv-minimal-play`，右上角放標籤/NEW）。
+- 開獎資訊卡：期號樣式見 common.md「開獎資料呈現」；倒數用倒數方塊；右側有分隔線、聲音按鈕、開獎直播或開獎視頻按鈕（叫法見 common.md「开奖直播／开奖视频的叫法」；icon `tv-minimal-play`，右上角放標籤/NEW）。
 - 倒數方塊：每格 48×56，底色 `primary`，圓角 `Radius/Large`；數字 Headline1-Bold，單位 body3-Regular，單位文案「时／分／秒」。
 - 開獎記錄表格依 common.md「表格」規則畫格線，文字顏色與大小分界依 common.md「開獎資料呈現」。
 - 彩種Logo 每個 variant 固定 184×184，不用填滿；時時彩頁用 SSC1、賽車頁用 Racing1。
 - 開獎結果/子導覽用「子導覽頁籤」，是文字加底線的樣式，不用膠囊形的 Tab；不放「回到首页」。
 - 子導覽頁籤：高 52，文字 14；未選中 body1-Medium、`muted`，選中 body1-Bold、`primary`，加 56×4 的 `primary` 底線，貼齊底部。
-- 頁籤拉滿整排、等寬均分（fill），文字和底線在各自格內置中；左右 padding 16、間距 16。
+- 頁籤拉滿整排、等寬均分（fill），文字和底線在各自格內置中；左右 padding 16、間距 16。只有 1 個頁籤時（賓果彩）不拉滿，寬度跟著文字、靠左。
 - 各彩種的頁籤，每頁把對應的設 `Selected=On`：
   - 六合彩 5 個：开奖结果、路珠分析、冷热分析、选号分析、特码分析。
   - 時時彩、賽車 4 個：开奖结果、位置走势、冷热分析、路珠分析。
-  - 賓果彩 1 個：开奖结果（置中）。
+  - 賓果彩 1 個：开奖结果（靠左）。
 - 這些頁的 Header 選單都不亮，「首页」只在首頁亮。
 - 各彩種的畫面：
   - 六合彩：開獎結果，以及號碼分布的生肖、號碼、五行、家禽野獸。
@@ -204,13 +208,13 @@
 - 特碼分析/表頭 6 欄：特码、最近未出现、近20期出现次数、近50期出现次数、近100期出现次数、近200期出现次数；每欄都有排序 icon。
 - 欄寬：首欄 192，其餘 5 欄各 240。
 - 資料列高 44，首欄放號碼球。
-- 結構：標題列（特码分析、spacer、刷新、选号分析、返回加拿大六合彩）→ 表格，15 列照草圖。「刷新」帶 `refresh-cw` icon，另外兩顆沒有 icon。
+- 結構：標題列（特码分析、spacer、刷新、选号分析、返回香港六合彩）→ 表格，15 列照草圖。「刷新」帶 `refresh-cw` icon，另外兩顆沒有 icon。
 
 ### 選號分析（7 個 frame）
 - 選號分析/選項面板上排為分類切換，8 個 Tab：两面、波色、半波、五行、生肖、头数、尾数、号码；目前分類設 `Selected=On`。
 - 下排為選項，換行置中、間距 8；号码頁改用號碼球_六合 01–49、間距 12。
 - 半波 24 項；草圖重複的第二個「绿小」已改為「蓝小」（使用者已確認）。
-- 結構：標題列（选号分析、spacer、年份選擇、返回加拿大六合彩、特码分析）→ 選項面板 → 多行輸入框 → 操作列。
+- 結構：標題列（选号分析、spacer、年份選擇、返回香港六合彩、特码分析）→ 選項面板 → 多行輸入框 → 操作列。
 - 操作列：「统计号码」用 Button/Primary `Size=Small`，「清空」用 Button/Secondary。
 - 畫布高度依 common.md「畫布高度」：最小高 920、主內容 hug，不設 FILL。
 
@@ -303,7 +307,7 @@
 - 從 Footer「开奖调用」進入；Header 不加「开奖调用」選單，這頁的 Header 選單都不亮。
 - 結構：Header → 麵包屑 → 卡片（標題與分隔線、彩種選項、調用預覽、調用代碼）→ Footer。
 - 彩種選項用「單選框」，分兩排：彩种类型、选择彩种。选择彩种的項目與彩票大廳下拉一致，宾果彩共 10 項。
-- 調用預覽沿用開獎資訊卡，隱藏聲音與開獎直播按鈕；加 1px `line` 外框、圓角 `Radius/Large`、不加陰影。
+- 調用預覽沿用開獎資訊卡，隱藏聲音與開獎直播／開獎視頻按鈕；加 1px `line` 外框、圓角 `Radius/Large`、不加陰影。
 - 調用代碼置中：網址用 Input（寬 520），右側「复制调用代码」用 Button/Primary `Size=Small`。
 
 ### 免責聲明
@@ -315,7 +319,7 @@
 
 ### Footer
 - 細節以使用者在 Figma 調整後的版本為準。
-- 三段：左側連結（开奖调用、在线客服）、中間版權、右側連結（关于我们、免责声明）。
+- 分兩行，都水平置中：第一行四個連結（开奖调用、在线客服、关于我们、免责声明，間距 20），第二行版權；兩行相隔 20，總高 124。
 - 目前所在頁的連結用 `primary`（例：開獎調用、免責聲明）。
 - 左右 padding 240、上下 padding 32、間距 `Space/20`；240 目前無對應變數，為例外（見待修正）。
 
