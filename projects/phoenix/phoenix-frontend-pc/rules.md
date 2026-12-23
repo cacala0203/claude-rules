@@ -74,7 +74,7 @@
 ## 账户历史
 - 左欄：账户信息、最新注单；無右欄。
 - 標題 → 彩種按鈕（全部＋18 彩種，全部＝Active）→ 上周、本周兩張表（間距 16），5 欄平均。
-- 日期是連結，用 Text/Link；上周／本周用 Text/Blue；上周／本周列 Fill/Base 粗體；點選列用 TableCell 狀態＝選中（Table/Selected），滑過用 Hover。
+- 日期是連結，用 Text/Link；上周／本周用 Text/Primary；上周／本周列 Fill/Base 粗體；點選列用 TableCell 狀態＝選中（Table/Selected），滑過用 Hover。
 
 ## 开奖结果
 - 左欄：账户信息、最新注单；無右欄。
