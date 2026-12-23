@@ -39,8 +39,9 @@
 - 表頭一律用全域 `TableCell` 實例（類型＝表頭、尺寸＝Large，高 40），不手建表頭格；`H5BetDetailRow`、`H5SettledRow`、`H5ResultRow` 的表頭也一樣。
 - 資料、次表頭目前沒有 Large 尺寸，用 Default 並把高度改綁 `Size/Table/Large`。
 - 項目標籤（`H5InfoRow`、`H5LimitGroup` 標題）用 `TableCell` 次表頭，改字時改裡面 `TableCell` 的「文字」屬性。
-- 兩周報表：盈亏正數 `Success/color`、負數 `Error/color`、0 維持 `Text/Primary`，總計列同樣套用。總計列底色與粗體照 common.md。
-- 今日已結（`H5SettledRow`）：單號、期號 `Success/color`，盤口 `Text/Blue`，彩種、時間 `Text/Secondary`；盈亏正數 `Success/color`、負數 `Text/Red`。
+- 今日输赢（`H5Stats`）：數字一律 `Text/Primary`，不管輸贏都不變色。
+- 兩周報表：盈亏正數 `Text/PricePositive`、負數 `Text/PriceNegative`、0 維持 `Text/Primary`，總計列同樣套用。總計列底色與粗體照 common.md。
+- 今日已結（`H5SettledRow`）：單號、期號 `Success/color`，盤口 `Text/Blue`，彩種、時間 `Text/Secondary`；盈亏正數 `Text/PricePositive`、負數 `Text/PriceNegative`。
 - 开奖结果：還沒開出的那一期，號碼欄顯示「开奖中」（`H5ResultRow` 開啟「顯示開獎中」），用 `Text/Secondary`。
 
 ## 彈窗

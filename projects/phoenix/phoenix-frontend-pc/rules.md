@@ -46,9 +46,12 @@
 - Hover 用 `Table/Hover`（#F5F5FD）、選中用 `Table/Selected`（#D6D6F7）；本區以此為準。
 - 首頁下注區賠率文字一律 `Text/Red`。
 
+## 今日输赢顏色（2026-12-23）
+- 標籤和數字都用 `Text/Primary`，不管輸贏都不變色。
+
 ## 账户历史：列狀態與盈亏顏色（2026-12-21）
 - 資料列滑過用 `Table/Hover`，點選用 `Table/Selected`；表頭與上周／本周總計列不套用。
-- 盈亏欄：正數 `Success/color`、負數 `Error/color`、0 維持 `Text/Primary`；總計列同樣套用。
+- 盈亏欄：正數 `Text/PricePositive`、負數 `Text/PriceNegative`、0 維持 `Text/Primary`；總計列同樣套用。
 
 ## 次表頭（2026-12-21）
 - 左側項目標籤用 `TableCell` 類型＝次表頭：`Fill/Base` 底、`Text/Primary` 字。
