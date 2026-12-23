@@ -134,7 +134,7 @@
 - 標題列同 `Popup/彩种额度`；內容內距 20、間距 12。
 - 「注单明细」＋玩法名（Text/Blue）靠左，`Pagination` 靠右（隱藏每頁筆數）。
 - 表格用 `TableCell`，23 欄；小计、总计用「次表頭」類型（Fill/Base、粗體）。
-- 顏色：注单ID Success/color、投注选项 Text/Blue、赔率與占成赔率 Text/Red 粗體、取消注单 Text/Link，其他含下注金额、占成金额 Text/Primary。
+- 顏色：注单ID Success/color、赔率與占成赔率 Text/Red 粗體、取消注单 Text/Link，其他含投注选项、下注金额、占成金额 Text/Primary。
 
 ### StatusDot（12×12，圓點 8）
 - 灰 Info/color、橘 Warning/color、綠 Success/color。
