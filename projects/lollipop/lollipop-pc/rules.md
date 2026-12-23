@@ -75,6 +75,7 @@
 - 倒數剩餘時間很短時用 `State=Urgent`（紅底）。
 
 ### 按鈕、連結、頁籤
+- Tab 高 36，選中、未選中與所有狀態都等高；未選中的 1px 外框不佔版面。分頁的頁碼與箭頭固定 40×40。
 - Link 文字不加「>」或「›」，箭頭由元件內建的 chevron-right 顯示。
 - 分頁的上一頁／下一頁箭頭與「…」用 Tab 的 `Show Icon`／`Icon`／`Show Label`，icon 為 chevron-left／chevron-right／ellipsis。
 - 聲音按鈕：`Sound=On` 顯示「关闭声音」＋ volume-2，`Sound=Off` 顯示「开启声音」＋ volume-x；沒有 Label 屬性，文字跟著 Sound 切換。
@@ -102,7 +103,7 @@
 
 ### 彈窗
 - 彈窗屬性：`Title`、`Content`（INSTANCE_SWAP）、`Show Header`（預設開）、`Show Footer`（預設開）、`Show Secondary`（預設關，開啟後多一顆「取消」）。
-- 標題列下方有 1px `line` 分隔線；底部按鈕上方不畫線。
+- 標題列固定高 60，下方有 1px `line` 分隔線；底部按鈕上方不畫線。
 - 底部按鈕置中，每顆 160×40，間距 12，底部留白 24。
 - 關閉 X 用 24px。
 - 彈窗內距 24，遮罩用 `overlay`，陰影 `Shadow/Card`。
@@ -126,7 +127,7 @@
 
 ### 開獎結果頁
 - 開獎資訊卡排版，所有彩種相同，由左到右：彩種Logo、名稱與期數說明（六合彩下方多一組排序切換）、分隔線、「第 X 期 开奖号码」與號碼、倒數、分隔線、按鈕。期數說明格式見 common.md「開獎資料呈現」。
-- 開獎資訊卡高度跟著內容：時時彩、賽車 140，賓果彩 142，六合彩 146。
+- 開獎資訊卡高度跟著內容：時時彩、賽車 140，賓果彩 142（文字撐開），六合彩 144。
 - 開獎資訊卡：「距 X 期开奖仅有」的期數 body1-Bold、顏色 `primary`；倒數用倒數方塊；右側有分隔線、聲音按鈕、開獎直播按鈕（icon `tv-minimal-play`，右上角放標籤/NEW）。
 - 倒數方塊：每格 48×56，底色 `primary`，圓角 `Radius/Large`；數字 Headline1-Bold，單位 body3-Regular，單位文案「时／分／秒」。
 - 開獎記錄表格依 common.md「表格」規則畫格線，文字顏色與大小分界依 common.md「開獎資料呈現」。
@@ -203,7 +204,7 @@
 - 半波 24 項；草圖重複的第二個「绿小」已改為「蓝小」（使用者已確認）。
 - 結構：標題列（选号分析、spacer、年份選擇、返回加拿大六合彩、特码分析）→ 選項面板 → 多行輸入框 → 操作列。
 - 操作列：「统计号码」用 Button/Primary `Size=Small`，「清空」用 Button/Secondary。
-- 畫布高度依 common.md「畫布高度」：最小高 919、主內容 hug，不設 FILL。
+- 畫布高度依 common.md「畫布高度」：最小高 920、主內容 hug，不設 FILL。
 
 ### 分析頁元件
 **表單標記**
@@ -298,7 +299,8 @@
 - 調用代碼置中：網址用 Input（寬 520），右側「复制调用代码」用 Button/Primary `Size=Small`。
 
 ### 免責聲明
-- 從 Footer「免责声明」進入。結構：Header → 麵包屑 → 內文卡片 → Footer。
+- 從 Footer「免责声明」進入，這頁的 Header 選單都不亮，與開獎調用相同。
+- 結構：Header → 麵包屑 → 內文卡片 → Footer。
 - 標題 Headline2-Bold 置中，下方 40×4 的 `primary` 底線。
 - 內文 Headline3-Regular（16），小標題 Headline3-Bold；段落間距 16，條款間距 8。
 - 聲明文字照草圖放，不改寫，站名用「聚利资讯网」。
