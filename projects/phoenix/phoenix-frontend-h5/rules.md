@@ -16,6 +16,10 @@
 - 彈窗、側選單的遮罩要蓋滿整個畫面（390×844），連頂部 `H5Header` 和底部導航列 `H5BottomNav` 一起遮住；圖層順序為導航列 → 遮罩 → 彈窗。
 - 下拉選單的遮罩從觸發列下方開始，往下一樣要蓋到底部導航列。
 
+## 文字顏色
+- 期號（`H5LastResult`、`H5CurrentPeriod`）用 `Success/color` 粗體（`bold/body1-Bold`），「期」字也用粗體。
+- 文字連結依 common.md 用 `Text/Link`：兩周報表的日期、游戏规则的官方網站網址、测速「详情」、表格內「删除」。
+
 ## 表格
 - 列高一律 Large 40（`Size/Table/Large`），表頭、資料列、項目標籤列都一樣；一格放多行內容的列（如 `H5SettledRow` 資料列）依內容增高。
 - 表頭一律用全域 `TableCell` 實例（類型＝表頭、尺寸＝Large，高 40），不手建表頭格；`H5BetDetailRow`、`H5SettledRow`、`H5ResultRow` 的表頭也一樣。
