@@ -17,6 +17,7 @@
 | 玩法分類列（`AdminBetTab`）的貨量 | Text/Primary（各狀態都一樣） |
 
 - 不套 `common.md`「數據顏色」；賠率占成格用 `AdminOddsAdjust`，玩法分類列用 `AdminBetTab`。
+- 例外：佔成注單列表（`Popup/注单列表`）的占成金额用 Text/Primary，不用 Text/LightBlue。
 
 ## 報表表格顏色
 | 項目 | 變數 |
@@ -128,6 +129,12 @@
 | Active | Primary/color | Text/white | Text/white |
 
 - 左內距 8、右內距 12，底線 Border/Base；文字 `bold/body4-Bold`，數量 `regular/body4-Regular`。
+
+### Popup/注单列表（寬 1880，佔成注單列表）
+- 標題列同 `Popup/彩种额度`；內容內距 20、間距 12。
+- 「注单明细」＋玩法名（Text/Blue）靠左，`Pagination` 靠右（隱藏每頁筆數）。
+- 表格用 `TableCell`，23 欄；小计、总计用「次表頭」類型（Fill/Base、粗體）。
+- 顏色：注单ID Success/color、投注选项 Text/Blue、赔率與占成赔率 Text/Red 粗體、取消注单 Text/Link，其他含下注金额、占成金额 Text/Primary。
 
 ### StatusDot（12×12，圓點 8）
 - 灰 Info/color、橘 Warning/color、綠 Success/color。
