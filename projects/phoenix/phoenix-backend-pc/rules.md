@@ -112,7 +112,7 @@
 - 停押時不切 Disabled，仍可調整賠率。
 
 ### AdminOddsAdjust（224×52，賠率占成格）
-- 由上到下為賠率、占成、注額，左右為 `AdminStepButton`（加／減）；放在 `TableCell` 插槽，格高 56。
+- 由上到下為賠率、占成、注額，左右為 `AdminStepButton`（加／減），垂直置中；放在 `TableCell` 插槽，格高 56。
 - 「賠率狀態」：預設／已調整；「注額狀態」：預設／負值。顏色見「即时注单數據顏色」。
 
 ### AdminSidebar（寬 124）
