@@ -38,10 +38,51 @@
 - 「賠錢列整列上色」是依現有畫面判讀。
 - 即时注单的賠率、注額、盈虧彩色數字是否列為例外。
 
-## SideMenu（後台側選單，組件在 Figma Guidelines 頁）
-- 整組用 `AdminSidebar`（寬 124），項目用 `SideMenu/Item`。
-- `SideMenu/Item`：寬 124、高 24、左內距 8、右內距 12（綁間距變數）、粗體 11px（`bold/body4-Bold`）。
-  - 標題（State=Title）：Table/Header 底、Text/Primary。
-  - 預設（State=Default）：漸層底、Text/Regular。
-  - 選中（State=Active）：Primary/color 底、Text/white。
-  - 另有 State=Hover，樣式以組件為準。
+## 後台組件（Figma Guidelines 頁「後台組件」）
+後台導航用以下組件，不套用 `common.md` 第 5 章的前台導航。文字從組件屬性改，不直接改圖層。
+
+### AdminHeader（1920×52）
+- 底色 Header/Start，左側 Logo 區底色 Header/End。
+- 選單用 `AdminNavTab`，間距 4；右側為帳號與「退出」，間距 16，右內距 40。
+- 帳號、「退出」用 Text/white；「退出」用 `AdminNavItem`（左右排列），圖示 `log-out` 綁 `Icon/white`。
+
+### AdminNavTab（64×32）
+| 狀態 | 底色 | 文字（`bold/body3-Bold`） |
+|---|---|---|
+| 預設 | 金咖漸層（Color Style） | Text/white |
+| Hover | Header/Button-Hover | Primary/color |
+| Active | 淺咖漸層（Color Style） | Primary/color |
+
+- 圓角例外：下方左右 Radius/Base（4），上方 0，不套全域「頁籤 Radius/None」。
+
+### AdminGameNav（1920×40）
+- 底色 Primary/color-dark-3；彩種用 `AdminNavItem`，分隔線 1×40、Primary/color。
+- 右側工具間距 8：在線人數（Text/white）、快速开盘（Button 次要）、快速关盘（Button 主要）、在线客服（Button 客服）、网络测速（`AdminNavItem`）。
+
+### AdminNavItem（最小寬 124、高 40）
+| 狀態 | 底色 | 文字（`regular/body3-Regular`） | 圖示 |
+|---|---|---|---|
+| 預設 | 無 | Text/white | Icon/white |
+| Hover | 無 | Header/Text-Hover | Header/Text-Hover |
+| Active | Fill/Base | Text/Primary | Icon/Primary |
+
+- 沒有「按下」狀態。
+- 排列：上下（文字＋數量，彩種用）、左右（文字，可開左／右圖示 16，間距 4）。
+- 更換圖示後要重新綁色，和文字同色系；深色底不可用 Icon/Secondary。
+
+### AdminSidebar（寬 124）
+- 底色 Fill/Lighter、右線 Border/Base；由上到下為標題、選單項目、在線人數。
+- 在線人數：Text/Red、`regular/body3-Regular`，內距 8、行距 4。
+
+### AdminSideMenuItem（124×24）
+| 狀態 | 底色 | 文字 | 數量 |
+|---|---|---|---|
+| 標題 | Table/Header | Text/Primary | Text/Red 粗體 |
+| 預設 | 淺咖漸層（Color Style） | Text/Regular | Text/Red |
+| Hover | 深咖漸層（Color Style） | Text/Regular | Text/Red |
+| Active | Primary/color | Text/white | Text/white |
+
+- 左內距 8、右內距 12，底線 Border/Base；文字 `bold/body4-Bold`，數量 `regular/body4-Regular`。
+
+### StatusDot（12×12，圓點 8）
+- 灰 Info/color、橘 Warning/color、綠 Success/color。
