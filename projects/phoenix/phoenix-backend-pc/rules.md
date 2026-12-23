@@ -84,6 +84,12 @@
 - 更換圖示後要重新綁色，和文字同色系。
 - 例外：`AdminHeader` 的「退出」在深紅底上，文字 Text/white、圖示 Icon/white。
 
+### AdminDrawInfo（1920×32，開獎資訊列）
+- 底色 Fill/Base，左右內距 8。
+- 左側（`bold/body3-Bold`，間距 40）：今日输赢、本期期號、距离封盘、距离开奖、提醒（Button 次要）。
+- 右側（`regular/body3-Regular`，間距 4）：上期期號、開獎號碼球＋生肖，特碼前加「+」。
+- 顏色：標籤與生肖 Text/Primary、期號 Success/color、封盘倒數 Text/Blue、开奖倒數與「+」Text/Red。
+
 ### AdminBetTab（104×32，玩法分類列）
 | 狀態 | 底色 | 名稱、貨量（`regular/body4-Regular`） |
 |---|---|---|
