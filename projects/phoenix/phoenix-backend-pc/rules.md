@@ -10,7 +10,7 @@
 | 欄位 | 變數 |
 |---|---|
 | 赔率 | 預設 Text/Red（粗體）；有調整過用 Text/Highlight |
-| 占成 | Text/Blue（含 0） |
+| 占成 | 永遠 Text/LightBlue #3F83E3（正、負、0 都一樣） |
 | 注額 | 預設 Text/Primary；負值用 Text/PriceNegative |
 | 可赢金额 | Text/Primary（還沒結算，正負都不變色） |
 | 补货 | Text/Primary |
