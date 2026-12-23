@@ -83,7 +83,7 @@
 - 聲音按鈕：`Sound=On` 顯示「关闭声音」＋ volume-2，`Sound=Off` 顯示「开启声音」＋ volume-x；沒有 Label 屬性，文字跟著 Sound 切換。
 - 標籤/NEW：底色 `orange`，白字，圓角 `Radius/Base`；兩種尺寸見 common.md。
 - Button/Primary `Size=Large`：accent 黃底、深色 `text` 文字（見 common.md），首頁大按鈕。
-- Button/Primary `Size=Small`：primary 紫，高 40，padding、圓角、字級同 Button/Secondary；Hover 用 `primaryHover`、Pressed 用 `navy`、Focus 加 `focusRing`、Disabled 用 Disable 底色與 `textDisabled` 文字。
+- Button/Primary `Size=Small`：primary 紫，高 40，padding、圓角、字級同 Button/Secondary；Hover 用 `primaryHover`、Pressed 用 `navy`、Focus 加 `focusRing` 外框（見 common.md「Focus 外框」）、Disabled 用 Disable 底色與 `textDisabled` 文字。
 - 分頁：頁碼項目一律 40×40，綁 `Size/Button/Large`；輸入框高 40，綁 `Size/Input/Large`。
 - 年份選擇：標籤「开奖年份」＋ calendar icon 16 ＋值；欄位寬 240，高度綁 `Input/Large`，圓角 `Radius/Base`，邊框 `line`。
 - 多行輸入框：1392×88，padding 12，圓角 `Radius/Base`，邊框 `line`，提示文字 muted 14px。
@@ -97,7 +97,7 @@
   - Default：底 `bg`、框 `line`。
   - Hover：底 `tint`、框 `primaryHover`、字 `primary`。
   - Pressed：底 `tint`、框 `navy`、字 `navy`。
-  - Focus：框 `focusRing` 2px。
+  - Focus：`focusRing` 2px 內框。
   - Disabled：底 `Disable`、字 `textDisabled`。
 - 開獎視頻按鈕：80×28，圓角 `Radius/Base`，底 `tint`、字和 icon 用 `primary`；Hover 改 `primary` 底白字，Pressed 改 `navy` 底白字。
 - NEW 用 `Show New` 開啟，放在名稱右側、間距 4，用 `Size=Small`；只挑幾個彩種放，不要太多。目前是 宾果六合彩、宾果赛车(前)、加拿大KENO、加拿大时时彩(一)（示意）。

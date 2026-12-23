@@ -31,7 +31,7 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 | accentHover | #EEA91F | accent 底按鈕 Hover（accent 混白 12%） |
 | accentPressed | #D48D00 | accent 底按鈕 Pressed（accent 混黑 10%） |
 | primaryHover | #6A3592 | primary 底元件 Hover（例：選中頁籤） |
-| focusRing | #2F7BE8 | 所有可互動元件的 Focus 外框（`Border/2`、外側） |
+| focusRing | 連到 `primary`（#7B3FA8） | 所有可互動元件的 Focus 外框，樣式見第 7 節「Focus 外框」 |
 | textDisabled | #A39BB0 | Disabled 文字 |
 | overlay | #000000，透明度 40% | 彈窗遮罩專用 |
 | orange | #EA580C | `標籤/NEW` 底色專用（白字對比 3.56） |
@@ -139,6 +139,13 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 顏色固定的標籤一律做成 variant，不用 override 直接換色。
 - `標籤/NEW` 放在按鈕上時固定在右上角，往右凸 4、往上凸 8，PC、H5 共用。
 - 元件內的 icon 用 `Show Icon`（開關）＋ `Icon`（INSTANCE_SWAP）控制；只有 icon 的狀態用 `Show Label` 關掉文字。
+
+### Focus 外框
+- 顏色一律用 `focusRing`（主色紫），線寬 2px；Input 例外，用 `primary` 1px 內框。
+- 按鈕、頁籤、聲音按鈕、Header 選單、編輯彩種項目：外框四邊往外 4，和元件之間留 2px 空隙；元件原本的 1px 外框保留。
+- Link：外框左右往外 8、上下往外 4，圓角 `Radius/Large`（8），不可緊貼文字。
+- 下拉選單項目、開獎視頻按鈕、子導覽頁籤、搜索結果項：用 2px 內框，不往外擴。
+- 外框不佔版面：往外擴的用絕對定位圖層「焦點外框」，隨元件縮放；內框設 `strokesIncludedInLayout=false`。切換到 Focus 時，元件大小和內容位置都不變。
 
 ### variant 英文值對照
 | 中文 | 英文值 |
