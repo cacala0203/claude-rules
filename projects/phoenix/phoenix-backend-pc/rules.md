@@ -116,6 +116,14 @@
 - 由上到下為賠率、占成、注額，左右為 `AdminStepButton`（加／減），垂直置中；放在 `TableCell` 插槽，格高 56。
 - 「賠率狀態」：預設／已調整；「注額狀態」：預設／負值。顏色見「即时注单數據顏色」。
 
+### AdminOddsStep（140 寬，賠率單獨一欄）
+- 用在賠率、占成、注額分欄的即时注单（快三等）；三行疊在同一格的六合彩用 `AdminOddsAdjust`。
+- 左右為 `AdminStepButton`，中間賠率 `bold/body3-Bold`，可放多行，垂直置中。
+- 「賠率狀態」：預設 Text/Red、已調整 Text/Highlight。
+
+### AdminTableTitle（高 28，表格標題列）
+- 底色 Table/Header、底線 Border/Light；標題置中、右側為貨量合計，都是 `bold/body3-Bold`、Text/Primary。
+
 ### AdminSidebar（寬 124）
 - 底色 Fill/Lighter、右線 Border/Base；由上到下為標題、選單項目、在線人數。
 - 在線人數：Text/Red、`regular/body3-Regular`，內距 8、行距 4。
