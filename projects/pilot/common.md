@@ -7,7 +7,7 @@
 |---|---|---|
 | 後台 PC | `bill-pilot-backend-pc/rules.md` | Website_領航_後台（gPGfFLYFQPEc1KWv9iR272） |
 | 前台 PC | `bill-pilot-frontend-pc/rules.md` | Website_領航_前台（XfD9GK5UpuIk5tD8pYKVMj） |
-| 手機 H5 | `bill-pilot-backend-h5/rules.md` | Website_領航-手機版（QWQufb6MHdZx6mAJeaQK7S） |
+| 手機 H5 | `bill-pilot-frontend-h5/rules.md` | Website_領航-手機版（QWQufb6MHdZx6mAJeaQK7S） |
 
 ## 1. 基本原則
 - 所有尺寸都是 4 的倍數（見第 2 章）。
