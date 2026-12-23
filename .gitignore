@@ -1,1 +1,5 @@
 .DS_Store
+
+# 元件庫（程式專案，不放在規則倉庫）
+projects/pilot/bill-pilot-backend-pc/*
+!projects/pilot/bill-pilot-backend-pc/rules.md
