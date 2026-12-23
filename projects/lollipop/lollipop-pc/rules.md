@@ -29,10 +29,10 @@
 | 聲音按鈕 | Sound=On／Off × State（Default／Hover／Pressed／Focus／Disabled） | 無 Label | 開獎資訊卡 |
 | Tab | Selected=On／Off × State ×5 | Label、Show Icon、Icon（預設 chevron-left）、Show Label | 分類頁籤；分頁箭頭與「…」；選號分析分類切換與選項 |
 | Link | Size=Small／Medium × State ×5 | Label | 「编辑」、卡片功能連結；內建 chevron-right（Small 12、Medium 16） |
-| 彩種卡片 | Type=Default | Content（INSTANCE_SWAP） | 開獎卡片，4 個連結位 |
+| 彩種卡片 | Type=Default | Content（INSTANCE_SWAP） | 開獎卡片，固定 4 個連結 |
 | 倒數膠囊 | State=Default／Urgent／Drawing | Label（Drawing 固定「开奖中」） | 卡片倒數；長期彩種「x天x时x分x秒」、短期彩種「x分x秒」；寬度跟著文字，padding 左右 8／上下 4 綁 Space 變數 |
 | Hero 倒數 | Size=Large／Small × State=Countdown／Drawing | — | 首頁 Hero；PC 用 Large（388×92）、H5 用 Small（172×44） |
-| 倒數方塊 | Size=Large／Small（PC 用 Large） | 三格可個別修改 | 開獎資訊卡倒數；六合彩「時:分:秒」，短期彩種隱藏「時」 |
+| 倒數方塊 | Size=Large／Small（PC 用 Large）× State=Countdown／Drawing | 三格可個別修改 | 開獎資訊卡倒數；六合彩「時:分:秒」，短期彩種隱藏「時」；Drawing 顯示灰色「开奖中」 |
 | 倒數方塊/單格 | Size=Large／Small | Label（數字）、Unit（單位） | 倒數方塊的單格 |
 | 標籤/NEW | Size=Default／Small | Label | Default：開獎直播按鈕右上角；Small：下拉彩種名稱右側 |
 | 卡片內容/六合彩・賽車・KENO・時時彩 | — | — | 彩種卡片的內容插槽 |
@@ -51,7 +51,7 @@
 | 開獎記錄/表頭、開獎記錄/資料列 | 資料列：Row=Odd／Even | — | 六合彩表格 |
 | 開獎記錄/表頭_時時彩、開獎記錄/資料列_時時彩 | 資料列：Row=Odd／Even | — | 時時彩表格 |
 | 開獎記錄/表頭_賽車、開獎記錄/資料列_賽車 | 資料列：Row=Odd／Even | — | 賽車表格 |
-| 開獎記錄/表頭_賓果彩、開獎記錄/資料列_賓果彩 | 資料列：Row=Odd／Even | — | 賓果彩表格 |
+| 開獎記錄/表頭_賓果彩、開獎記錄/資料列_賓果彩 | 資料列：Row=Odd／Even × State=Default／Drawing | — | 賓果彩表格 |
 | 開獎記錄/篩選面板 | Type=Zodiac／Number／Element／Animal／SSC／Racing | — | 號碼分布頁 |
 | 開獎記錄/號碼統計_時時彩、開獎記錄/號碼統計_賽車 | — | — | 今日雙面／號碼統計頁 |
 | 長龍標籤 | — | Label、Count | 長龍提醒；固定 184×36 |
@@ -66,8 +66,8 @@
 | Footer | — | — | 首頁、開獎結果相關頁（以使用者調整版為準，不可覆蓋） |
 
 ### 彩種卡片
-- 彩種卡片只有 `Type=Default` 一個版型，4 個連結位，用不到的連結隱藏，不另做「更多」版型。
-- 香港六合彩卡下方 4 個連結左右 padding 40、平均分布，為手調結果，維持現狀。
+- 彩種卡片只有 `Type=Default` 一個版型，不另做「更多」版型。
+- 所有彩種卡下方都固定 4 個連結：开奖视频、长龙提醒、走势图表、路珠分析；左右 padding 40、平均分布，與手調的香港六合彩卡相同。
 - 彩種卡片子圖層命名：「內容」（Content 插槽）、「功能連結」（下方 4 個連結）。
 - `Content` 插槽依彩種類型替換；號碼球、生肖、統計格文字直接在 instance 上覆寫。
 - 號碼球之間的「+」用 `plus` icon，不用文字。
@@ -130,20 +130,21 @@
 - 彩種Logo 每個 variant 固定 184×184，不用填滿；時時彩頁用 SSC1、賽車頁用 Racing1。
 - 開獎結果/子導覽 6 個 Tab 依序：回到首页、开奖结果、路珠分析、冷热分析、选号分析、特码分析；每頁把對應 Tab 設 `Selected=On`。
 - 時時彩、賽車的子導覽是 5 個 Tab：回到首页、开奖结果、位置走势、冷热分析、路珠分析。
-- 賓果彩的子導覽是 3 個 Tab：回到首页、开奖结果、玩法规则。
-- 已完成 14 頁：
+- 賓果彩的子導覽只有 2 個 Tab：回到首页、开奖结果。
+- 已完成 15 頁：
   - 六合彩 5 頁：開獎結果，以及號碼分布的生肖、號碼、五行、家禽野獸。
   - 時時彩 4 頁：開獎記錄、今日雙面／號碼統計、今日長龍提醒、號碼分布。
   - 賽車 4 頁：開獎記錄、今日雙面／號碼統計、今日長龍提醒、號碼分布。
-  - 賓果彩 1 頁：開獎結果。
+  - 賓果彩 2 頁：開獎結果、開獎結果-開獎中。
 
 ### 賓果彩_開獎結果
 - 每期 20 顆號碼，分兩排、每排 10 顆，球距與排距都是 8；號碼球統一藍色，不分 1–40、41–80 兩色。
 - 開獎資訊卡用 `Type=Bingo`，彩種Logo 用 `Type=Bingo`。
-- 標題列用 `Type=RecordsHistory`，右側只放「开奖历史」，沒有日期篩選。
+- 標題列用 `Type=RecordsDate`：右側與其他彩種相同，放「最新」和「选择日期」；左側只有標題，不放「号码分布」等頁籤。不放「开奖历史」。
 - 表格欄位依序：时间、期数、开奖号码、总和（和值、大小、单双）、单双、前后、总和组合；不放第 21 顆球和五行欄。
 - 单双、前后看 20 顆號碼哪邊多：前是 1–40、后是 41–80，各 10 顆為和。
 - 顏色與大小分界見 common.md「開獎資料呈現」。
+- 「賓果彩_開獎結果-開獎中」：倒數方塊與第一列資料列用 `State=Drawing`，規則見 common.md「開獎中」。
 - 分頁與其他彩種相同；期數、已開／還有期數為示意資料。
 
 ### 長龍提醒
@@ -209,7 +210,7 @@
 - 單選框：內含單選標記，屬性 `Label`、`Checked`。
 
 **通用區塊**
-- 卡片標題列：`Type=Records／RecordsTabs／HotCold／SpecialNumber／NumberPicker／PositionTrend／RoadBead／RecordsHistory`，屬性 `Title`、`Show Checkbox`。
+- 卡片標題列：`Type=Records／RecordsTabs／HotCold／SpecialNumber／NumberPicker／PositionTrend／RoadBead／RecordsDate`，屬性 `Title`、`Show Checkbox`。
 - 溫馨提示（`Label`、`Content`）、更新時間（`Label`、`Time`）。
 - 冷熱分析/分類切換、冷熱分析/位置切換、選號分析/操作列。
 
@@ -284,7 +285,7 @@
 - 路珠分析 3 頁：大小、單雙、龍虎；位置和玩法分兩排切換。
 
 **共通**
-- 子導覽不加「玩法规则」。
+- 子導覽不加「玩法规则」，所有彩種都一樣。
 
 ### Footer
 - 細節以使用者在 Figma 調整後的版本為準。
