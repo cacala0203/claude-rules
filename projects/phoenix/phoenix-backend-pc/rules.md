@@ -86,3 +86,13 @@
 
 ### StatusDot（12×12，圓點 8）
 - 灰 Info/color、橘 Warning/color、綠 Success/color。
+
+## 後台彩種列（AdminGameNav，淺色版）
+後台彩種列用淺色版，不套前台 `GameNav` 的深紅樣式。
+- 整列：高 40、底 Fill/Lighter、下框 Border/Lighter 1px；分隔線 Border/Light。
+- `AdminNavItem` 狀態：
+  - 預設：透明底、文字 Text/Primary、icon Icon/Primary。
+  - 選中（Active）：Fill/Glow-End 底、Text/Primary。
+  - 滑過（Hover）：文字與 icon 用 Primary/color。
+- 最左邊放系列下拉（`Select`，預設樣式、寬 160）。
+- 例外：`AdminHeader` 的「退出」在深紅底上，文字 Text/white、icon Icon/white。
