@@ -120,6 +120,7 @@
 - 首頁「编辑」開啟，用彈窗，底部「取消」「保存」。
 - 已選最多 6 個，一排 3 個：拖曳 icon、logo、名稱、移除 X，可拖曳排序。
 - 可選 21 個，與下拉選單的彩種一致，一排 4 個，左側勾選標記，上方有分類頁籤。
+- 可選項 Hover、Pressed、Disabled 時，勾選標記跟著換成同一狀態（停用時勾變灰）；Focus 時勾選標記維持 Default，因為整個項目已有外框。
 
 ### 搜索彩種
 - 直接在 Header 的輸入框輸入，點擊後輸入框拉長（Header `State=Search`，輸入框寬 300，使用者手調，不可改）。
@@ -221,7 +222,7 @@
 
 ### 分析頁元件
 **表單標記**
-- 勾選標記：16×16，`Checked=On／Off`；勾 icon 12，union fill 用 `surface`。
+- 勾選標記：16×16，`Checked=On／Off` × `State=Default／Hover／Pressed／Focus／Disabled`；勾 icon 12，union fill 用 `surface`；配色見 common.md「勾選標記」。
 - 勾選框：內含勾選標記，屬性 `Label`、`Checked`。
 - 單選標記：圓 16、中間點 8，`Checked=On／Off`。
 - 單選框：內含單選標記，屬性 `Label`、`Checked`。
