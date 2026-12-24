@@ -1,6 +1,6 @@
 # 前台 H5 規則
 
-先遵守 `../common.md`。以下只寫 H5 不同的地方。
+先遵守 `../common.md`，每次完成前都要檢查一遍：所有數值綁變數，且尺寸是 4 的倍數。以下只寫 H5 不同的地方。
 
 | 組件 | 高 | 圓角 | 文字 |
 |---|---|---|---|
@@ -10,7 +10,10 @@
 - 按鈕內圖示 20。
 
 ## 版面
-- 頁寬維持 390（不是 4 的倍數），只有內部配置（內距、間距、元件尺寸）取 4 的倍數。
+- 頁寬維持 390（不是 4 的倍數），內部配置（內距、間距、元件尺寸）一律取 4 的倍數。
+- 固定的寬、高綁 `Size/H5/…`（圖示、號碼球綁 `Size/Icon/…`），線寬綁 `Border/…`，沒有內距或圓角也要綁 `Space/0`、`Radius/None`。
+- 寬度除不盡時，讓其中一欄或並排的項目平均填滿（FILL），其他欄用 4 的倍數，不填小數或零頭。
+- 只有上線或下線的區塊，1px 線不佔高度（`strokesIncludedInLayout` 關閉），高度維持 4 的倍數。
 - 橫向並排的卡片（如號碼卡 `H5BallCard`）用平均分配寬度（FILL），不固定寬度。
 - 覆蓋層、下拉、側選單沿用 common.md 的 `Overlay/Mask`。
 - 彈窗、側選單的遮罩要蓋滿整個畫面（390×844），連頂部 `H5Header` 和底部導航列 `H5BottomNav` 一起遮住；圖層順序為導航列 → 遮罩 → 彈窗。
@@ -28,7 +31,7 @@
 - 選項分組之間用 1px 底線分隔，最後一組不加；收合時只留 40 高的標題列和底線，圖示改朝下。
 - 封盤：`H5OddsCard`、`H5BallCard` 選取＝封盤，`H5CollapseTitle` 狀態＝封盤；賠率顯示「封盘」，文字 `Disabled/Text`，號碼球維持原色。
 - 封盤時本期列的倒數改為「已封盘」，用 `Text/Red`。
-- 快選的選項（快選配置、遊戲主頁的快選彈窗）用 `Button` 次要、尺寸＝H5（40 高），一排兩個、間距 8，選中用狀態＝Active；不用 `H5OptionChip`。
+- 快選的選項（快選配置、遊戲主頁的快選彈窗）用 `Button` 次要、尺寸＝H5（40 高），一排兩個平均填滿（FILL）、間距 8，選中用狀態＝Active；不用 `H5OptionChip`。
 
 ## 文字顏色
 - 期號（`H5LastResult`、`H5CurrentPeriod`）用 `Success/color` 粗體（`bold/body1-Bold`），「期」字也用粗體。
@@ -46,7 +49,7 @@
 
 ## 彈窗
 - 寬 352（預設金額 280）、圓角 `Radius/Large`、底色 `Bg/Overlay`，標題列用 `H5PopupTitleBar`，陰影照 common.md；確認類用 `H5ConfirmDialog`（寬 300），上方同樣有 `H5PopupTitleBar`。
-- 測速彈窗例外，照前台 PC：圓角 `Radius/Small`、內距 20、兩張表間距 8、欄寬 172／86／52、列高 40。
+- 測速彈窗例外，照前台 PC：圓角 `Radius/Small`、內距 20、兩張表間距 8、欄寬為第一欄填滿、88、52，列高 40。
 - 網路狀況小彈窗（點線路詳情）：寬 260、圓角 `Radius/Small`。
 
 ## H5 組件（Figma Guidelines「H5 前台組件」）
@@ -64,7 +67,7 @@
 | `H5GroupTitle`、`H5LotteryChip` | 換彩種抽屜的分組標題與彩種按鈕（96×28） |
 | `H5AmountChip` | 快選金額籌碼（60×32，Radius/Round） |
 | `H5SelectedBadge` | 「已选N注」標籤（24 高，Info/color） |
-| `H5BetSheet` | 下注列：籌碼＋编辑＋金額 Input＋取消／确定 |
+| `H5BetSheet` | 下注列：籌碼＋编辑＋金額 Input＋取消／确定（陰影套 `Popup/浮動陰影`） |
 | `H5PopupTitleBar` | 彈窗標題列（44 高，Fill/Light） |
 | `H5BetDetailRow` | 下注明細表格列（40 高；類型＝表頭／資料） |
 | `H5HomeHeader` | 主頁頂部標題（72 高，含歡迎文字與選單鈕） |
@@ -77,16 +80,16 @@
 | `H5HintBar` | 提示列（高度依文字 HUG，上下內距 8，Error/color-9） |
 | `H5Tab` | 頁籤（44 高；選中＝否／是） |
 | `H5ConfirmDialog` | 確認彈窗（寬 300，Radius/Large，標題列＋內文＋取消／确认） |
-| `H5FormLabel` | 表單欄位標題列（47 高） |
+| `H5FormLabel` | 表單欄位標題列（48 高） |
 | `H5OptionChip` | 選項籌碼（32 高，Radius/Round；選中＝否／是） |
 | `H5Stepper` | 數量加減（92×28） |
-| `H5RadioRow` | 單選列（47 高；選取＝否／是） |
+| `H5RadioRow` | 單選列（48 高；選取＝否／是） |
 | `H5SegmentItem` | 方形選項（32×32，Radius/Small；選中＝否／是） |
 | `H5NumberCircle` | 圓形選號（28×28，Radius/Circle；選中＝否／是） |
 | `H5IconButton` | 圖示按鈕（32×32，Radius/Base；類型＝編輯／刪除） |
-| `H5InfoRow` | 標籤＋值的資料列（40 高；尾端＝無／下拉） |
+| `H5InfoRow` | 標籤＋值的資料列（368×40；尾端＝無／下拉） |
 | `H5LimitGroup` | 限額分組（標題＋單注最低／最高、單項最高、退水） |
-| `H5PlanCard` | 投注方案卡（Radius/Base；展開＝否／是；開關：顯示按鈕） |
+| `H5PlanCard` | 投注方案卡（寬 368，Radius/Base；展開＝否／是；開關：顯示按鈕） |
 | `H5SettledRow` | 已結注單列（類型＝表頭／資料；表頭 40 高，資料列多行） |
 | `H5ResultRow` | 開獎結果列（40 高；類型＝表頭／資料；開關：顯示開獎中，預設關） |
 | `H5Pagination` | 分頁列（44 高；筆數、頁碼） |
