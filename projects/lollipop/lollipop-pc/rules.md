@@ -39,7 +39,7 @@
 | 倒數方塊/單格 | Size=Large／Small | Label（數字）、Unit（單位） | 倒數方塊的單格 |
 | 標籤/NEW | Size=Default／Small | Label | Default：開獎直播／開獎視頻按鈕右上角；Small：下拉彩種名稱右側 |
 | 卡片內容/六合彩・賽車・KENO・時時彩 | — | — | 彩種卡片的內容插槽 |
-| 麵包屑 | — | Label（目前頁面） | 開獎調用、免責聲明；「首页」用 Link `Size=Medium` 帶箭頭，後接目前頁面文字 |
+| 麵包屑 | — | Label（目前頁面） | 開獎調用、免責聲明（PC、H5 共用）；「首页」用 Link `Size=Medium` 帶箭頭，後接目前頁面文字 |
 | Input | Size × State（Default／Focus／Disabled／Error…） | Label、Show Icon、Show Clear（兩者預設關） | 輸入框 |
 | 年份選擇 | — | Label、Value | 選號分析標題列 |
 | 多行輸入框 | — | Placeholder | 選號分析 |
