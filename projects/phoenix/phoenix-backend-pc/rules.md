@@ -2,6 +2,10 @@
 
 先遵守 `../common.md`。
 
+## 尺寸變數
+- 後台固定的寬、高綁 `Size/Admin/…`（輸入框、表格列高等已有共用變數的，用共用變數）；沒有對應的值先補建，且是 4 的倍數。
+- 表格欄寬用 4 的倍數，其中一欄填滿（FILL）吸收剩下的寬度；帳戶管理由最後一欄「操作」填滿。
+
 ## 停押（只用於六合彩即時注單）
 - 格子底色 Info/color-8、框線 Disabled/Border。
 - 賠率、占成、+／−、左側分類欄維持原樣，仍可調整賠率。
@@ -45,7 +49,8 @@
 - 六合彩盈虧統計：號碼文字依波色顯示。
 
 ## 補貨狀態按鈕（六合彩）
-- 成功／失敗／處理中，後面帶計數，例「成功 (0)」。
+- 成功／失敗／處理中，後面帶計數，例「成功 (0)」；依序用 `Button` 狀態-成功、狀態-危險、狀態-處理中。
+- 停押的「特码」「非特码」用 `Button` 狀態-成功，停押中的那個切 Active。
 
 ## 待確認
 - 「賠錢列整列上色」是依現有畫面判讀。
@@ -58,7 +63,7 @@
 - 選單用 `AdminNavTab`，間距 4；右側為帳號與「退出」，間距 16，右內距 40。
 - 帳號、「退出」用 Text/white；「退出」用 `AdminNavItem`（左右排列），圖示 `log-out` 綁 `Icon/white`。
 
-### AdminNavTab（64×32）
+### AdminNavTab（80×32）
 | 狀態 | 底色 | 文字（`bold/body3-Bold`） |
 |---|---|---|
 | 預設 | 金咖漸層（Color Style） | Text/white |
@@ -80,6 +85,7 @@
 | Hover | 無 | Primary/color | Primary/color |
 | Active | Fill/Glow-End | Text/Primary | Icon/Primary |
 
+- 左右內距 8。
 - 沒有「按下」狀態。
 - 排列：上下（文字＋數量，彩種用）、左右（文字，可開左／右圖示 16，間距 4）。
 - 更換圖示後要重新綁色，和文字同色系。
@@ -91,14 +97,19 @@
 - 右側（`regular/body3-Regular`，間距 4）：上期期號、開獎號碼球＋生肖，特碼前加「+」。
 - 顏色：標籤與生肖 Text/Primary、期號 Success/color、封盘倒數 Text/Blue、开奖倒數與「+」Text/Red。
 
-### AdminBetTab（104×32，玩法分類列）
-| 狀態 | 底色 | 名稱、貨量（`regular/body4-Regular`） |
+### AdminBetTab（104×40，玩法分類列）
+| 狀態 | 底色 | 名稱、貨量（`regular/body3-Regular`） |
 |---|---|---|
 | Default | Fill/Dark | Text/Primary |
 | Hover | Fill/Darker | Text/Primary |
 | Active | Fill/Darkest | Text/Primary |
 
-- 右線 Border/Light，左右內距 8。
+- 右線 Border/Light，左右內距 8；高度依兩行文字 HUG。
+- 整列用 `AdminBetTabBar`（1920×40）。
+
+### 即时注单工具列
+- `AdminBetToolbar`（1920×32，左右內距 8）：左側篩選與補貨，右側停押設定。
+- `AdminControlBar`（1920×32）：放「控盘切换」按鈕，置中。
 
 ### AdminStepButton（16×16，賠率加減按鈕）
 | 狀態 | 底色 | 框線 1px | 圖示 |
@@ -112,8 +123,9 @@
 - 圖示 `plus`、`minus` 尺寸 12，圓角 Radius/Small。
 - 停押時不切 Disabled，仍可調整賠率。
 
-### AdminOddsAdjust（224×52，賠率占成格）
-- 由上到下為賠率、占成、注額，左右為 `AdminStepButton`（加／減），垂直置中；放在 `TableCell` 插槽，格高 56。
+### AdminOddsAdjust（224×60，賠率占成格）
+- 由上到下為賠率、占成、注額，左右為 `AdminStepButton`（加／減），垂直置中；放在 `TableCell` 插槽，格高 64。
+- 賠率 `bold/body3-Bold`，占成、注額 `regular/body3-Regular`。
 - 「賠率狀態」：預設／已調整；「注額狀態」：預設／負值。顏色見「即时注单數據顏色」。
 
 ### AdminSidebar（寬 124）
@@ -128,7 +140,7 @@
 | Hover | 深咖漸層（Color Style） | Text/Regular | Text/Red |
 | Active | Primary/color | Text/white | Text/white |
 
-- 左內距 8、右內距 12，底線 Border/Base；文字 `bold/body4-Bold`，數量 `regular/body4-Regular`。
+- 左內距 8、右內距 12，底線 Border/Base；文字 `bold/body3-Bold`，數量 `regular/body3-Regular`。
 
 ### Popup/注单列表（寬 1880，佔成注單列表）
 - 標題列同 `Popup/彩种额度`；內容內距 20、間距 12。
@@ -136,6 +148,25 @@
 - 表格用 `TableCell`，23 欄；小计、总计用「次表頭」類型（Fill/Base、粗體）。
 - 顏色：注单ID Success/color，其他欄位一律 Text/Primary（含投注选项、下注金额、赔率、占成金额、占成赔率）；赔率不用粗體。
 - 操作欄「取消注单」用 `Button` 文字類型，放在 `TableCell` 插槽，不用純文字連結。
+
+### Popup/玩法明细（1400×708）
+- 標題列同 `Popup/彩种额度`，表格用 `TableCell`，內容超出時右側放 `AdminScrollbar`（寬 8）。
+- 遮罩用 `Overlay/Mask`，蓋滿整個畫面，連 `AdminHeader` 一起遮住。
+
+### 其他彈窗
+| 組件 | 寬 | 內距 |
+|---|---|---|
+| `Popup/账户状态` | 252 | 20 |
+| `Popup/彩种额度` | 440 | 20 |
+
+### 表單頁（系統設置、報表查詢條件）
+- 用 `TableCell` 排：標籤用「次表頭」，內容用「資料」＋插槽（放 `Input`、`Select`、`Radio`、`Checkbox`、`Button`）。
+- 列高 32；放多行選項的列（如報表的「游戏」）依內容增高。
+- 遊戲選項每組用 `GroupTitle`＋`Checkbox`，每個選項寬 128。
+- 表格格內的輸入框用 `Input` 尺寸＝sm，例：自动跳水设定。
+
+### 彩種篩選（會員注單明細）
+- 用 `Button` 次要，選中的彩種切 Active，間距 8。
 
 ### StatusDot（12×12，圓點 8）
 - 灰 Info/color、橘 Warning/color、綠 Success/color。
