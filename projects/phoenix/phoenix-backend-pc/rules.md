@@ -146,7 +146,7 @@
 | 赔率变化 | 日期/时间、期数、操作、投注选项、盘口、变动前值、变动后值、变动值 |
 
 - 欄寬：日期/时间 168、期数 124、操作 280、投注选项 140、盘口 120；变动前值、变动后值、变动值平均填滿。
-- 「变动值」照「報表表格顏色」：正數與 0 用 Text/Primary、負數用 Error/color；整列不變底色。其他欄位用 Text/Primary。
+- 「变动值」照「報表表格顏色」：正數與 0 用 Text/Primary、負數用 Text/PriceNegative；整列不變底色。其他欄位用 Text/Primary。
 - 示意資料要符合邏輯：变动后值＝变动前值＋变动值。
 
 ## 补货明细
@@ -208,7 +208,7 @@
 | 項目 | 變數 |
 |---|---|
 | 正數與 0 | Text/Primary |
-| 負數 | Error/color |
+| 負數 | Text/PriceNegative（後台負數都用這個，不直接用 Error/color；「今日输赢」例外，不變色） |
 | 賠錢列整列 | Primary/color-8 |
 | 公司总盈亏、公司盈亏上缴兩欄 | Primary/color-9（不被整列色覆蓋） |
 | 選取列 | Table/Selected（TableCell 狀態＝選中） |
@@ -218,12 +218,12 @@
 ### 列底色（變數模式）
 - 列底色用變數集合「列底色」切換，不為 `TableCell` 加變體。模式：一般（Fill/Blank）、賠錢（Primary/color-8）、強調（Primary/color-9）、合計（Fill/Base）。
 - 整列選模式；「公司总盈亏」「公司盈亏上缴」的格子單獨選「強調」，不被整列覆蓋。
-- 模式只換底色；負數文字另外改 Error/color。
+- 模式只換底色；負數文字另外改 Text/PriceNegative。
 - 選取列、停押、Hover 用 `TableCell` 的狀態，不用變數模式。
 - 目前只在 Figma Guidelines 頁「列底色範例」手動綁定，`TableCell` 主組件尚未綁。
 
 ### 例外
-- 玩法明細彈窗：「輸」列不變底色，只有文字用 Error/color。
+- 玩法明細彈窗：「輸」列不變底色，只有文字變色：盈亏負數用 Text/PriceNegative，「输」用 Error/color。
 - 會員注單明細：会员奖金、会员退水、会员结果、您的结果、下注结果的正數（贏）用 Success/color；底色一律 Fill/Blank。
 - 會員注单明细：下注金额、盘口、退水(%)、各級代理佔成與賠率用 Text/Primary。
 - 投注选项：玩法文字 Text/Blue，賠率數字 Error/color。
@@ -277,7 +277,7 @@
 
 ### AdminDrawInfo（1920×32，開獎資訊列）
 - 底色 Fill/Base，左右內距 8。
-- 左側（`bold/body3-Bold`，間距 40）：今日输赢、本期期號、距离封盘、距离开奖、提醒（Button 次要）。
+- 左側（`bold/body3-Bold`，間距 40）：今日输赢（標籤和數字都用 Text/Primary，不管輸贏都不變色，和前台一致）、本期期號、距离封盘、距离开奖、提醒（Button 次要）。
 - 右側（`regular/body3-Regular`，間距 4）：上期期號、開獎號碼球＋生肖，特碼前加「+」。
 - 球數依彩種：快三 3、時時彩 5、六合彩 7、快樂彩 8、賽車 10；組件最多 10 顆（3 顆備用預設隱藏），用不到的球和生肖隱藏。
 - 六合彩未開盤時：隱藏今日输赢與开奖倒數，封盘倒數改為「距离开盘」。
