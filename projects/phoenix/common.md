@@ -174,8 +174,8 @@
 ### 4.1 Button
 | 類型 | 預設 | 按下 | Active | 用途 |
 |---|---|---|---|---|
-| 主要 | Primary/color 底、白字 | color-dark-2 底 | color-dark-1 底＋Border/Base 框 | 訂單、確定、確認、查詢、新增、GO、修改、快速關盤 |
-| 次要 | Fill/Blank 底、Border/Base 框 | Fill/Light 底 | Primary/color-9 底、Primary 框與字 | 重置、返回、日期快選、提醒、控盤切換 |
+| 主要 | Primary/color 底、白字 | color-dark-2 底 | color-dark-1 底＋Border/Base 框 | 訂單、確定、確認、查詢、新增、GO、修改、快速關盤、控盤切換 |
+| 次要 | Fill/Blank 底、Border/Base 框 | Fill/Light 底 | Primary/color-9 底、Primary 框與字 | 重置、返回、日期快選、提醒 |
 | 文字 | 無底、Primary 字 | color-9 底 | color-8 底、color-dark-2 字 | 取消、編輯 |
 | 狀態-成功 | Success 框與字 | Success/color-9 底 | Success 實心、白字 | 啟用、成功、特碼、非特碼 |
 | 狀態-危險 | Error 框與字 | Error/color-9 底 | Error 實心、白字 | 失敗、刪除 |
@@ -184,7 +184,17 @@
 | 強調 | Primary 底、Border/Dark 框、Header/Accent 字、chevron-down | color-dark-2 底 | color-dark-1 底＋Border/Base 框 | 查看近期開獎 |
 
 - 停用：Disabled/Bg、Border、Text（文字按鈕只改字色）。
-- 客服 Hover：Header/Button-Hover 底（PC、H5）。
+- Hover（PC；組件屬性 `狀態＝Hover`，未列出的部位同預設）：
+
+| 類型 | Hover |
+|---|---|
+| 主要 | Primary/color-3 底 |
+| 次要 | Border/Darker 框 |
+| 文字、狀態-成功、狀態-危險、狀態-處理中 | Fill/Light 底 |
+| 強調 | Header/Text-Hover 框與字、圖示 |
+| 客服 | Header/Button-Hover 底（PC、H5） |
+
+- H5 是觸控，除客服外不做 Hover。
 - PC 尺寸：高 24、Radius/Small、12px。
 - 寬度一律整數且為 4 的倍數（依內容寬往上取），不可有小數點；改按鈕文字後要重新取寬。
 - 最小寬度：PC 56、H5 64（文字按鈕不設），設在 `Button` 組件的 Min width。
