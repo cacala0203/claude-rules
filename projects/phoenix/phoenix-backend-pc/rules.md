@@ -19,9 +19,23 @@
 | 可赢金额 | Text/Primary（還沒結算，正負都不變色） |
 | 补货 | Text/Primary |
 | 玩法分類列（`AdminBetTab`）的貨量 | Text/Primary（各狀態都一樣） |
+| 盈亏（分欄版） | 0 用 Text/Primary；正數 Text/PricePositive；負數 Text/PriceNegative（同 `common.md`「盈亏」） |
 
-- 不套 `common.md`「數據顏色」；賠率占成格用 `AdminOddsAdjust`，玩法分類列用 `AdminBetTab`。
+- 除盈亏外，不套 `common.md`「數據顏色」；賠率占成格用 `AdminOddsAdjust`，玩法分類列用 `AdminBetTab`。
 - 例外：佔成注單列表（`Popup/注单列表`）的赔率、占成都用 Text/Primary，赔率不用粗體。
+
+### 欄位順序（2026-12-28）
+| 版型 | 用在 | 由左到右 |
+|---|---|---|
+| 分欄版 | 賽車、時時彩、快樂彩、快三 | 號碼／項目 → 赔率（`AdminOddsStep`）→ 注额 → 盈亏 |
+| 合併格 | 六合彩 | 號碼／項目 → 赔率占成（`AdminOddsAdjust`，由上到下：赔率、占成、注額） |
+
+- 分欄版沒有占成欄，不要套占成的 Text/LightBlue。
+- 沒有欄位標題的表（如「第一球」「点数」）順序也一樣。
+
+## 金額輸入框（2026-12-28）
+- 填金額、賠率調整值的 `Input`，文字一律水平置中（含 0 和小數）。例：快速调赔、自动跳水设定、实时滚单的「注额低于」。
+- 帳號、名稱、日期、時間、頁碼的 `Input` 維持靠左。
 
 ## 報表表格顏色
 | 項目 | 變數 |
@@ -127,6 +141,14 @@
 - 由上到下為賠率、占成、注額，左右為 `AdminStepButton`（加／減），垂直置中；放在 `TableCell` 插槽，格高 64。
 - 賠率 `bold/body3-Bold`，占成、注額 `regular/body3-Regular`。
 - 「賠率狀態」：預設／已調整；「注額狀態」：預設／負值。顏色見「即时注单數據顏色」。
+
+### AdminOddsStep（預設寬 140，賠率單獨一欄）
+- 用在分欄版的即时注单（賽車、時時彩、快樂彩、快三）；六合彩用 `AdminOddsAdjust`。
+- 左右為 `AdminStepButton`，中間賠率 `bold/body3-Bold`，可放多行，垂直置中；放在 `TableCell` 插槽，寬度填滿。
+- 「賠率狀態」：預設 Text/Red、已調整 Text/Highlight。
+
+### AdminTableTitle（高 28，表格標題列）
+- 底色 Table/Header、底線 Border/Light；標題置中、右側為貨量合計，都是 `bold/body3-Bold`、Text/Primary。
 
 ### AdminSidebar（寬 124）
 - 底色 Fill/Lighter、右線 Border/Base；由上到下為標題、選單項目、在線人數。
