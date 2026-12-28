@@ -38,6 +38,7 @@
 - 其他 `Input` 一律靠左：下注金額、注额、占成、帳號、名稱、日期、時間、頁碼。例：实时滚单的「注额低于」、自动跳水设定的「累计占成」「超出占成」。
 
 ## 快速调赔
+- 「快選」列可點擊，點一格就批次選取整欄，所以不用表頭色 Table/Header：第一格「快選」用 Fill/Base，其他格用 Fill/Blank；文字 `bold/body3-Bold`、Text/Primary，高 20。
 - 右側「全部调赔」標題：Text/Primary、`medium/body3-Medium`（中粗），各彩種一致。
 
 ## 報表表格顏色
