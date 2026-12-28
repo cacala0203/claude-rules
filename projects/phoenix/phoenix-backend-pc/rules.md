@@ -74,7 +74,7 @@
 
 - 由上到下：標題「快速调赔」（`TableCell` 表頭）→ 工具列 →「开盘自动跌」→「开奖自动跌」→「保存方案」（`Button` 主要，置中）；內容內距與間距都是 8。
 - 工具列：左側 当前游戏、选择公司（`Select`，寬 160）；右側 删除保存（狀態-危險）、全部清除、恢复默认（次要）。
-- 區塊第一列：`Checkbox`＋說明文字（Text/Red）。
+- 區塊第一列：`Checkbox`＋說明文字（Text/Highlight）。
 - 表格列高 20（Size/Table/XS），只放文字；左欄用次表頭，其他欄平均填滿；選中的格用 `TableCell` 選中（Table/Selected）。
 - 調賠列高 48：`Input` sm（寬 40）在上，下面是 `AdminStepButton`（減、加），間距 4。
 - 「选择的玩法全部调赔」列高 32，底色 Fill/Base。
@@ -125,7 +125,7 @@
 - 設定號碼表：期數用 `Select`，一号～七号用 `Input` 寬 96。
 - 六合彩號碼：`Ball_Six`＋生肖，間距 4；特碼前的「+」和特碼生肖用 Text/Red，其他生肖用 Text/Primary。
 - 時時彩號碼用 `Ball_SSC` 間距 4；賽車用 `Ball_Car` 間距 2。
-- 時時彩、賽車的「大、单、龙」用 Text/Red，「小、双、虎、和」用 Text/Primary；六合彩的單雙大小都用 Text/Primary。
+- 時時彩、賽車的「大、单、龙」用 Text/Highlight，「小、双、虎、和」用 Text/Primary；六合彩的單雙大小都用 Text/Primary。
 - 示意資料要符合邏輯，總和、大小、單雙、龍虎依號碼計算：
 
 | 彩種 | 大小分界 | 龍虎 |
