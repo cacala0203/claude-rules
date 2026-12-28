@@ -180,16 +180,16 @@
 - 最後一個頁籤「注单列表」右邊也要有線（`右線＝有`），不顯示貨量。
 - 六合彩整列用 `AdminBetTabBar`（1920×40）；其他彩種用 `AdminBetTab` 排成一列（高 32）。
 
-### AdminPageTab（120×40，頁面級頁籤）
+### AdminPageTab（高 40、寬依文字，頁面級頁籤）
 用來切換整頁內容，例：帳戶管理修改頁的「基本信息」「退水设定」。層級高於表格內的 `TabItem` 和玩法分類的 `AdminBetTab`，不要混用。
 
 | 狀態 | 底色 | 文字 | 底線 |
 |---|---|---|---|
 | 預設 | 無 | `medium/body1-Medium`、Text/Regular | 無 |
-| Hover | Fill/Light | `medium/body1-Medium`、Primary/color | 無 |
-| Active | 無 | `bold/body1-Bold`、Primary/color | 2px Primary/color |
+| Hover | 無 | `medium/body1-Medium`、Primary/color | 無 |
+| Active | 無 | `bold/body1-Bold`、Primary/color | 2px Primary/color，與文字同寬 |
 
-- 左右內距 16，頁籤間距 0；整列寬度填滿，下方 1px Border/Base。
+- 左右內距 0，頁籤間距 24（Space/24）；整列下方不加長線。
 - 放在「返回」按鈕下方、內容上方，上下間距 8；同一時間只有一個 Active。
 
 ### 即时注单工具列
