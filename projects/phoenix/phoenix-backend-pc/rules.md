@@ -80,8 +80,8 @@
 - 「选择的玩法全部调赔」列高 32，底色 Fill/Base。
 - 「开奖自动跌」多一組兩面表：分組標題用表頭、正反面用次表頭、調賠列高 32。
 - 右側「全部调赔」欄寬 148，左線 Border/Light，內容垂直置中。
-- 「快選」列可點擊，點一格就批次選取整欄，所以不用表頭色 Table/Header：第一格「快選」用 Fill/Base，其他格用 Fill/Blank；文字 `bold/body3-Bold`、Text/Primary，高 20。
-- 「快選」列只有 Hover（該格用 Table/Hover），沒有選中狀態：點選後只有下方整欄變 Table/Selected，快選格維持 Fill/Blank。
+- 「快选」列可點擊，點一格就批次選取整欄，所以不用表頭色 Table/Header：第一格「快选」用 Fill/Base，其他格用 Fill/Blank；文字 `bold/body3-Bold`、Text/Primary，高 20。
+- 「快选」列只有 Hover（該格用 Table/Hover），沒有選中狀態：點選後只有下方整欄變 Table/Selected，快選格維持 Fill/Blank。
 - 右側「全部调赔」標題：Text/Primary、`medium/body3-Medium`（中粗），各彩種一致。
 
 ## 实时滚单（另開視窗，寬 1464）
@@ -224,7 +224,7 @@
 
 ### 例外
 - 玩法明細彈窗：「輸」列不變底色，只有文字變色：盈亏負數用 Text/PriceNegative，「输」用 Error/color。
-- 會員注單明細：会员奖金、会员退水、会员结果、您的结果、下注结果的正數（贏）用 Success/color；底色一律 Fill/Blank。
+- 會員注單明細：注单ID 用 Success/color；会员奖金、会员退水、会员结果、您的结果、下注结果的正數（贏）用 Success/color；底色一律 Fill/Blank。
 - 會員注单明细：下注金额、盘口、退水(%)、各級代理佔成與賠率用 Text/Primary。
 - 投注选项：玩法文字 Text/Blue，賠率數字 Error/color。
 
@@ -238,9 +238,10 @@
 ## 後台組件（Figma Guidelines 頁「後台組件」）
 後台導航用以下組件，不套用 `common.md` 第 5 章的前台導航。文字從組件屬性改，不直接改圖層。
 
-### AdminHeader（1920×52）
+### AdminHeader（1920×60）
 - 底色 Header/Start，左側 Logo 區底色 Header/End。
-- 選單用 `AdminNavTab`，間距 4；右側為帳號與「退出」，間距 16，右內距 40。
+- 選單用 `AdminNavTab`，間距 4；右側為帳號與「退出」，間距 16，右內距 8。
+- 選單下方是跑馬燈（高 20、項目間距 24，從選單左側開始）：`medium/body3-Medium`，彩種與玩法用 Text/white，賠率用 Header/Odds（#C6FF40）。
 - 帳號、「退出」用 Text/white；「退出」用 `AdminNavItem`（左右排列），圖示 `log-out` 綁 `Icon/white`。
 - 選單：一般彩種和宾果六合彩 13 項，最後一個是「跟投」；只有英国天天彩、香港六合彩共用 15 項（多 补货明细、期数管理、注单数据，沒有 跟投），打開組件裡 2 個隱藏的備用頁籤。
 - 13 項順序：账户管理、即时注单、盈亏统计、操盘记录、报表、利润报表、开奖结果、系统设置、管理员、管理员组、个人中心、系统日志、跟投。
@@ -259,7 +260,7 @@
 - 後台彩種列用淺色版，不套前台 `GameNav` 的深紅樣式。
 - 底色 Fill/Lighter、下框 Border/Lighter 1px；彩種之間的線用 `AdminNavItem` 的「右線」，不另外放分隔線圖層。
 - 最左邊放系列下拉（`Select`，預設樣式、寬 160），彩種用 `AdminNavItem`。
-- 右側工具間距 8：在線人數（Text/Primary）、快速开盘（Button 次要）、快速关盘（Button 主要）、在线客服（Button 客服）、网络测速（`AdminNavItem`）。
+- 右側工具間距 8：在線人數（Text/Primary）、快速开盘（Button 次要）、快速关盘（Button 主要）、在线客服（Button 客服）、网络测速（Button 文字）。
 
 ### AdminNavItem（最小寬 124、高 40）
 | 狀態 | 底色 | 文字（`regular/body3-Regular`） | 圖示 |
@@ -384,7 +385,7 @@
 - 由上到下：「返回」（`Button` 次要）→ `AdminPageTab` 頁籤列 → 表單 → 「保存」（`Button` 主要，置中）；上下間距 8，不放 `AdminSidebar`。
 - 表單標題（例「修改：一级代理」）用 `TableCell` 表頭，靠左，高 28。
 - 每列左邊是標籤（次表頭，寬 240，靠左），右邊是內容（資料格，填滿，靠左），列高 32；有提示或小表格的列依內容增高。
-- 標籤下方的「敬请注意」提示、數值後面的單位（十亿、个）都用 Text/Highlight；「%」用 Text/Primary。
+- 標籤下方的「敬请注意」提示、數值後面的單位（十亿、千万、个）都用 Text/Highlight；「%」用 Text/Primary。
 - 占成、額度用格內小表格：表頭高 28、輸入列高 32，輸入框用 `Input` 尺寸＝PC，數字靠左。
 
 ### 彩種篩選（會員注單明細）
