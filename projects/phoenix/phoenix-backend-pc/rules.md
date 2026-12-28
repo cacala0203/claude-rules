@@ -124,7 +124,8 @@
 | Active | Fill/Darkest | Text/Primary |
 
 - 右線 Border/Light，左右內距 8；高度依兩行文字 HUG。
-- 整列用 `AdminBetTabBar`（1920×40）。
+- 整列底色（含右側空白處）一律用 Fill/Dark，各彩種一致；選中的頁籤用 Fill/Darkest。
+- 六合彩整列用 `AdminBetTabBar`（1920×40）；其他彩種用 `AdminBetTab` 排成一列（高 32）。
 
 ### 即时注单工具列
 - `AdminBetToolbar`（1920×32，左右內距 8）：左側篩選與補貨，右側停押設定。
