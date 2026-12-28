@@ -46,9 +46,9 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 ### 狀態色（Color collection，2026-12-17 新增）
 | 變數 | 值 | 用途 |
 |---|---|---|
-| accent | #EC9D00 | 主要黃色（使用者調整，原色看不清楚） |
-| accentHover | #EEA91F | accent 底按鈕 Hover（accent 混白 12%） |
-| accentPressed | #D48D00 | accent 底按鈕 Pressed（accent 混黑 10%） |
+| accent | #FCB11B | 主要黃色（使用者 2026-12-28 調亮，原本 #EC9D00 太深） |
+| accentHover | #FCBA36 | accent 底按鈕 Hover（accent 混白 12%） |
+| accentPressed | #E39F18 | accent 底按鈕 Pressed（accent 混黑 10%） |
 | primaryHover | #6A3592 | primary 底元件 Hover（例：選中頁籤） |
 | focusRing | 連到 `primary`（#7B3FA8） | 所有可互動元件的 Focus 外框，樣式見第 7 節「Focus 外框」 |
 | textDisabled | #A39BB0 | Disabled 文字 |
@@ -57,7 +57,8 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 | accentText | #A16207 | 黃色系文字專用（例：冷熱分析「温」）；對比白底 4.92、bg 4.55、tableHeader 4.38 |
 
 - 互動狀態一律用狀態色變數，不用透明度或寫死色值做 Hover／Pressed。
-- accent 系列底色上的文字一律用深色 `text`（#241733），不放白字（對比：accent 7.54、hover 8.3、pressed 6.11）。套用：Button/Primary `Size=Large` 各狀態、首頁「查看走势」、走勢格 `Color=Accent`。
+- accent 系列底色上的文字一律用深色 `text`（#241733），不放白字（對比：accent 9.19、hover 9.81、pressed 7.42）。套用：Button/Primary `Size=Large` 各狀態、首頁「查看走势」、走勢格 `Color=Accent`。
+- 調整 `accent` 時，`accentHover`、`accentPressed` 要照表內的混色比例一起重算，Hover 要比預設亮、Pressed 要比預設深；`accentText` 是文字色，不跟著改。
 - 顏色變數不自行新增，只有使用者要求時才新增。
 - 數值變數缺少時要補建，值必須是 4 的倍數（放不下用的 2px 除外）：先在 Number collection 建數字，再在 Theme 建語意變數連過去。
 - 新變數放本檔的 collection、設定 scopes、命名沿用現有風格，不引用外部庫。
