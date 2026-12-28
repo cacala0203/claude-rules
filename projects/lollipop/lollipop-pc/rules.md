@@ -66,7 +66,7 @@
 | 長龍提醒/期數標籤 | Level=Default／Warning／Danger | Label | 長龍提醒頁的連續期數 |
 | 長龍提醒/表頭 | — | Count Title | 長龍提醒頁表格 |
 | 長龍提醒/資料列 | Row=Odd／Even | Game、Position | 長龍提醒頁表格 |
-| 走勢圖表/類型頁籤 | Selected=On／Off × State ×5 | Label | 走勢圖表頁切換赛车、时时彩 |
+| 走勢圖表/類型頁籤 | Size=Large／Small × Selected=On／Off × State ×5 | Label | 走勢圖表頁切換赛车、时时彩；PC 用 Large（20）、H5 用 Small（16） |
 | 走勢圖表/節點 | — | Label | 走勢折線圖的號碼圓點，24×24 |
 | 走勢圖表/彩種卡 | — | Title、Logo | 走勢圖表頁下方的彩種卡 |
 | 冷熱標籤 | Type=Cold／Warm／Hot | — | 冷熱分析 |
@@ -194,7 +194,7 @@
 
 ### 走勢圖表頁
 - 從 Header「走势图表」進入，賽車、時時彩兩種，版面相同。結構：Header → 類型切換 → 彩種與位置切換 → 走勢折線圖 → 彩種卡列表 → Footer，區塊間距 16。
-- 類型切換（赛车／时时彩）用「走勢圖表/類型頁籤」：只有文字，不用按鈕、底線或圖片。選中 Headline1-Bold、`primary`；未選 Headline1-Medium、`muted`。兩個中間放 1×20 的 `textDisabled` 分隔線，左右間距 16；整組靠左，離下方卡片 16。
+- 類型切換（赛车／时时彩）用「走勢圖表/類型頁籤」`Size=Large`：只有文字，不用按鈕、底線或圖片。選中 Headline1-Bold、`primary`；未選 Headline1-Medium、`muted`。兩個中間放 1×20 的 `textDisabled` 分隔線，左右間距 16；整組靠左，離下方卡片 16。
 - 彩種切換用子導覽頁籤，拉滿均分 8 個：宾果 4 個在前、加拿大 4 個在後；下方位置切換用 Tab，靠左、間距 8。
   - 時時彩：第一球到第五球、总和。
   - 賽車：冠军、亚军、第三名到第十名。
@@ -237,7 +237,7 @@
 
 ### 冷熱分析
 - 冷熱標籤：只改文字顏色、沒有底色；冷 `ballBlue`、温 `accentText`、熱 `ballRed`；字級 `regular/body1-Regular` 14px，尺寸 hug。
-- 形態標籤：同樣只改文字顏色、沒有底色。
+- 形態標籤：同樣只改文字顏色、沒有底色。六合彩雙面「形态」欄每一列的文字用 `regular/body1-Regular`，不加粗，表頭維持 Medium；換 `Color` 後字重會變回粗體，要再套一次 Regular。
 - 冷熱分析/表頭（原「冷熱分析/表頭_時時彩」改名，時時彩、賽車共用）：首欄 Label 依內容切換：六合彩用「号码」或「形态」，時時彩用「球次」，賽車用「名次」；六合彩欄寬依序 320、320、424、fill。
 - 資料列高 44。
 - 頁面：「冷熱分析-雙面」對應雙面波色，7 列；「冷熱分析-號碼」13 列。
