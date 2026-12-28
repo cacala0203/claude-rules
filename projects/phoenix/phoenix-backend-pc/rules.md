@@ -39,7 +39,7 @@
 
 ## 快速调赔
 - 「快選」列可點擊，點一格就批次選取整欄，所以不用表頭色 Table/Header：第一格「快選」用 Fill/Base，其他格用 Fill/Blank；文字 `bold/body3-Bold`、Text/Primary，高 20。
-- 「快選」列狀態：Hover 該格用 Table/Hover；選中時該格與下方整欄都用 Table/Selected。「快選」兩字那格不可點，沒有狀態。
+- 「快選」列只有 Hover（該格用 Table/Hover），沒有選中狀態：點選後只有下方整欄變 Table/Selected，快選格維持 Fill/Blank。
 - 右側「全部调赔」標題：Text/Primary、`medium/body3-Medium`（中粗），各彩種一致。
 
 ## 報表表格顏色
