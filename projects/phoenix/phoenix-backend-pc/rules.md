@@ -219,7 +219,8 @@
 - 「賠率狀態」：預設 Text/Red、已調整 Text/Highlight。
 
 ### AdminTableTitle（高 28，表格標題列）
-- 底色 Table/Header、底線 Border/Light；標題置中、右側為貨量合計，都是 `bold/body3-Bold`、Text/Primary。
+- 底色 Table/Header、底線 Border/Light；文字都是 `bold/body3-Bold`。
+- 標題置中，用 Text/Primary；右側金額是占成合計，用 Text/LightBlue（正、負、0 都一樣）。快三、時時彩整合頁都適用。
 
 ### AdminSidebar（寬 124）
 - 底色 Fill/Lighter、右線 Border/Base；由上到下為標題、選單項目、在線人數。
