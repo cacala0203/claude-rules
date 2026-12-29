@@ -398,7 +398,7 @@
 | 彈窗 | 組件 | 尺寸 | 結構 |
 |---|---|---|---|
 | 客服 | `客服諮詢視窗` | 415×314，左上角 | 品牌標頭（Primary/color-dark-2＋`Logo_KOVA`，高 76）→ 歡迎標題 → `多行訊息輸入框`（383×86）→ `Button` 主要「发送」（H5 尺寸，高 36） |
-| 設置（選擇顯示遊戲） | `Popup/选择显示游戏` | 寬 280，置中 | TitleBar（Fill/Light，高 44，標題＋X）→ `彩種排序列表`（高 37，含上下箭頭）→ 底部（Error/color-8、提示 Text/Red、`Button` PC：确认主要、取消／重置次要） |
+| 設置（選擇顯示遊戲） | `Popup/选择显示游戏` | 寬 280，置中 | TitleBar（Fill/Light，高 44，標題＋X）→ `彩種排序列表`（高 36，含下框線，含上下箭頭）→ 底部（Error/color-8、提示 Text/Red、`Button` PC：确认主要、取消／重置次要） |
 | 网络测速 | `Popup/测速` | 寬 400，置中 | TitleBar（同設置彈窗）→ 兩張 `TableCell` 格線表（欄寬 220／86／52） |
 | 提醒音效 | `Popup/提醒音效` | 寬 350，高 318 | TitleBar（同設置彈窗）→ 外框表（Border/Light）：`Radio` 靜音＋音效 1～5（音效列右側 `volume-2` 圖示格，寬 40）→「提醒时间」`TableCell` 資料＋`Select`（PC）→ 按鈕列：`Button` 次要「更新」「关闭」，置中 |
 | 提示（超出單個玩法投注限制） | `Popup/提示` | 寬 250 | TitleBar（同設置彈窗，標題「信息」）→ 訊息文字（屬性「訊息」，Text/Primary、body3，可換行）→ `Button` 主要「确定」，置中 |
