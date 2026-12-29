@@ -51,10 +51,10 @@
 | KENO/號碼格 | Style=Gloss／Flat × Color=Default／Waiting／Yellow／Blue／Red／Green | Number | 號碼盤的一格，PC、H5 共用 |
 | KENO/號碼盤 | Style=Gloss／Flat × State=Default／Waiting（Flat 只有 Default） | — | 加拿大KENO 開獎直播，1–80 |
 | KENO/狀態標籤 | Type=Bonus／Soon（Soon 目前不用） | Label | 加拿大KENO_開獎直播-1 的卡片，PC、H5 共用 |
-| KENO/Bonus角標 | Type=CornerLarge／CornerSmall／Inline | Label | 加拿大KENO_開獎直播-2，PC、H5 共用；高 28、24、24 |
+| KENO/Bonus角標 | Type=CornerLarge／CornerSmall／Inline（CornerSmall 目前不用） | Label | 加拿大KENO_開獎直播-2，PC、H5 共用；CornerLarge（高 28）用在最新開獎，Inline（高 24）用在歷史開獎記錄 |
 | KENO/排序開關 | Value=Order／Size × State ×5 | — | 加拿大KENO 開獎直播，PC、H5 共用；開關 40×24 |
 | KENO/開獎卡片 | State=Default／Waiting | — | 加拿大KENO_開獎直播-1，寬 464 |
-| KENO/歷史記錄項 | — | Period、Time | 加拿大KENO_開獎直播-2 的歷史開獎記錄 |
+| KENO/歷史記錄項 | — | Period、Time、Show Divider | 加拿大KENO_開獎直播-2 的歷史開獎記錄 |
 | 彩種Logo | — | Type（英文值見 common.md） | 彩種圖示；每個 variant 固定 184×184 |
 | 開獎結果/開獎資訊卡 | Type=MarkSix／SSC／Racing／Bingo | — | 開獎結果頁上方 |
 | 號碼球_大小單雙 | Shape=Circle／Square × Color=Red／Blue | Label | 號碼分布的显示大小、显示单双；Circle 給時時彩、Square 給賽車，28×28，PC、H5 共用 |
@@ -193,11 +193,13 @@
 **加拿大KENO_開獎直播-2（最新與歷史）**
 - 結構：Header → 資訊列 → 最新開獎與歷史開獎記錄左右並排（間距 16）→ Footer。
 - 資訊列高 112，由左到右：彩種資訊、分隔線、「当前开奖 ‧ 第 X 期」（Headline2-Bold，期號 `primary`，下一行開獎時間）、「距开奖仅有」與倒數（靠右）、分隔線、日期和搜索期号。分隔線 1×64。
-- 最新開獎：填滿剩餘寬度，內距 24。由上到下：標題「最新开奖 ‧ 第 X 期 ‧ 开奖时间 …」（Headline3-Bold，期號 `primary`）、分隔線、號碼盤（格高 40，左右間距 12、上下間距 8）、分隔線、「本期开奖号码」與排序開關、兩排號碼球（40，球距 56、排距 12）。右上角貼 Bonus角標 `Type=CornerLarge`。
-- 歷史開獎記錄：寬 428（`Size/428`），高度與最新開獎相同，上下內距 24、左右 16。標題下一行放「第 X 期 ‧ 开奖时间 …」。
-  - 每期一張卡片：1px `line` 外框、圓角 `Radius/Large`；期數和時間同一行（間距 12），下方兩排號碼球（28，球距、排距都是 8）；右上角貼 Bonus角標 `Type=CornerSmall`。
-  - 每期間距 20，一次剛好完整顯示 4 期，其餘往下捲；調整高度時不可把某一期切一半。
-- Bonus角標貼齊卡片右上角，用絕對定位，不佔版面；角標自己帶上、右邊框，線寬和顏色跟卡片外框相同（CornerLarge 2px `primary`、CornerSmall 1px `line`），外框才不會斷；卡片外框改線寬時角標要一起改。
+- 最新開獎：填滿剩餘寬度，內距 24。由上到下：標題「最新开奖 ‧ 第 X 期 ‧ 开奖时间 …」（Headline3-Bold，期號 `primary`）、分隔線、號碼盤（格高 44，左右間距 12、上下間距 8）、分隔線、「本期开奖号码」與排序開關、兩排號碼球（40，球距 56、排距 12）。右上角貼 Bonus角標 `Type=CornerLarge`。
+- 歷史開獎記錄：寬 428（`Size/428`），高度與最新開獎相同，上內距 24、左右 16、下 0。標題下一行放「第 X 期 ‧ 开奖时间 …」。
+  - 每期沒有外框，用 1px `line` 分隔線隔開，與 H5 相同；最後一期不畫（`Show Divider` 關閉）。每期高 132、上下內距 16，期與期之間不留間距。
+  - 期數和時間同一行（間距 12），Bonus角標 `Type=Inline` 靠右；下方兩排號碼球（28，球距 12、排距 8）。
+  - 前 4 期完整顯示，第 5 期露出期數和號碼上緣，被卡片底邊切到，讓人知道下面還有更多。
+- 919 高度內要看得到兩張卡片的全部內容：卡片底邊在 910，頁尾往下捲才看到；調整高度時不可超過 919，也不可讓第 5 期剛好完整或完全看不到。
+- 最新開獎的 Bonus角標貼齊卡片右上角，用絕對定位，不佔版面；角標自己帶上、右邊框，線寬和顏色跟卡片外框相同（2px `primary`），外框才不會斷；卡片外框改線寬時角標要一起改。
 
 ### 今日長龍提醒
 - 開獎結果裡的今日長龍頁；從選單進入的是另一頁，見「長龍提醒頁」。
