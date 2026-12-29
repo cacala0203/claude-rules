@@ -1,6 +1,6 @@
 # Lollipop PC 規則
 
-先遵守 `../common.md`，尤其是最前面的「必守：所有數值綁變數，且是 4 的倍數」，每次完成前都要全部檢查一遍。以下只寫 PC 的部分。2026-12-28 更新。
+先遵守 `../common.md`，尤其是最前面的「必守：所有數值綁變數，且是 4 的倍數」，每次完成前都要全部檢查一遍。以下只寫 PC 的部分。2026-12-29 更新。
 
 ## 版面
 - 畫面寬 1920，綁 `Size/1920`；最小高 919，綁 `Size/919`，見 common.md「畫布高度」。
@@ -47,6 +47,14 @@
 | 號碼球_賽車 | — | Number | 賽車號碼 |
 | 號碼球_時時彩 | — | Number | 時時彩號碼（藍底） |
 | 號碼球_賓果彩 | — | Number | 賓果彩號碼 01–80（藍底，28×28，字 12） |
+| 號碼球_KENO | Style=Gloss／Ring × Size=Small／Default／Large × Color=Yellow／Blue／Red／Green／Empty | Number | 加拿大KENO 開獎直播，PC、H5 共用；28、32、40 |
+| KENO/號碼格 | Style=Gloss／Flat × Color=Default／Waiting／Yellow／Blue／Red／Green | Number | 號碼盤的一格，PC、H5 共用 |
+| KENO/號碼盤 | Style=Gloss／Flat × State=Default／Waiting（Flat 只有 Default） | — | 加拿大KENO 開獎直播，1–80 |
+| KENO/狀態標籤 | Type=Bonus／Soon（Soon 目前不用） | Label | 加拿大KENO_開獎直播-1 的卡片，PC、H5 共用 |
+| KENO/Bonus角標 | Type=CornerLarge／CornerSmall／Inline | Label | 加拿大KENO_開獎直播-2，PC、H5 共用；高 28、24、24 |
+| KENO/排序開關 | Value=Order／Size × State ×5 | — | 加拿大KENO 開獎直播，PC、H5 共用；開關 40×24 |
+| KENO/開獎卡片 | State=Default／Waiting | — | 加拿大KENO_開獎直播-1，寬 464 |
+| KENO/歷史記錄項 | — | Period、Time | 加拿大KENO_開獎直播-2 的歷史開獎記錄 |
 | 彩種Logo | — | Type（英文值見 common.md） | 彩種圖示；每個 variant 固定 184×184 |
 | 開獎結果/開獎資訊卡 | Type=MarkSix／SSC／Racing／Bingo | — | 開獎結果頁上方 |
 | 號碼球_大小單雙 | Shape=Circle／Square × Color=Red／Blue | Label | 號碼分布的显示大小、显示单双；Circle 給時時彩、Square 給賽車，28×28，PC、H5 共用 |
@@ -171,6 +179,25 @@
 - 顏色與大小分界見 common.md「開獎資料呈現」。
 - 「賓果彩_開獎結果-開獎中」：倒數方塊與第一列資料列用 `State=Drawing`，規則見 common.md「開獎中」。
 - 分頁與其他彩種相同；期數為示意資料。
+
+### 加拿大KENO 開獎直播
+- 四色球號、號碼盤、排序開關、Keno Bonus 的規則見 common.md「加拿大KENO 開獎直播（特殊頁）」。兩張頁面的 Header 都亮「开奖直播」，區塊間距 16。
+
+**加拿大KENO_開獎直播-1（多期卡片）**
+- 結構：Header → 資訊列 → 工具列 → 開獎卡片 → Footer。
+- 資訊列高 112、內距 24：左側彩種Logo（64）、名稱（Headline2-Bold）、期數說明；右側日期和搜索期号，各 160×40，間距 12。
+- 工具列高 72：左側頁碼（40×40）；右側排序開關、「显示数量:」和 20、50、100、200。
+- 開獎卡片一排 3 張，每張寬 464（`Size/464`）、間距 24、內距 16。由上到下：期數與開獎時間（右側狀態標籤）、分隔線、號碼盤（格高 32、間距 8）、分隔線、「开奖号码」、兩排號碼球（32，球距 12、排距 8）。
+- 第一張是待開獎（`State=Waiting`）：2px `primary` 外框，號碼盤的字用 `textDisabled`，球用空球；號碼盤中間放倒數浮層，寫「距开奖仅有」加倒數方塊 `Size=Large`，隱藏「时」。
+
+**加拿大KENO_開獎直播-2（最新與歷史）**
+- 結構：Header → 資訊列 → 最新開獎與歷史開獎記錄左右並排（間距 16）→ Footer。
+- 資訊列高 112，由左到右：彩種資訊、分隔線、「当前开奖 ‧ 第 X 期」（Headline2-Bold，期號 `primary`，下一行開獎時間）、「距开奖仅有」與倒數（靠右）、分隔線、日期和搜索期号。分隔線 1×64。
+- 最新開獎：填滿剩餘寬度，內距 24。由上到下：標題「最新开奖 ‧ 第 X 期 ‧ 开奖时间 …」（Headline3-Bold，期號 `primary`）、分隔線、號碼盤（格高 40，左右間距 12、上下間距 8）、分隔線、「本期开奖号码」與排序開關、兩排號碼球（40，球距 56、排距 12）。右上角貼 Bonus角標 `Type=CornerLarge`。
+- 歷史開獎記錄：寬 428（`Size/428`），高度與最新開獎相同，上下內距 24、左右 16。標題下一行放「第 X 期 ‧ 开奖时间 …」。
+  - 每期一張卡片：1px `line` 外框、圓角 `Radius/Large`；期數和時間同一行（間距 12），下方兩排號碼球（28，球距、排距都是 8）；右上角貼 Bonus角標 `Type=CornerSmall`。
+  - 每期間距 20，一次剛好完整顯示 4 期，其餘往下捲；調整高度時不可把某一期切一半。
+- Bonus角標貼齊卡片右上角，用絕對定位，不佔版面；角標自己帶上、右 1px 邊框，顏色和卡片外框相同，外框才不會斷。
 
 ### 今日長龍提醒
 - 開獎結果裡的今日長龍頁；從選單進入的是另一頁，見「長龍提醒頁」。
