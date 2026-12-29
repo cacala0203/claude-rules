@@ -47,7 +47,7 @@
 | 號碼球_賽車 | — | Number | 賽車號碼 |
 | 號碼球_時時彩 | — | Number | 時時彩號碼（藍底） |
 | 號碼球_賓果彩 | — | Number | 賓果彩號碼 01–80（藍底，28×28，字 12） |
-| 號碼球_KENO | Style=Gloss／Ring × Size=Small／Default／Large × Color=Yellow／Blue／Red／Green／Empty | Number | 加拿大KENO 開獎直播，PC、H5 共用；28、32、40 |
+| 號碼球_KENO | Style=Gloss／Ring × Size=Small／Default／Large × Color=Yellow／Blue／Red／Green／Empty | Number | 加拿大KENO 開獎直播，PC、H5 共用；28、32、36 |
 | KENO/號碼格 | Style=Gloss／Flat × Color=Default／Waiting／Yellow／Blue／Red／Green | Number | 號碼盤的一格，PC、H5 共用 |
 | KENO/號碼盤 | Style=Gloss／Flat × State=Default／Waiting（Flat 只有 Default） | — | 加拿大KENO 開獎直播，1–80 |
 | KENO/狀態標籤 | Type=Bonus／Soon（Soon 目前不用） | Label | 加拿大KENO_開獎直播-1 的卡片，PC、H5 共用 |
@@ -193,7 +193,7 @@
 **加拿大KENO_開獎直播-2（最新與歷史）**
 - 結構：Header → 資訊列 → 最新開獎與歷史開獎記錄左右並排（間距 16）→ Footer。
 - 資訊列高 112，由左到右：彩種資訊、分隔線、「当前开奖 ‧ 第 X 期」（Headline2-Bold，期號 `primary`，下一行開獎時間）、「距开奖仅有」與倒數（靠右）、分隔線、日期和搜索期号。分隔線 1×64。
-- 最新開獎：填滿剩餘寬度，內距 24。由上到下：標題「最新开奖 ‧ 第 X 期 ‧ 开奖时间 …」（Headline3-Bold，期號 `primary`）、分隔線、號碼盤（格高 44，左右間距 12、上下間距 8）、分隔線、「本期开奖号码」與排序開關、兩排號碼球（40，球距 56、排距 12）。右上角貼 Bonus角標 `Type=CornerLarge`。
+- 最新開獎：填滿剩餘寬度，內距 24。由上到下：標題「最新开奖 ‧ 第 X 期 ‧ 开奖时间 …」（Headline3-Bold，期號 `primary`）、分隔線、號碼盤（格高 48，左右間距 12、上下間距 8）、分隔線、「本期开奖号码」與排序開關、一排 20 顆號碼球（36，球距 12，上下內距 12），左右剛好對齊號碼盤。右上角貼 Bonus角標 `Type=CornerLarge`。
 - 歷史開獎記錄：寬 428（`Size/428`），高度與最新開獎相同，上內距 24、左右 16、下 0。標題下一行放「第 X 期 ‧ 开奖时间 …」。
   - 每期沒有外框，用 1px `line` 分隔線隔開，與 H5 相同；最後一期不畫（`Show Divider` 關閉）。每期高 132、上下內距 16，期與期之間不留間距。
   - 期數和時間同一行（間距 12），Bonus角標 `Type=Inline` 靠右；下方兩排號碼球（28，球距 12、排距 8）。
