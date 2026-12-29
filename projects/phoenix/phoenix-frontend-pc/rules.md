@@ -2,11 +2,16 @@
 
 先遵守 `../common.md`。
 
+## 尺寸變數
+- 前台 PC 固定的寬、高綁 `Size/PC/…`（輸入框、表格列高、圖示等已有共用變數的，用共用變數）；沒有對應的值先補建，且是 4 的倍數。
+- 頁面橫向：左側 Sidebar 固定 220，主內容填滿（FILL），右側欄固定（六合彩 200、其他彩種的公告欄與快選欄各 196）。
+- 表格欄寬用 4 的倍數，整列填滿，其中一欄填滿吸收剩下的寬度；帳戶歷史 5 欄平均填滿。
+
 ## RightPanel 卡片
 - 外框用 `RightPanelCard`（寬 188、框 Border/Light 1px），內容放進 `Content` Slot。
 - 卡片內容做成 `XxxContent` 組件（AccountInfo／LatestBets／Notice／QuickBet），設為 Slot 偏好實例。
 - 表頭用 `CardHeader`：類型＝Title（置中）／TitleIcon（置中＋右側圖示）／TitleMore（靠左＋更多）。
-- AccountInfoCard、LatestBetsCard 放在左側 Sidebar，寬 210（Sidebar 寬 218），用整數、不固定 188；欄位列算內容，不算表頭。
+- AccountInfoCard、LatestBetsCard 放在左側 Sidebar，寬度填滿為 212（Sidebar 寬 220，左右內距 4），不固定 188；欄位列算內容，不算表頭。
 - NoticeCard、QuickBetCard、ZodiacCard：寬 188，卡片間距 8。
 - 標題列 Table/Header、卡片底 Fill/Blank、框 Border/Light 1px、Radius/None。
 - NumberCell（28×16）是投注選號格，不是開獎球；顏色用 Lottery 紅／藍／綠，選中為 Header/Accent 底加框。
@@ -107,11 +112,11 @@
 只用於方式投添加方案（連碼、指定位置投注、開某投某、長龍投注、追號）；其他表格、表單與方式投主頁不套用。
 
 - 排版依原始截圖，配色與組件用新版。
-- 面板寬：連碼 797，其他 708；內距 8、列距 4。
+- 面板寬：連碼 796，其他 708；內距 8、列距 4。
 - 只有資料表保留框線：外層「Table」框補上、左、右線；表頭用尺寸 Small，下接左欄＋選項列。
 - 一般表單欄位用 `TableCell`，底線、右線皆「無」，左右內距 0。
 - 短欄位標籤與內容同列；「位置」「追随上期车号」「的位置，并投注」「投注金额」標籤獨立一行。
-- 投注金額框 455×56，紅字提示在右側折行。
+- 投注金額框 456×56，紅字提示在右側折行。
 - 連碼：紅字提示獨立一格；號碼每列 17 個。
 - 長龍投注、追號沒有表頭。
 - 追號「添加後」：以「详情」表（车号｜投注内容｜操作）取代「添加」按鈕，删除用 Text/Link。
