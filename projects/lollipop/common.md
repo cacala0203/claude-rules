@@ -86,7 +86,7 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 | Space/Default（`Space/Default-12`） | 12 |
 | Space/Large（`Space/Large-16`） | 16 |
 | Space/20、24、28、32、36、40 | 同名稱 |
-| Space/56 | 56，PC 加拿大KENO_開獎直播-2 本期開獎號碼的球距 |
+| Space/56 | 56，目前沒有使用 |
 | Space/240 | 240，PC Header、Footer 左右內距 |
 | Space/-4 | -4，H5 倒數的數字與單位（H5 Hero、倒數方塊 `Size=Small`） |
 
@@ -319,12 +319,12 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 | Style | 用在 | 樣式 | 字級 |
 |---|---|---|---|
 | Gloss | -1 | 實心底加放射狀亮面 | Small（28）body3-Bold、Default（32）body1-Bold |
-| Ring | -2 | `surface` 底、2px 同色外框（`Border/2`）、`text` 字 | Small（28）、Default（32）body1-Bold，Large（40）Headline3-Bold |
+| Ring | -2 | `surface` 底、2px 同色外框（`Border/2`）、`text` 字 | Small（28）、Default（32）body1-Bold，Large（36）Headline3-Bold |
 
 - 未開獎的球用 `Color=Empty`：`bg` 底、`textDisabled` 虛線外框，不放數字。
 - 號碼盤是 1–80，8 列、每列 10 格，圓角 `Radius/Large`。沒開出的格子 `bg` 底、body1-Regular；開出的格子換成該區間的顏色、body1-Bold。-1 用 `Style=Gloss`、-2 用 `Style=Flat`（純色，沒有亮面）。
 - 號碼盤的數字不補零（1、2…），球號補成兩位數（01、02…）。
-- 每期 20 顆球，分兩排、每排 10 顆；同一期在 -1、-2、PC、H5 的號碼要一致，球和號碼盤也要對得上。
+- 每期 20 顆球，分兩排、每排 10 顆；只有 PC -2 的「本期开奖号码」排成一排 20 顆。同一期在 -1、-2、PC、H5 的號碼要一致，球和號碼盤也要對得上。
 - 排序切換用「KENO/排序開關」：是一個開關，不是兩顆按鈕；左邊「开奖顺序」、右邊「球大小」（不寫「落波顺序」）。選中的字 body1-Bold、`primary`，未選 body1-Regular、`muted`。
 - Keno Bonus：-1 已開獎的寫倍數「Keno Bonus 2X」，待開獎的寫「Keno Bonus ?」；-2 的最新開獎寫「Keno Bonus ?」，歷史開獎記錄每期寫倍數「Keno Bonus 2X」。
   - -1 用「KENO/狀態標籤」`Type=Bonus`：膠囊形，放在卡片標題列右側，垂直置中；不寫「即将开奖」。
