@@ -262,8 +262,8 @@
 | Hover | Table/Hover | 滑鼠移上去 |
 | 選中 | Table/Selected | 已選注項；連碼的「拖」 |
 | 拖胆 | Table/Banker | 連碼拖胆的「胆」 |
-| 停押 | Info/color-8（四邊框 Disabled/Border） | 停止下注的格子；前台不可下注，後台仍可調整賠率 |
-| 封盤 | Fill/Blank（文字 Text/Disabled） | 整期停止下注，只用於前台；後台封盤用「停押」，見後台 `rules.md` |
+| 停押 | Info/color-8（四邊框 Disabled/Border） | 停止下注的格子；前台不可下注，後台不可調整賠率（加、減按鈕用 Disabled） |
+| 封盤 | Fill/Blank（文字 Text/Disabled） | 整期停止下注，只用於前台；後台封盤的格子同樣用「停押」狀態，但加、減按鈕維持原樣、仍可調整賠率，見後台 `rules.md` |
 
   - 狀態套整列（球號、賠率、勾選框或金額格一起換）。
   - 拖胆列的文字、icon 預設白色（文字 Text/white、icon Icon/white），賠率也用白色，不套 Text/Red。號碼球、輸入框、勾選框維持組件原樣。
