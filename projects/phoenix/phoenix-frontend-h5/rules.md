@@ -45,6 +45,8 @@
 - 今日输赢（`H5Stats`）：數字一律 `Text/Primary`，不管輸贏都不變色。
 - 兩周報表：盈亏正數 `Text/PricePositive`、負數 `Text/PriceNegative`、0 維持 `Text/Primary`，總計列同樣套用。總計列底色與粗體照 common.md。
 - 今日已結（`H5SettledRow`）：單號、期號 `Success/color`，盤口 `Text/Blue`，彩種、時間 `Text/Secondary`；盈亏正數 `Text/PricePositive`、負數 `Text/PriceNegative`。
+- 未结明细：沿用 `H5SettledRow`，最後一欄是「可赢金额」，用 `Text/Primary`（還沒結算，不變色）；其他欄的顏色同今日已結。
+- `H5SettledRow` 欄寬：时间 96、类型 96、玩法填滿、下注金额 64、最後一欄 64，表頭和資料列一致。
 - 开奖结果：還沒開出的那一期，號碼欄顯示「开奖中」（`H5ResultRow` 開啟「顯示開獎中」），用 `Text/Secondary`。
 
 ## 彈窗
