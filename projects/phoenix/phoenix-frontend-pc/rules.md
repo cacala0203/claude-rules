@@ -2,11 +2,16 @@
 
 先遵守 `../common.md`。
 
+## 尺寸變數
+- 前台 PC 固定的寬、高綁 `Size/PC/…`（輸入框、表格列高、圖示等已有共用變數的，用共用變數）；沒有對應的值先補建，且是 4 的倍數。
+- 頁面橫向：左側 Sidebar 固定 220，主內容填滿（FILL），右側欄固定（六合彩 200、其他彩種的公告欄與快選欄各 196）。
+- 表格欄寬用 4 的倍數，整列填滿，其中一欄填滿吸收剩下的寬度；帳戶歷史 5 欄平均填滿。
+
 ## RightPanel 卡片
 - 外框用 `RightPanelCard`（寬 188、框 Border/Light 1px），內容放進 `Content` Slot。
 - 卡片內容做成 `XxxContent` 組件（AccountInfo／LatestBets／Notice／QuickBet），設為 Slot 偏好實例。
 - 表頭用 `CardHeader`：類型＝Title（置中）／TitleIcon（置中＋右側圖示）／TitleMore（靠左＋更多）。
-- AccountInfoCard、LatestBetsCard 放在左側 Sidebar，寬 210（Sidebar 寬 218），用整數、不固定 188；欄位列算內容，不算表頭。
+- AccountInfoCard、LatestBetsCard 放在左側 Sidebar，寬度填滿為 212（Sidebar 寬 220，左右內距 4），不固定 188；欄位列算內容，不算表頭。
 - NoticeCard、QuickBetCard、ZodiacCard：寬 188，卡片間距 8。
 - 標題列 Table/Header、卡片底 Fill/Blank、框 Border/Light 1px、Radius/None。
 - NumberCell（28×16）是投注選號格，不是開獎球；顏色用 Lottery 紅／藍／綠，選中為 Header/Accent 底加框。
