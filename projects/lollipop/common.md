@@ -309,10 +309,10 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 
 | 號碼 | Color | 顏色變數 | 實心底上的字 |
 |---|---|---|---|
-| 01–20 | Yellow | `accent` | `text` |
-| 21–40 | Blue | `ballBlue` | `surface` |
-| 41–60 | Red | `ballRed` | `surface` |
-| 61–80 | Green | `ballGreen` | `surface` |
+| 01–20 | Red | `ballRed` | `surface` |
+| 21–40 | Yellow | `accent` | `text` |
+| 41–60 | Green | `ballGreen` | `surface` |
+| 61–80 | Blue | `ballBlue` | `surface` |
 
 - 號碼球用「號碼球_KENO」，兩張頁面的風格不同，不可混用：
 
@@ -326,7 +326,7 @@ PC、H5 都要遵守。各端另有自己的 `rules.md`，先看本檔，再看�
 - 號碼盤的數字不補零（1、2…），球號補成兩位數（01、02…）。
 - 每期 20 顆球，分兩排、每排 10 顆；只有 PC -2 的「本期开奖号码」排成一排 20 顆。同一期在 -1、-2、PC、H5 的號碼要一致，球和號碼盤也要對得上。
 - 排序切換用「KENO/排序開關」：是一個開關，不是兩顆按鈕；左邊「开奖顺序」、右邊「球大小」（不寫「落波顺序」）。選中的字 body1-Bold、`primary`，未選 body1-Regular、`muted`。
-- Keno Bonus：-1 已開獎的寫倍數「Keno Bonus 2X」，待開獎的寫「Keno Bonus ?」；-2 的最新開獎寫「Keno Bonus ?」，歷史開獎記錄每期寫倍數「Keno Bonus 2X」。
+- Keno Bonus：已開獎的一律寫倍數「Keno Bonus 2X」，包含 -2 的最新開獎和歷史開獎記錄；只有 -1 待開獎的卡片寫「Keno Bonus ?」。
   - -1 用「KENO/狀態標籤」`Type=Bonus`：膠囊形，放在卡片標題列右側，垂直置中；不寫「即将开奖」。
   - -2 用「KENO/Bonus角標」：放在每一期的右上角，`tint` 底、`primary` 字、body3-Medium，不用紫底白字（使用者嫌太重）。
 - -2 的資訊區沒有底色、外框和陰影，直接放在頁面底色上，分隔線用 `Disable`；最新開獎卡片加 2px `primary` 外框（`Border/2`）。
