@@ -29,7 +29,7 @@
 | 搜索彩種/結果項 | State ×5 | Label、Period、Time | 搜索彩種彈窗 |
 | 聲音按鈕 | Sound=On／Off × State（Default／Hover／Pressed／Focus／Disabled） | 無 Label | 開獎資訊卡 |
 | Tab | Selected=On／Off × State ×5 | Label、Show Icon、Icon（預設 chevron-left）、Show Label | 分類頁籤；分頁箭頭與「…」；選號分析分類切換與選項 |
-| Link | Size=Small／Medium × State ×5 | Label | 「编辑」、卡片功能連結；內建 chevron-right（Small 12、Medium 16） |
+| Link | Size=Small／Medium × State ×5 | Label | 「编辑」、卡片功能連結、H5 加拿大KENO_開獎直播-1 的「加载更多」（隱藏箭頭）；內建 chevron-right（Small 12、Medium 16） |
 | 彩種卡片 | Type=Default | Content（INSTANCE_SWAP） | 開獎卡片，固定 4 個連結 |
 | 倒數膠囊 | State=Default／Urgent／Drawing | Label（Drawing 固定「开奖中」） | 卡片倒數；香港六合彩「x时x分x秒」、短期彩種「x分x秒」；寬度跟著文字，padding 左右 8／上下 4 綁 Space 變數 |
 | Hero 下一期開獎 | Slide=1／2／3 | — | 首頁 Hero 輪播，1440×400；規則見 common.md「Hero 輪播」 |
