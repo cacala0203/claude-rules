@@ -20,8 +20,8 @@
 - 下拉選單的遮罩從觸發列下方開始，往下一樣要蓋到底部導航列。
 
 ## 導航列（H5BottomNav）
-- 「游戏」只在下注頁系列亮起（含主選單、換彩種、快選彈窗打開時）；开奖结果頁亮「开奖」；其他頁都不亮。
-- `H5NavTab` Active：底 `Fill/Blank`，文字與圖示 `Primary/color`，字粗體，下緣一條 2px `Primary/color` 線。
+- 「游戏」只在下注頁系列亮起（含主選單、換彩種、快選彈窗打開時）；开奖结果頁亮「开奖」；未结明细頁亮「未结」；快選配置頁亮「快选」；其他頁都不亮。
+- `H5NavTab` Active：底 `Fill/Blank`，文字與圖示 `Primary/color`，字粗體，下緣一條 2px `Primary/color` 線，線寬跟頁籤一樣寬（填滿）。預設狀態的圖示用 `Icon/Regular`。
 - Active 狀態下換圖示後，要重新確認圖示顏色是 `Primary/color`。
 
 ## 下注頁
@@ -29,7 +29,7 @@
 - `H5CurrentPeriod`：期號依內容寬（HUG），封盘、开奖、刷新三塊平均分配寬度（FILL），刷新靠右。
 - 賽車、飛艇的上期開獎用 `H5LastResult` 類型＝賽車（`Ball_Car` 10 顆，球間距 2）；兩面盤選項一排兩個。
 - 選項分組之間用 1px 底線分隔，最後一組不加；收合時只留 40 高的標題列和底線，圖示改朝下。
-- 封盤：`H5OddsCard`、`H5BallCard` 選取＝封盤，`H5CollapseTitle` 狀態＝封盤；賠率顯示「封盘」，文字 `Text/Disabled`（和前台 PC 一致），號碼球維持原色。
+- 封盤：`H5OddsCard`、`H5BallCard` 選取＝封盤，`H5CollapseTitle` 狀態＝封盤；賠率顯示「封盘」，文字 `Text/Disabled`（和前台 PC 一致）；`H5BallCard` 的號碼球用原色、透明度 40%（綁 `Opacity/40`），換球號或彩種後要確認透明度還在。上期開獎列的球不變。
 - 封盤時本期列的倒數改為「已封盘」，用 `Text/Red`。
 - 快選的選項（快選配置、遊戲主頁的快選彈窗）用 `Button` 次要、尺寸＝H5（40 高），一排兩個平均填滿（FILL）、間距 8，選中用狀態＝Active；不用 `H5OptionChip`。
 
@@ -45,6 +45,9 @@
 - 今日输赢（`H5Stats`）：數字一律 `Text/Primary`，不管輸贏都不變色。
 - 兩周報表：盈亏正數 `Text/PricePositive`、負數 `Text/PriceNegative`、0 維持 `Text/Primary`，總計列同樣套用。總計列底色與粗體照 common.md。
 - 今日已結（`H5SettledRow`）：單號、期號 `Success/color`，盤口 `Text/Blue`，彩種、時間 `Text/Secondary`；盈亏正數 `Text/PricePositive`、負數 `Text/PriceNegative`。
+- 未结明细：沿用 `H5SettledRow`，最後一欄是「可赢金额」，用 `Text/Primary`（還沒結算，不變色）；其他欄的顏色同今日已結。
+- 未结明细、今日已結底部的合計（注数、下注金额(计)、结果(总计)）：冒號對齊在畫面中線，標籤靠右、數值靠左。
+- `H5SettledRow` 欄寬：时间 96、类型 96、玩法填滿、下注金额 64、最後一欄 64，表頭和資料列一致。
 - 开奖结果：還沒開出的那一期，號碼欄顯示「开奖中」（`H5ResultRow` 開啟「顯示開獎中」），用 `Text/Secondary`。
 
 ## 彈窗
