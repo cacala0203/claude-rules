@@ -252,6 +252,7 @@
 - 格預設只有底線（停押格例外，四邊 Disabled/Border）。需要舊版格線樣式時，`TableCell` 設 `右線＝有`；最右一欄維持 `無`（由外框呈現）。开奖结果表用格線。
 - 組件集內每個變體寬高用 FIXED、不用 FILL，且都要有 Content 外層。
 - `TableCell` 類型：表頭、資料、次表頭。次表頭用於項目標籤，Fill/Base 底、Text/Primary 字，只有預設狀態。
+- 「序号」「编号」欄：表頭和內容一律水平置中（`TableCell` 對齊＝中），文字 Text/Primary；格內改放 `Checkbox` 時也置中。前台 PC、後台 PC、H5 都一樣。
 - TableCell：預設寬 100、左右內距 8。Hover 為 Table/Hover，選中為 Table/Selected。
 - 表格列狀態（`TableCell`、`TableRow` 屬性「狀態」）：
 
