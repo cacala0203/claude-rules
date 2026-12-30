@@ -33,7 +33,7 @@
 - 賽車、飛艇的上期開獎用 `H5LastResult` 類型＝賽車（`Ball_Car` 10 顆，球間距 2）；兩面盤選項一排兩個。
 - 選項分組之間用 1px 底線分隔，最後一組不加；收合時只留 40 高的標題列和底線，圖示改朝下。
 - 封盤：`H5OddsCard`、`H5BallCard` 選取＝封盤，`H5CollapseTitle` 狀態＝封盤；賠率顯示「封盘」，文字 `Text/Disabled`（和前台 PC 一致）；`H5BallCard` 的號碼球用原色、透明度 40%（綁 `Opacity/40`），換球號或彩種後要確認透明度還在。上期開獎列的球不變。
-- `H5BallCard` 的賠率（含「封盘」）用 `regular/lihgt14-Regular`（14／14），只用在下注區的下注選項；其他選項卡維持 `regular/body1-Regular`。
+- `H5BallCard` 的賠率（含「封盘」）用 `regular/lihgt14-Regular`（14／14），只有 `H5BallCard` 用；`H5OddsCard` 等其他組件維持 `regular/body1-Regular`。
 - 封盤時本期列的倒數改為「已封盘」，用 `Text/Red`。
 - 六合彩的上期開獎是 6 顆＋1 顆特碼，共 7 顆。
 - 半波用 `H5WaveCard`：球 6 顆一行、間距 2；封盤時賠率保留，下面多一行「封盘」。
