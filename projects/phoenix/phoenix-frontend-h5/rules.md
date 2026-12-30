@@ -32,8 +32,10 @@
 - `H5CurrentPeriod`：期號依內容寬（HUG），封盘、开奖、刷新三塊平均分配寬度（FILL），刷新靠右。
 - 賽車、飛艇的上期開獎用 `H5LastResult` 類型＝賽車（`Ball_Car` 10 顆，球間距 2）；兩面盤選項一排兩個。
 - 選項分組之間用 1px 底線分隔，最後一組不加；收合時只留 40 高的標題列和底線，圖示改朝下。
+- 選中（`H5BallCard`、`H5OddsCard`、`H5NumberCard`、`H5WaveCard`、`H5FishCard` 的 選取＝選中）：底 `Primary/color-8`、框線 `Primary/color` 1px，文字、球、圖案的顏色和未選一樣。
+- 連碼拖胆：「胆」用 `H5BallCard` 選取＝拖胆（底和框線 `Primary/color`、賠率 `Text/white`），「拖」用一般的選中。深紅實心只給「胆」用；H5 不用 PC 的 `Table/Banker`、`Table/Selected`。
 - 封盤：`H5OddsCard`、`H5BallCard` 選取＝封盤，`H5CollapseTitle` 狀態＝封盤；賠率顯示「封盘」，文字 `Text/Disabled`（和前台 PC 一致）；`H5BallCard` 的號碼球用原色、透明度 40%（綁 `Opacity/40`），換球號或彩種後要確認透明度還在。上期開獎列的球不變。
-- `H5BallCard` 的賠率（含「封盘」）用 `regular/lihgt14-Regular`（14／14），只有 `H5BallCard` 用；`H5OddsCard` 等其他組件維持 `regular/body1-Regular`。
+- `H5BallCard` 的賠率（含「封盘」）用 `regular/light14-Regular`（14／14），只有 `H5BallCard` 用；`H5OddsCard` 等其他組件維持 `regular/body1-Regular`。
 - 封盤時本期列的倒數改為「已封盘」，用 `Text/Red`。
 - 六合彩的上期開獎是 6 顆＋1 顆特碼，共 7 顆。
 - 半波用 `H5WaveCard`：球 6 顆一行、間距 2；封盤時賠率保留，下面多一行「封盘」。
@@ -42,7 +44,7 @@
 - 連碼的「生肖对碰」：生肖用 `H5OddsCard`（關閉「顯示賠率」，高 40），一排 3 個、間距 8。
 - 連碼的「随意对碰」：號碼用 `Input`，40×40 正方形、`Radius/Base`、文字置中；一排 5 格，左右間距 16、上下間距 20。
 - 兩組中間的「生肖对碰」「随意对碰」只是說明，用一般字、`Text/Secondary`、置中，不用 `H5SectionBar`。
-- 魚蝦蟹用 `H5FishCard`：圖案用 `魚蝦蟹` 組件，外框 72×48；右下角的號碼 1～6 做在組件裡（12px 粗體、和圖案同色：`Ball/Red-Mid`、`Ball/Green-Mid`、`Ball/Blue-Mid`）；選取時圖案改白色。
+- 魚蝦蟹用 `H5FishCard`：圖案用 `魚蝦蟹` 組件，外框 72×48；右下角的號碼 1～6 做在組件裡（12px 粗體、和圖案同色：`Ball/Red-Mid`、`Ball/Green-Mid`、`Ball/Blue-Mid`）；選取時圖案和號碼維持原色。
 - 不用顯示賠率的號碼卡（如快樂彩連碼）：`H5BallCard` 關閉「顯示賠率」，高 40。
 - 快選的選項（快選配置、遊戲主頁的快選彈窗）用 `Button` 次要、尺寸＝H5（40 高），一排兩個平均填滿（FILL）、間距 8，選中用狀態＝Active；不用 `H5OptionChip`。
 
@@ -65,6 +67,7 @@
   - 版型＝低頻彩（4 欄，六合彩用）：时间 96、类型玩法填滿、下注金额 64、最後一欄 64；类型玩法用 `Text/Blue`，不顯示期號、彩種、盤口、賠率。
   - 格線用來區分高低頻：高頻彩有直線和橫線；低頻彩只有橫線，表頭和資料列都不要直線（右線綁 `Border/0`）。
 - 未结明细的低頻彩：`H5SettledRow` 版型＝低頻彩未結（5 欄）：时间 96、类型玩法填滿、下注金额 64、赔率 64、退水(%) 64；只有橫線。
+- 已註銷的注單（未结明细）用 `H5CancelledRow`：整列變灰，底色 Info/color-8、線 Disabled/Border，文字一律 `Text/Secondary`＋`regular/body3-Strikethrough`（刪除線）；底部「下注金额(计)」不含已註銷。
 - 兩周報表的「已注销」頁籤：資料列整列變灰，樣式同後台「注单数据」的已注销：`TableCell` 狀態＝停押（底色 Info/color-8、線 Disabled/Border，只留右線和底線），文字一律 `Text/Secondary`＋`regular/body3-Strikethrough`（刪除線），盈亏也不變色；總計列維持原樣，不加刪除線。
 - 兩周報表的當日明細：`H5BackBar` 開啟「顯示返回」，標題旁不放下拉箭頭；頁籤是 未结算、已结算、已注销。
 - 沒有資料：保留表頭，下方置中顯示「暂无数据！」，用 `Text/Secondary`。
@@ -98,6 +101,7 @@
 - 指定位置：每個名次一組，由上到下是 `H5FormLabel` → 大小单双龙虎（`H5SegmentItem`）→ 1～10（`H5CarNumber`）。
 - 跟上期两面：每個名次一列，用 `H5FollowRow`（48 高）。左邊名稱、中間 大小／单双／龙虎、右邊 正跟／反跟；快选列用 `Fill/Light` 底、粗體；第六名起沒有龙虎。
 - 连码：玩法用 `H5OptionChip`，右側紅字提示可選數量；01～49 用 `H5NumberCircle`，一排 8 個，49 單獨一排靠左。
+- 內容超過 844 時，畫布往下拉長顯示完整內容，`H5BottomNav` 放在最下面。
 - 各頁後段相同：`H5SectionBar`「投注金额方式」→ 自定义方式名称 → 金额模式 → 投注金额 → 止盈、止损（`H5AmountRow`）→ 取消、确定。
 - `H5BackBar` 標題旁的下拉箭頭用實心 `caret-down`（12px、`Icon/Placeholder`）；`H5Header` 彩種旁仍用 `chevron-down`。
 
@@ -115,7 +119,7 @@
 | `H5Stats` | 信用余额／下注金额／今日输赢（64 高，三欄平均） |
 | `H5LastResult` | 上期開獎列（40 高；類型＝一般／賽車／快三／快樂彩） |
 | `H5CurrentPeriod` | 本期封盤／開獎倒數列（32 高；開關：顯示刷新，預設開） |
-| `H5BallCard` | 號碼卡（56 高；選取＝未選／選中／封盤；開關：顯示賠率，預設開） |
+| `H5BallCard` | 號碼卡（56 高；選取＝未選／選中／拖胆／封盤；開關：顯示賠率，預設開） |
 | `H5NumberCard` | 生肖、尾數卡（56 高；選取＝未選／選中／封盤） |
 | `H5WaveCard` | 半波卡（96 高，封盤 122；選取＝未選／選中／封盤） |
 | `H5FishCard` | 魚蝦蟹卡（96 高；選取＝未選／選中／封盤） |
@@ -153,6 +157,7 @@
 | `H5LimitGroup` | 限額分組（標題＋單注最低／最高、單項最高、退水） |
 | `H5PlanCard` | 投注方案卡（滿版 390，Radius/None；展開＝否／是；開關：顯示按鈕，預設關） |
 | `H5SettledRow` | 注單列，今日已結、未结明细共用（類型＝表頭／資料；版型＝高頻彩／低頻彩／低頻彩未結；表頭 40 高，資料列多行） |
+| `H5CancelledRow` | 已註銷的注單列（76 高，整列灰底、刪除線） |
 | `H5ResultRow` | 開獎結果列（40 高；類型＝表頭／資料；版型＝高頻彩／低頻彩／低頻彩三欄／賽車／賽車兩面／賽車冠亞；開關：顯示開獎中，預設關；顯示號碼，預設開，高頻彩不用） |
 | `H5Pagination` | 分頁列（44 高；筆數、頁碼） |
 
