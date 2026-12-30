@@ -155,7 +155,7 @@
 ## 3. 命名、文字、圓角
 - 文字樣式：`{weight}/{size名}-{Weight}`，例 `bold/body3-Bold`。字型 Noto Sans SC。
 - 字級／行高：Headline1 20/28、Headline2 18/26、Headline3 16/24、body1 14/22、body2 13/22、body3 12/20。
-- `regular/lihgt14-Regular`（14/14）：只限 H5 下注區的下注選項使用，其他地方用 body1。
+- `regular/lihgt14-Regular`（14/14）：只限 H5 的 `H5BallCard` 使用，其他組件用 body1。
 - 最小字級 12px，前台、後台、H5 都一樣；body4（11/16）停用，原本用 body4 的改用 body3。
 - Icon：kebab-case，例 `chevron-down`。
 - Frame（畫面、區塊、容器）名稱一律用繁體中文，前台 PC、後台 PC、H5 都一樣。例：`個人資訊`、`修改密碼`、`網路測速`。
