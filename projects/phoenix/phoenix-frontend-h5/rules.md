@@ -56,7 +56,7 @@
   - 每顆球右邊放生肖（`regular/body3-Regular`、`Text/Primary`）；特码前加粗體「+」，「+」和特码生肖用 `Text/Red`（同前台 PC）。
   - 球和生肖間距 2，每組間距 4。沒有開獎資料的期數留空白（關閉「顯示號碼」）。
   - 日期列右側有「查询全部」：`H5BackBar` 開啟「顯示動作」。
-  - 篩選用 `H5OptionChip`，一排放不下就換行，行距 8、置中。
+  - 篩選 4 個 `H5OptionChip` 排成一排、置中、間距 8；篩選列左右內距 8（一般是 16，不然放不下）。
 
 ## 彈窗
 - 寬 352（預設金額 280）、圓角 `Radius/Large`、底色 `Bg/Overlay`，標題列用 `H5PopupTitleBar`，陰影照 common.md；確認類用 `H5ConfirmDialog`（寬 300），上方同樣有 `H5PopupTitleBar`。
@@ -92,7 +92,7 @@
 | `H5Tab` | 頁籤（44 高；選中＝否／是） |
 | `H5ConfirmDialog` | 確認彈窗（寬 300，Radius/Large，標題列＋內文＋取消／确认） |
 | `H5FormLabel` | 表單欄位標題列（48 高） |
-| `H5OptionChip` | 選項籌碼（32 高，Radius/Round；選中＝否／是） |
+| `H5OptionChip` | 選項籌碼（32 高，左右內距 12，Radius/Round；選中＝否／是） |
 | `H5Stepper` | 數量加減（92×28） |
 | `H5RadioRow` | 單選列（48 高；選取＝否／是） |
 | `H5SegmentItem` | 方形選項（32×32，Radius/Small；選中＝否／是） |
