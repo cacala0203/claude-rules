@@ -24,6 +24,7 @@
 - 一般盤版面：Sidebar｜主內容｜公告＋兩面长龙排行｜快选；卡片用 `DragonRankContent`、`QuickSelectContent`。
 - 封盤格用 TableCell 狀態＝封盤：底色同預設（Fill/Blank），文字 Text/Disabled。
 - 封盤時，期號列「距离封盘:」後面的倒數改為「已封盘」，用 `Text/Red`；各彩種首頁都一樣。
+- 期號列（`StatusBar`）的封盘、开奖倒數用粗體 `bold/body3-Bold`，「已封盘」也是；標籤「距离封盘:」「距离开奖:」用 `regular/body3-Regular`。各彩種首頁都一樣。
 - 冠亚和走势用 `TrendChart`（`TrendTab` 狀態＝預設／Active、`TrendCell` 末欄＝否／是，共 25 格，有直向格線）。
 - 快捷盤與一般盤同版型：格子沒有輸入欄，底部多「下注金额」輸入框。
 
