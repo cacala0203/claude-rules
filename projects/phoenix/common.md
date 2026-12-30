@@ -21,9 +21,10 @@
 | 項目 | 處理方式 |
 |---|---|
 | H5 頁寬 390 | 維持，仍要綁變數 |
-| 字級 13、14、18，行高 22、26 | 維持原值，由文字樣式綁變數 |
+| 字級 13、14、18，行高 14、22、26 | 維持原值，由文字樣式綁變數 |
 | 2px（例：賽車號碼球間距、選中線） | 可以接受，仍要綁變數：間距綁 `Space/2`，線寬綁 `Border/2` |
 | 分隔線 1px | 維持，綁 `Border/1` |
+| 圖示外圈線寬 1.5px（和圖示線條一致，例：H5 選單鈕） | 維持，綁 `Border/1-5` |
 | 填滿（FILL）的寬高、由文字撐開（HUG）的寬高 | 不綁，不用湊 4 的倍數，也不要為了湊整數改成固定值 |
 | 共用組件最外層的寬度 | 不綁：綁了會讓所有實例的填滿和自訂寬度失效。固定寬度改綁在畫面的實例上 |
 | 共用組件最外層的高度，實例會用 HUG 或 FILL 時（例：`AdminNavItem`） | 不綁：綁了會把實例撐成固定高度 |
@@ -104,6 +105,7 @@
 | Header/End | #380705 |
 | Header/Nav | #291410 |
 | Header/Accent | #F5DCA2 |
+| Header/Odds | #C6FF41 |
 | Button-Gold/Start → End | #864F1D → #BA814D |
 | Lottery/Red | #9B2438 |
 | Lottery/Blue | #245B8A |
@@ -153,6 +155,7 @@
 ## 3. 命名、文字、圓角
 - 文字樣式：`{weight}/{size名}-{Weight}`，例 `bold/body3-Bold`。字型 Noto Sans SC。
 - 字級／行高：Headline1 20/28、Headline2 18/26、Headline3 16/24、body1 14/22、body2 13/22、body3 12/20。
+- `regular/lihgt14-Regular`（14/14）：只限 H5 下注區的下注選項使用，其他地方用 body1。
 - 最小字級 12px，前台、後台、H5 都一樣；body4（11/16）停用，原本用 body4 的改用 body3。
 - Icon：kebab-case，例 `chevron-down`。
 - Frame（畫面、區塊、容器）名稱一律用繁體中文，前台 PC、後台 PC、H5 都一樣。例：`個人資訊`、`修改密碼`、`網路測速`。
@@ -195,7 +198,8 @@
 | 客服 | Header/Button-Hover 底（PC、H5） |
 
 - H5 是觸控，除客服外不做 Hover。
-- PC 尺寸：高 24、Radius/Small、12px。
+- PC 尺寸：高 24、Radius/Small、12px，文字 `medium/body3-Medium`。
+- H5 尺寸：高 40、Radius/Circle、14px，文字 `regular/body1-Regular`（不用粗體）。
 - 寬度一律整數且為 4 的倍數（依內容寬往上取），不可有小數點；改按鈕文字後要重新取寬。
 - 最小寬度：PC 56、H5 64（文字按鈕不設），設在 `Button` 組件的 Min width。
 - 尺寸變數 `Size/Button/…`：Small 20、Default 24、Medium 32、Large 40。PC 高 24＝Default、H5 高 40＝Large（Small、Medium 暫未使用）。
@@ -233,6 +237,7 @@
 ### 4.4 Icon
 - 線條式、描邊 1.5；尺寸 12／16／20／24。
 - 只用 Guidelines 頁的 Icon 組件實例，不貼向量、不攤平。
+- 圖層統一：每個 Icon 組件 24×24，底下只有一層 `Union`（聯集），顏色填在 `Union` 的填色，預設 `Icon/Regular`。改色改 `Union`，不改裡面的線條；新增圖示照做。
 - 顏色綁本機 Theme 的 `Icon/*` 變數，不綁遠端函式庫變數。
 - 顏色在主組件綁定，實例不覆寫；單一圖示只用一個顏色。
 - 例外：放在深色或主色底上的圖示（如 H5 Header、選單按鈕），可在實例改綁 `Icon/white`。
