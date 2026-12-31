@@ -254,7 +254,7 @@
 
 - 下注區表格表頭（`TableRow` 類型＝表頭）高 28，用 `TabItem` 組件（Color Style `淺咖漸層`，各彩種一致）；統計、長龍、走勢維持原底色；下注區頁籤見下。
 - 框線 Border/Light 1px。沒有小計需求就不加。
-- 格預設只有底線（停押格例外，四邊 Disabled/Border）。需要舊版格線樣式時，`TableCell` 設 `右線＝有`；最右一欄維持 `無`（由外框呈現）。前台 PC 首頁以外的表格一律用格線，範圍見前台 PC 規則「表格格線」。
+- 格預設只有底線（停押格例外，四邊 Disabled/Border）。需要舊版格線樣式時，`TableCell` 設 `右線＝有`；最右一欄維持 `無`（由外框呈現）。前台 PC 下注頁以外的表格一律用格線，範圍見前台 PC 規則「表格格線」。
 - 組件集內每個變體寬高用 FIXED、不用 FILL，且都要有 Content 外層。
 - `TableCell` 類型：表頭、資料、次表頭。次表頭用於項目標籤，Fill/Base 底、Text/Primary 字，只有預設狀態。
 - 「序号」「编号」欄：表頭和內容一律水平置中（`TableCell` 對齊＝中），文字 Text/Primary；格內改放 `Checkbox` 時也置中。前台 PC、後台 PC、H5 都一樣。
@@ -386,7 +386,7 @@
 - `NavItem` 可開左／右圖示（16，與文字間距 4），圖示與文字同色。
 - `GameNav`：高 32。`GameNavTab` 預設透明白字、Hover Primary/color-dark-1 底＋Header/Text-Hover 字、Active Fill/Base＋Text/Primary。左右內距 16、上下 6。
 - GameNav 彩種連結分隔線 1×16（Primary/color）。右側「在线客服」用客服按鈕。
-- `SubNav`：高 20、底色 Header/Start。`SubNavItem` 預設白字、Hover 加底線、Active 為 Header/Text-Selected 粗體。
+- `SubNav`：高 24（綁 `Size/Icon/24`）、底色 Header/Start。`SubNavItem` 預設白字、Hover 加底線、Active 為 Header/Text-Selected 粗體。
 - SubNav 左右內距 12、項目間距 8；分隔用 `NavDivider`（1×12、Primary/color-5），不用「|」文字。
 - 同一時間只有一個 Active（GameNav 的頁籤與連結各一個）。
 
