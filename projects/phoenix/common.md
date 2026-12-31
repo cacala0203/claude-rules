@@ -254,7 +254,7 @@
 
 - 下注區表格表頭（`TableRow` 類型＝表頭）高 28，用 `TabItem` 組件（Color Style `淺咖漸層`，各彩種一致）；統計、長龍、走勢維持原底色；下注區頁籤見下。
 - 框線 Border/Light 1px。沒有小計需求就不加。
-- 格預設只有底線（停押格例外，四邊 Disabled/Border）。需要舊版格線樣式時，`TableCell` 設 `右線＝有`；最右一欄維持 `無`（由外框呈現）。开奖结果表用格線。
+- 格預設只有底線（停押格例外，四邊 Disabled/Border）。需要舊版格線樣式時，`TableCell` 設 `右線＝有`；最右一欄維持 `無`（由外框呈現）。前台 PC 首頁以外的表格一律用格線，範圍見前台 PC 規則「表格格線」。
 - 組件集內每個變體寬高用 FIXED、不用 FILL，且都要有 Content 外層。
 - `TableCell` 類型：表頭、資料、次表頭。次表頭用於項目標籤，Fill/Base 底、Text/Primary 字，只有預設狀態。
 - 「序号」「编号」欄：表頭和內容一律水平置中（`TableCell` 對齊＝中），文字 Text/Primary；格內改放 `Checkbox` 時也置中。前台 PC、後台 PC、H5 都一樣。
@@ -405,7 +405,7 @@
 | 設置（選擇顯示遊戲） | `Popup/选择显示游戏` | 寬 280，置中 | TitleBar（Fill/Light，高 44，標題＋X）→ `彩種排序列表`（高 36，含下框線，含上下箭頭；彩種維持畫面現有的，不用補到 29 個）→ 底部（Error/color-8、提示 Text/Red、`Button` PC：确认主要、取消／重置次要） |
 | 网络测速 | `Popup/测速` | 寬 400，置中 | TitleBar（同設置彈窗）→ 兩張 `TableCell` 格線表（欄寬 220／86／52） |
 | 提醒音效 | `Popup/提醒音效` | 寬 350，高 318 | TitleBar（同設置彈窗）→ 外框表（Border/Light）：`Radio` 靜音＋音效 1～5（音效列右側 `volume-2` 圖示格，寬 40）→「提醒时间」`TableCell` 資料＋`Select`（PC）→ 按鈕列：`Button` 次要「更新」「关闭」，置中 |
-| 提示（超出單個玩法投注限制） | `Popup/提示` | 寬 252 | TitleBar（同設置彈窗，標題「信息」）→ 訊息文字（屬性「訊息」，Text/Primary、body3，可換行）→ `Button` 主要「确定」，置中 |
+| 提示（超出單個玩法投注限制） | `Popup/提示` | 寬 252 | TitleBar（同設置彈窗，標題「信息」）→ 訊息文字（屬性「訊息」，Text/Primary、body3，水平置中，可換行）→ `Button` 主要「确定」，置中 |
 | 下注明細（點擊快選） | `Popup/下注明細` | 寬 400 | TitleBar（標題「下注明细(请确认注单)」）→ 快速設定列（綠字 Success/color「快速设定金额：」＋Input PC）→ 外框表（Border/Light）：表頭 `TableCell` 表頭（明细／赔率／下注金额）、資料列 `TableCell` 資料（賠率 Text/Red）＋金額格（Input PC＋紅底 icon/delete）、合計列（注数、总金额）→ 按鈕列：`Button` 主要「确认」「取消」，置中 |
 
 ### 間距
